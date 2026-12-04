@@ -34,8 +34,8 @@ export const BUSINESS = {
     neighborhood: 'Villa Chacabuco',
     locality: 'San Martín',
     region: 'Buenos Aires',
-    /** CPA oficial de Correo Argentino para Vélez Sarsfield 3779, Villa Chacabuco (consultado el 25/11/2026). */
-    postalCode: 'B1502IFU',
+    /** CP 1650 (Villa Chacabuco). El CPA completo (B1650 + letras) sigue sin confirmar: "B1502IFU" no corresponde a San Martín (revisado el 4/12/2026). */
+    postalCode: '1650',
     regionFull: 'provincia de Buenos Aires',
     countryCode: 'AR',
     country: 'Argentina',
@@ -99,7 +99,7 @@ export const googleProfileUrl = () => `https://maps.google.com/?cid=${BUSINESS.g
 /** Formulario de reseña de Google de la ficha. Lo usa la página /resena/ (prerender). */
 export const googleReviewUrl = () => `https://search.google.com/local/writereview?placeid=${BUSINESS.googlePlaceId}`;
 
-/** "Vélez Sársfield 3779 (Calle 28), Villa Chacabuco, San Martín, Buenos Aires, Argentina, CP B1502IFU" */
+/** "Vélez Sársfield 3779 (Calle 28), Villa Chacabuco, San Martín, Buenos Aires, Argentina, CP 1650" */
 export function addressLine() {
   const a = BUSINESS.address;
   return `${a.street} (${a.streetAlias}), ${a.neighborhood}, ${a.locality}, ${a.region}, ${a.country}, CP ${a.postalCode}`;
