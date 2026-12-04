@@ -34,6 +34,7 @@ export const BUSINESS = {
     neighborhood: 'Villa Chacabuco',
     locality: 'San Martín',
     region: 'Buenos Aires',
+    /** CP 1650 (Villa Chacabuco). El CPA completo (B1650 + letras) sigue sin confirmar: "B1502IFU" no corresponde a San Martín (revisado el 4/12/2026). */
     postalCode: '1650',
     regionFull: 'provincia de Buenos Aires',
     countryCode: 'AR',
@@ -59,6 +60,8 @@ export const BUSINESS = {
    * WhatsApp, y su bio enlaza a tallerkappa.com.ar). Va en el footer y en schema `sameAs`.
    */
   instagram: { handle: '@tallerkappa', url: 'https://www.instagram.com/tallerkappa/' },
+  /** Medios de pago (el dueño confirmó "todos" el 25/11/2026). Sin cuotas (confirmado el 1/11/2026). */
+  paymentAccepted: ['Efectivo', 'Transferencia bancaria', 'Tarjeta de débito', 'Tarjeta de crédito', 'Mercado Pago'],
   /** Horario de atención del local (showroom y retiro, ambos con coordinación previa). */
   hours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00', label: 'lunes a viernes de 9 a 18 hs' },
   /** Showroom en la misma dirección. Las visitas requieren turno (WhatsApp o teléfono). */

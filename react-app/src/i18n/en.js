@@ -1017,4 +1017,6 @@ export default {
   "Pedidos por cantidad": "Quantity orders",
   "Se cotizan por WhatsApp; el envío, según la zona": "Quoted over WhatsApp; shipping, by area",
   "Uso gastronómico intensivo": "Heavy food-service use",
+  "¿Qué medios de pago aceptan?": "What payment methods do you accept?",
+  "Todos: efectivo, transferencia bancaria, tarjetas de débito y de crédito, y Mercado Pago. El medio de pago se acuerda con el taller al confirmar el presupuesto por WhatsApp.": "All of them: cash, bank transfer, debit and credit cards, and Mercado Pago. The payment method is agreed with the workshop when you confirm the quote on WhatsApp.",
 };
