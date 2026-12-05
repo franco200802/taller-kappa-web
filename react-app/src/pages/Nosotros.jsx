@@ -6,9 +6,10 @@ import PageHero from '../components/PageHero';
 import Picture from '../components/Picture';
 import Modal from '../components/Modal';
 import { PRODUCTS, productHref } from '../data/products';
-import { BUSINESS, addressLine, googleReviewUrl } from '../data/business';
+import { BUSINESS, addressLine } from '../data/business';
 import { CONTACT_EMAIL, whatsappUrl } from '../data/contact';
 import { ORG_ID } from '../lib/schema';
+import Testimonials from '../components/Testimonials';
 
 const WHY = [
   { title: 'Directo de fábrica', desc: 'Sin intermediarios: comprás al productor, con cotización directa por WhatsApp.' },
@@ -22,11 +23,7 @@ const NUMBERS = [
   { target: 12, suffix: '', label: 'mm de hierro macizo' },
 ];
 
-const FALLBACK_TESTIMONIOS = [
-  { id: '1', text: '"Equipamos nuestro local de YPF Full con las Bases Flat de Taller Kappa. Soportan el alto tránsito sin problemas."', author: '— Franquicia YPF Full' },
-  { id: '2', text: '"La calidad del hierro es excelente y cumplieron con los tiempos pactados."', author: '— Local Gastronómico (Shell Select)' },
-  { id: '3', text: '"Excelente atención de Francisco. Me asesoró con las medidas para mi mesa."', author: '— Ricardo L. (Particular)' },
-];
+
 
 // La cuarta foto repite la de la Base de Mesa Flat (hoy hay tres fotos de producto):
 // va con alt vacío porque es decorativa, y el botón ya se llama por su `label`.
@@ -38,7 +35,6 @@ const GALLERY = [
 ];
 
 export default function Nosotros() {
-  const testimonios = FALLBACK_TESTIMONIOS;
   const [lightbox, setLightbox] = useState(null);
 
   const shiftLightbox = (dir) => {
@@ -153,25 +149,9 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="testimonials section-fade" aria-label="Testimonios de clientes">
-        <h2>Lo que dicen quienes nos eligen</h2>
-        <p className="section-subtitle">Testimonios de clientes recibidos por WhatsApp.</p>
-        <div className="testimonial-grid">
-          {testimonios.map((t) => (
-            <article className="testimonial-card" key={t.id}>
-              <div className="stars" aria-hidden="true">
-                <Icon name="star" /><Icon name="star" /><Icon name="star" />
-                <Icon name="star" /><Icon name="star" />
-              </div>
-              <p>{t.text}</p>
-              <p className="testimonial-author">{t.author}</p>
-            </article>
-          ))}
-        </div>
-        <p className="testimonials-review">
-          ¿Ya nos compraste? <a href={googleReviewUrl()} target="_blank" rel="noopener noreferrer" data-cta="nosotros_review">Dejanos tu reseña en Google</a>. Nos ayuda a que más gente nos encuentre.
-        </p>
-      </section>
+      {/* Testimonios: el componente compartido con la home y las fichas. El enlace a la reseña sigue midiéndose como
+          location "nosotros_review". */}
+      <Testimonials id="nosotros" />
 
       <section className="gallery-section section-fade" aria-label="Galería de trabajos">
         <h2 className="section-title">Nuestros trabajos</h2>

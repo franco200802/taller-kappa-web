@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import Icon from '../components/Icon';
 import { useCart } from '../context/CartContext';
 import Seo from '../components/Seo';
@@ -9,11 +9,14 @@ import Picture from '../components/Picture';
 import ScrollText from '../components/ScrollText';
 import ShimmerText from '../components/ShimmerText';
 import TypeWriter from '../components/TypeWriter';
+import Testimonials from '../components/Testimonials';
+import VariantWall from '../components/VariantWall';
 import { Product3DOptions, Product3DPanel, Product3DViewer } from '../components/Product3D';
 import { loadProduct3d } from '../lib/loadProduct3d';
 import { trackEvent } from '../lib/analytics';
 import { whatsappUrlFor } from '../data/contact';
 import { PRODUCT_3D, initialValues } from '../data/product3d';
+import { variantImage } from '../data/variants';
 import { SOCIAL_IMAGE_SIZE, formatPrice, getProductBySlug, priceQuestion, productHref, relatedProducts, socialImage } from '../data/products';
 import { BUSINESS } from '../data/business';
 import { faqNode, productId, productNode } from '../lib/schema';
@@ -63,15 +66,28 @@ const SHOTS = [
 export default function SillonBKF() {
   const { addToCart } = useCart();
   const related = relatedProducts(PRODUCT);
-  // `shot` es el índice de la foto, o '3d' para el modelo (que solo existe en el cliente: arranca siempre en la foto 0).
+  // `shot` es el índice de la foto, 'variant' para el render de la combinación elegida o '3d' para el modelo (que solo
+  // existe en el cliente). Arranca siempre en la foto 0, igual que el HTML prerenderizado.
   const [shot, setShot] = useState(0);
   const is3d = shot === '3d';
-  const current = is3d ? SHOTS[0] : SHOTS[shot];
+  const isVariant = shot === 'variant';
+  const current = typeof shot === 'number' ? SHOTS[shot] : SHOTS[0];
   const [values3d, setValues3d] = useState(() => initialValues(CONFIG_3D));
   const [measures, setMeasures] = useState(true);
   const actionsRef = useRef(null);
+  const galleryRef = useRef(null);
   const variant = CONFIG_3D.describe(values3d);
   const waPrice = whatsappUrlFor(priceQuestion(PRODUCT), '/sillon-bkf');
+  const location = useLocation();
+
+  // Desde la grilla de combinaciones de la home se llega con la combinación en el estado de la navegación. Se aplica
+  // después de montar (no en el estado inicial), así el HTML prerenderizado y la hidratación no cambian.
+  useEffect(() => {
+    const picked = location.state?.variant;
+    if (!picked) return;
+    setValues3d((v) => ({ ...v, ...picked }));
+    setShot('variant');
+  }, [location.state]);
 
   // Mismo objeto (y mismo id) que usa el catálogo: si no, el sillón aparecía en dos líneas del presupuesto.
   const handleAdd = () => addToCart(PRODUCT, variant);
@@ -80,10 +96,18 @@ export default function SillonBKF() {
     if (!is3d) trackEvent('view_3d', { item_name: PRODUCT.name, location: 'ficha_galeria', page_path: '/sillon-bkf/' });
     setShot('3d');
   };
-  // Elegir una opción la muestra: si la galería estaba en una foto, pasa al 3D (las fotos no cambian de color).
+  // Elegir una opción la muestra al instante: la galería pasa al render de esa combinación (una imagen, sin descargar
+  // three.js) y, si el 3D ya estaba abierto, el modelo cambia de color. Antes pasaba siempre al 3D.
   const pickOption = (update) => {
     setValues3d(update);
-    open3d();
+    if (!is3d) setShot('variant');
+  };
+  // Elegir desde la grilla de combinaciones: la misma elección, y la galería sube a la vista.
+  const pickFromWall = (names) => {
+    pickOption((v) => ({ ...v, ...names }));
+    trackEvent('pick_variant', { item_name: PRODUCT.name, color: CONFIG_3D.describe({ ...values3d, ...names }), location: 'ficha_combinaciones', page_path: '/sillon-bkf/' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    galleryRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   };
 
   return (
@@ -121,14 +145,16 @@ export default function SillonBKF() {
             <h1 id="pdp-title">Sillón BKF de hierro y cuero, fabricado en Buenos Aires</h1>
             <p className="bkf-tagline">Diseño argentino de 1938, fabricado con hierro macizo de 12 mm y cuero vacuno curtido al vegetal.</p>
           </header>
-          <div className="bkf-img-col pdp-media">
+          <div className="bkf-img-col pdp-media" ref={galleryRef}>
             <figure className="bkf-gallery-main">
-              {is3d ? (
-                <Product3DViewer slug={PRODUCT.slug} values={values3d} measures={measures} />
-              ) : (
+              {is3d && <Product3DViewer slug={PRODUCT.slug} values={values3d} measures={measures} />}
+              {isVariant && (
+                <img className="gallery-render" src={variantImage(PRODUCT.slug, values3d, 1080)} alt={`${PRODUCT.name}: ${variant} (render 3D)`} width="1080" height="1080" />
+              )}
+              {!is3d && !isVariant && (
                 <Picture src={current.src} alt={current.alt} width={current.width} height={current.height} loading="eager" fetchPriority="high" sizes="(max-width: 860px) calc(100vw - 32px), 640px" style={current.position ? { objectPosition: current.position } : undefined} />
               )}
-              <figcaption>{is3d ? CONFIG_3D.caption(values3d) : current.caption}</figcaption>
+              <figcaption>{is3d ? CONFIG_3D.caption(values3d) : isVariant ? `Render 3D: ${variant}` : current.caption}</figcaption>
             </figure>
             <div className="bkf-gallery-thumbs" role="group" aria-label="Fotos del sillón BKF">
               {SHOTS.map((s, i) => (
@@ -136,6 +162,9 @@ export default function SillonBKF() {
                   <Picture src={s.src} alt="" width={s.width} height={s.height} loading="lazy" sizes="88px" />
                 </button>
               ))}
+              <button type="button" className={`bkf-gallery-thumb bkf-gallery-thumb-render${isVariant ? ' active' : ''}`} aria-label="Color elegido" aria-pressed={isVariant} onClick={() => setShot('variant')}>
+                <img src={variantImage(PRODUCT.slug, values3d, 480)} alt="" width="480" height="480" loading="lazy" />
+              </button>
               <button type="button" className={`bkf-gallery-thumb bkf-gallery-thumb-3d${is3d ? ' active' : ''}`} aria-label="Ver el sillón en 3D" aria-pressed={is3d}
                 onClick={open3d} onPointerEnter={loadProduct3d} onFocus={loadProduct3d}>
                 <Icon name="cube" /> <span>3D</span>
@@ -186,6 +215,15 @@ export default function SillonBKF() {
         </div>
         <BuyBar targetRef={actionsRef} name="Sillón BKF Premium" detail={variant} ready onAdd={handleAdd} waHref={waPrice} />
       </section>
+
+      <VariantWall
+        slug={PRODUCT.slug}
+        selected={values3d}
+        onPick={pickFromWall}
+        cta="sillon-bkf_combinaciones"
+        title="Las combinaciones del sillón BKF"
+        lead="Cinco acabados de estructura y tres colores de cuero. Tocá una combinación para verla arriba y agregarla al presupuesto."
+      />
 
       <section className="section-padding about-facts section-fade" aria-labelledby="como-comprar">
         <div>
@@ -282,6 +320,8 @@ export default function SillonBKF() {
           </div>
         </div>
       </section>
+
+      <Testimonials slug={PRODUCT.slug} id="sillon-bkf_testimonios" />
 
       <section className="section-padding section-fade">
         <div className="bkf-about-inner">

@@ -8,8 +8,10 @@ import Picture from '../components/Picture';
 import { BuyBar, TrustList, focusMissingOption } from '../components/ProductBuy';
 import { Product3DOptions, Product3DPanel, Product3DViewer } from '../components/Product3D';
 import Showroom3D from '../components/Showroom3D';
+import VariantWall from '../components/VariantWall';
 import { SOCIAL_IMAGE_SIZE, formatPrice, getCategory, getProductBySlug, ofName, priceQuestion, productHref, relatedProducts, socialImage, theName } from '../data/products';
 import { PRODUCT_3D, canQuote, initialValues } from '../data/product3d';
+import { hasVariantImages, variantImage } from '../data/variants';
 import { whatsappUrlFor } from '../data/contact';
 import { assetUrl } from '../lib/site';
 import { trackEvent } from '../lib/analytics';
@@ -17,28 +19,43 @@ import { loadProduct3d } from '../lib/loadProduct3d';
 import { faqNode, productId, productNode } from '../lib/schema';
 
 /**
- * Foto del producto y, si tiene modelo 3D (data/product3d.js), la miniatura "3D" con el visor. Arranca en la foto,
- * igual que el HTML prerenderizado. El estado lo maneja FichaMain (las opciones se eligen en la columna de datos).
+ * Foto del producto y, si tiene modelo 3D (data/product3d.js), la miniatura "3D" con el visor. Si además tiene imágenes
+ * por combinación (data/variants.js), la miniatura del color elegido. Arranca en la foto, igual que el HTML
+ * prerenderizado. El estado lo maneja FichaMain (las opciones se eligen en la columna de datos).
+ * `view`: 'photo', 'variant' (render de la combinación elegida) o '3d'.
  */
-function FichaGallery({ product, cfg, is3d, values, measures, onView, onMeasures }) {
+function FichaGallery({ product, cfg, view, values, measures, onView, onMeasures }) {
   // Las fotos verticales (la base de mesa es 2:3) van en una caja 3:4 para que no se vean recortadas (ver global.css).
   const photo = (
     <Picture src={product.image} alt={product.alt} width={product.imageWidth} height={product.imageHeight} loading="eager" fetchPriority="high" sizes="(max-width: 860px) calc(100vw - 32px), 640px"
       className={product.imageHeight > product.imageWidth ? 'is-portrait' : undefined} />
   );
   if (!cfg) return photo;
+  const renders = hasVariantImages(product.slug);
+  const is3d = view === '3d';
+  const isVariant = renders && view === 'variant';
+  const variant = cfg.describe(values);
+  let main = photo;
+  if (is3d) main = <Product3DViewer slug={product.slug} values={values} measures={measures} />;
+  else if (isVariant) main = <img className="gallery-render" src={variantImage(product.slug, values, 1080)} alt={`${product.name}: ${variant} (render 3D)`} width="1080" height="1080" />;
   return (
     <>
       <figure className="bkf-gallery-main">
-        {is3d ? <Product3DViewer slug={product.slug} values={values} measures={measures} /> : photo}
+        {main}
         {is3d && <figcaption>{cfg.caption(values)}</figcaption>}
+        {isVariant && <figcaption>{`Render 3D: ${variant}`}</figcaption>}
       </figure>
       <div className="bkf-gallery-thumbs" role="group" aria-label="Foto y modelo 3D">
-        <button type="button" className={`bkf-gallery-thumb${is3d ? '' : ' active'}`} aria-label="Foto del producto" aria-pressed={!is3d} onClick={() => onView(false)}>
+        <button type="button" className={`bkf-gallery-thumb${!is3d && !isVariant ? ' active' : ''}`} aria-label="Foto del producto" aria-pressed={!is3d && !isVariant} onClick={() => onView('photo')}>
           <Picture src={product.image} alt="" width={product.imageWidth} height={product.imageHeight} loading="lazy" sizes="88px" />
         </button>
+        {renders && (
+          <button type="button" className={`bkf-gallery-thumb bkf-gallery-thumb-render${isVariant ? ' active' : ''}`} aria-label="Color elegido" aria-pressed={isVariant} onClick={() => onView('variant')}>
+            <img src={variantImage(product.slug, values, 480)} alt="" width="480" height="480" loading="lazy" />
+          </button>
+        )}
         <button type="button" className={`bkf-gallery-thumb bkf-gallery-thumb-3d${is3d ? ' active' : ''}`} aria-label="Ver en 3D" aria-pressed={is3d}
-          onClick={() => onView(true)} onPointerEnter={loadProduct3d} onFocus={loadProduct3d}>
+          onClick={() => onView('3d')} onPointerEnter={loadProduct3d} onFocus={loadProduct3d}>
           <Icon name="cube" /> <span>3D</span>
         </button>
       </div>
@@ -62,22 +79,33 @@ function FichaMain({ product, path, category }) {
   const cfg = PRODUCT_3D[product.slug];
   const sectionRef = useRef(null);
   const actionsRef = useRef(null);
-  const [is3d, setIs3d] = useState(false);
+  const [view, setView] = useState('photo');
   const [values, setValues] = useState(() => (cfg ? initialValues(cfg) : {}));
   const [measures, setMeasures] = useState(true);
+  const galleryRef = useRef(null);
   const quoteReady = !cfg || canQuote(cfg, values);
   const variant = cfg ? cfg.describe(values) : 'Negro Mate';
+  const renders = hasVariantImages(product.slug);
   const add = () => addToCart(product, variant);
   const waPrice = whatsappUrlFor(priceQuestion(product), path);
-  const onView = (to3d) => {
-    if (to3d && !is3d) trackEvent('view_3d', { item_name: product.name, location: 'ficha_galeria', page_path: `${path}/` });
-    setIs3d(to3d);
+  const onView = (to) => {
+    if (to === '3d' && view !== '3d') trackEvent('view_3d', { item_name: product.name, location: 'ficha_galeria', page_path: `${path}/` });
+    setView(to);
   };
+  // Elegir una opción la muestra: con imágenes por combinación, el render (al instante, sin three.js); si no (la base,
+  // cuyas opciones son medidas), el 3D. Si el 3D ya está abierto, el modelo cambia ahí mismo.
   const pickOption = (update) => {
     setValues(update);
-    onView(true);
+    if (view !== '3d') onView(renders ? 'variant' : '3d');
+  };
+  const pickFromWall = (names) => {
+    pickOption((v) => ({ ...v, ...names }));
+    trackEvent('pick_variant', { item_name: product.name, color: cfg.describe({ ...values, ...names }), location: 'ficha_combinaciones', page_path: `${path}/` });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    galleryRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   };
   return (
+    <>
     <section ref={sectionRef} className="bkf-product-section section-padding pdp" aria-labelledby="pdp-title">
       <Breadcrumb current={product.name} trail={[{ to: '/catalogo/', label: 'Catálogo' }, { to: `/catalogo/${category.slug}/`, label: category.name }]} />
       <div className="bkf-product-grid pdp-grid">
@@ -86,8 +114,8 @@ function FichaMain({ product, path, category }) {
           <h1 id="pdp-title">{product.heading ?? product.name}</h1>
           <p className="bkf-tagline">{product.desc}</p>
         </header>
-        <div className="bkf-img-col pdp-media">
-          <FichaGallery product={product} cfg={cfg} is3d={is3d} values={values} measures={measures} onView={onView} onMeasures={setMeasures} />
+        <div className="bkf-img-col pdp-media" ref={galleryRef}>
+          <FichaGallery product={product} cfg={cfg} view={view} values={values} measures={measures} onView={onView} onMeasures={setMeasures} />
         </div>
         <div className="bkf-info-col pdp-buy">
           <div className="bkf-price-box">
@@ -120,6 +148,17 @@ function FichaMain({ product, path, category }) {
       <BuyBar targetRef={actionsRef} name={product.name} detail={quoteReady ? variant : 'Elegí la altura y la columna'} ready={quoteReady}
         onAdd={add} onChoose={() => focusMissingOption(sectionRef.current)} waHref={waPrice} />
     </section>
+    {renders && (
+      <VariantWall
+        slug={product.slug}
+        selected={values}
+        onPick={pickFromWall}
+        cta="ficha_combinaciones"
+        title={`Las combinaciones ${ofName(product)}`}
+        lead="Cinco acabados de estructura y tres colores de cuero. Tocá una combinación para verla arriba y agregarla al presupuesto."
+      />
+    )}
+    </>
   );
 }
 

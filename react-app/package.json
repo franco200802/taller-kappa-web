@@ -9,6 +9,7 @@
     "build:client": "vite build",
     "build:ssr": "vite build --ssr src/entry-server.jsx --outDir .ssr-build",
     "prerender": "node scripts/prerender.js",
+    "render:variants": "node scripts/render-variants.mjs",
     "preview": "vite preview",
     "test": "npm run test:unit",
     "test:unit": "node --test tests/unit/leads.test.mjs tests/unit/analytics.test.mjs",

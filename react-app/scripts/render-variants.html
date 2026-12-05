@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- Página interna del generador de imágenes por combinación (scripts/render-variants.mjs). Solo la sirve el servidor de
+     desarrollo de Vite mientras corre el script: no entra al build (Vite solo compila index.html). -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Render de variantes</title>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    #host { width: 100vw; height: 100vh; }
+    /* En el sitio, global.css estira el canvas al contenedor; acá no hay global.css. */
+    #host canvas { display: block; width: 100% !important; height: 100% !important; }
+  </style>
+</head>
+<body>
+  <div id="host"></div>
+  <script type="module">
+    import { createViewer } from '/src/lib/product3d.js';
+    import { PRODUCT_3D, initialValues, selectedItems } from '/src/data/product3d.js';
+    import { getProductBySlug } from '/src/data/products.js';
+    import { variantCombos, variantImage } from '/src/data/variants.js';
+
+    let viewer = null;
+    // Arma el visor con la combinación pedida (sin giro automático: es la misma vista con la que arranca el visor 3D).
+    window.renderVariant = (slug, index) => {
+      viewer?.dispose();
+      const host = document.getElementById('host');
+      host.innerHTML = '';
+      const cfg = PRODUCT_3D[slug];
+      const { picks } = variantCombos(slug)[index];
+      // Igual que la ficha: nombres elegidos (los que no están en la combinación, los iniciales) → ítems completos.
+      const names = { ...initialValues(cfg), ...Object.fromEntries(Object.entries(picks).map(([k, v]) => [k, v.name])) };
+      const values = selectedItems(cfg, names);
+      viewer = createViewer(host, { model: slug, dimensions: getProductBySlug(slug).dimensions, values, reducedMotion: true });
+      return variantImage(slug, values, 0).replace(/-0\.webp$/, '');
+    };
+    window.comboCount = (slug) => variantCombos(slug).length;
+    // Contorno de lo dibujado (píxeles con alfa) en una captura PNG: así el recorte sigue al producto y su sombra.
+    window.alphaBox = (dataUrl, threshold = 24) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas');
+        c.width = img.width; c.height = img.height;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const { data } = ctx.getImageData(0, 0, c.width, c.height);
+        let x0 = c.width, y0 = c.height, x1 = 0, y1 = 0;
+        for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+          if (data[(y * c.width + x) * 4 + 3] > threshold) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+        }
+        resolve({ x0, y0, x1, y1, w: c.width, h: c.height });
+      };
+      img.src = dataUrl;
+    });
+    window.ready = true;
+  </script>
+</body>
+</html>

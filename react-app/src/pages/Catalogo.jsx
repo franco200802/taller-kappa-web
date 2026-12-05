@@ -3,6 +3,7 @@ import Icon from '../components/Icon';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
 import Seo from '../components/Seo';
+import ProductSwatches from '../components/ProductSwatches';
 import Picture from '../components/Picture';
 import Modal from '../components/Modal';
 import ProductTable from '../components/ProductTable';
@@ -151,6 +152,7 @@ function ProductCard({ p, onOpen, priority = false }) {
         <p className="card-eyebrow">{category}{p.badge && <> · {p.badge}</>}</p>
         <h2 className="card-title">{detailHref ? <Link to={detailHref}>{p.name}</Link> : p.name}</h2>
         <p className="card-specs-preview">{p.specs?.[0] || ''}</p>
+        {p.slug && <ProductSwatches slug={p.slug} />}
         <div className="card-actions">
           {variant ? (
             <button type="button" className="btn-add-cart" onClick={() => addToCart(p, variant)}><Icon name="plus" /> Agregar al presupuesto</button>
