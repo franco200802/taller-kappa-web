@@ -201,6 +201,63 @@ Para cotizar, mandanos por WhatsApp (11 6124-2498):
 Fabricamos en San Martín, Buenos Aires.
 
 #estructurasmetalicas #herreria #fabricantesdemuebles #muebleria #tapiceria #hierro #mueblesamedida #buenosaires"""),
+dict(id="v1", file="V1-donde-queda-lindo-un-bkf", titulo="¿Dónde queda lindo un BKF? (con voz)", formato="Voz en off · decoración",
+  publico="Particulares que piensan dónde ponerlo (living, dormitorio, regalo)", objetivo="Que se imaginen el sillón en su casa y entren a elegirlo",
+  producto="Sillón BKF Premium y Banco BKF", path="/sillon-bkf/", hook="Voz: «¿Dónde queda lindo un sillón BKF?» sobre la foto real en un living",
+  cta="Elegí el tuyo en la web",
+  guion=[("0,0-2,6","Foto real del sillón en un living","¿Dónde queda lindo un BKF?","voz"),
+         ("2,6-6,5","Acercamiento hacia la ventana","En el living, junto a la ventana","voz"),
+         ("6,5-9,5","Sillón en un rincón (fondo editado, rotulado)","En ese rincón vacío","voz"),
+         ("9,5-13,0","Cama dibujada y el banco BKF al pie (render, rotulado)","En el dormitorio, al pie de la cama","voz"),
+         ("13,0-16,1","Dos primeros planos: cuero y estructura","Hierro macizo de 12 mm · Cuero vacuno curtido al vegetal","voz"),
+         ("16,1-19,5","Cierre","Elegí el tuyo en la web · WhatsApp","voz + pop")],
+  fuentes="Voz: ElevenLabs eleven_v4, voz «Santiago» (acento porteño), toma A. Texto dicho: «¿Dónde queda lindo un sillón BKF? En el living, al lado de una ventana, para leer con la luz de la tarde. En ese rincón vacío que pide algo con carácter. Y en el dormitorio, con el banco BKF al pie de la cama. Hierro macizo y cuero vacuno, hecho en San Martín. Elegí el tuyo en la web.» Usos: «interiores residenciales» y banco «pie de cama» (products.js). Subtítulos palabra por palabra con los tiempos de la propia generación.",
+  caption="""¿Dónde queda lindo un sillón BKF? 🛋️
+
+En el living, al lado de una ventana. En ese rincón vacío que pide algo con carácter. Y en el dormitorio, con el banco BKF al pie de la cama.
+
+Hierro macizo de 12 mm y cuero vacuno curtido al vegetal, hecho en nuestro taller de San Martín. Elegí estructura y cuero en la web (link en la bio) o escribinos al 11 6124-2498.
+
+¿Dónde lo pondrías vos? 👇
+
+#sillonbkf #decoracion #living #dormitorio #disenodeinteriores #ideasdeco #disenoargentino"""),
+ dict(id="v2", file="V2-base-flat-para-tu-bar", titulo="Base Flat para tu bar (con voz)", formato="Voz en off · B2B gastronomía",
+  publico="Dueños y encargados de bares, cafeterías y restaurantes", objetivo="Consultas por cantidad de Base de Mesa Flat",
+  producto="Base de Mesa Flat", path="/catalogo/base-de-mesa-flat/", hook="Voz: «Si tenés un bar, esto te interesa» con la base temblando",
+  cta="Pedí presupuesto por cantidad: cantidad, altura y zona",
+  guion=[("0,0-2,5","Base temblando","¿Tenés un bar?","voz"),
+         ("2,5-8,5","Foto de la base, baja hasta el disco","Chapa torneada de 10 mm · Pesada: la mesa no baila","voz"),
+         ("8,5-14,7","Fondo desenfocado y números grandes","73 cm · mesa / 105 cm · barra / Admite tapas grandes","voz"),
+         ("14,7-17,3","Logo YPF","Ya la usan las tiendas YPF Full","voz"),
+         ("17,3-20,9","Cierre","Pedí presupuesto por cantidad · WhatsApp","voz + pop")],
+  fuentes="Voz: ElevenLabs eleven_v4, voz «Franco» (publicitaria, argentina), toma A. Texto dicho: «Si tenés un bar, esto te interesa. La Base Flat es de chapa torneada de diez milímetros: pesada, para que la mesa no baile. Viene en setenta y tres centímetros para mesa y ciento cinco para barra, y aguanta tapas grandes. Ya la usan las tiendas YPF Full. Pedinos presupuesto por cantidad, por WhatsApp.» Datos: ficha y FAQ de la Base Flat; YPF Full nombrable desde el 25/11/2026.",
+  caption="""Si tenés un bar, esto te interesa 👇
+
+La Base de Mesa Flat es de chapa torneada de 10 mm: pesada, para que la mesa no baile. Viene en 73 cm para mesa y 105 cm para barra, y admite tapas grandes. Ya la usan las tiendas YPF Full.
+
+Cotizamos por cantidad: escribinos al 11 6124-2498 con cantidad, altura y zona de entrega.
+
+#basesdemesa #bares #cafeterias #restaurantes #mobiliariogastronomico #equipamientogastronomico #buenosaires"""),
+ dict(id="v3", file="V3-para-que-sirve-el-banco-bkf", titulo="¿Para qué sirve el banco BKF? (con voz)", formato="Voz en off · usos / venta cruzada",
+  publico="Particulares (quienes miran el sillón y quienes buscan pie de cama)", objetivo="Sumar el banco al presupuesto",
+  producto="Banco BKF", path="/catalogo/banco-bkf/", hook="Voz: «¿Para qué sirve el banco BKF?» con el banco cambiando de color",
+  cta="Pedilo solo o con el sillón",
+  guion=[("0,0-2,3","Banco cambiando de color (renders)","¿Para qué sirve el banco BKF?","voz"),
+         ("2,3-6,3","Cama dibujada y el banco al pie","Al pie de la cama, para dejar la ropa o calzarte","voz"),
+         ("6,3-8,9","Sillón y banco a escala real (renders)","Al lado del sillón, para apoyar los pies","voz"),
+         ("8,9-11,5","Foto del banco (fondo editado, rotulado)","O asiento extra cuando llegan visitas","voz"),
+         ("11,5-15,3","Render con medidas","38 cm de ancho · 38 de profundidad · 45 de alto","voz"),
+         ("15,3-18,7","Cierre","Pedilo solo o con el sillón · WhatsApp","voz + pop")],
+  fuentes="Voz: ElevenLabs eleven_v4, voz «Santiago», toma A. Texto dicho: «¿Para qué sirve el banco BKF? Al pie de la cama, para dejar la ropa o sentarte a calzarte. Al lado del sillón, para apoyar los pies. O como asiento extra cuando llegan visitas. Mide treinta y ocho por treinta y ocho, y cuarenta y cinco de alto. Pedilo solo, o junto con el sillón.» Usos publicados: pie de cama y asiento auxiliar; «apoyar los pies» y «para visitas» son ejemplos de uso, no características nuevas.",
+  caption="""¿Para qué sirve el banco BKF? 🤔
+
+▪️ Al pie de la cama, para dejar la ropa o sentarte a calzarte
+▪️ Al lado del sillón, para apoyar los pies
+▪️ Como asiento extra cuando llegan visitas
+
+Mide 38 × 38 cm y 45 de alto, en hierro macizo de 12 mm con asiento de cuero (negro, marrón o natural). Pedilo solo o junto con el sillón: 11 6124-2498 · link en la bio.
+
+#bancobkf #sillonbkf #piedecama #decoracion #dormitorio #ideasdeco #hechoenargentina"""),
 ]
 EXTRA = [
  ("r10", "Un día en el taller (POV)", "Proceso real", "Todos", "Mostrar fábrica real: el formato que más confianza genera",

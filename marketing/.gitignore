@@ -4,3 +4,4 @@ instagram/reels/_*
 instagram/_motor/sfx/*.wav
 instagram/_motor/assets/variantes/
 instagram/_motor/__pycache__/
+instagram/_motor/voz/*.mp3

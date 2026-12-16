@@ -16,6 +16,8 @@ Ritmo: **3 Reels por semana** (lunes, miércoles y viernes, entre 12 y 14 o 19 y
 | Lun 11/1 | R09 · Cómo pedir en 3 pasos (fijarlo en el destacado «Cómo pedir») | Particulares | Enlace a `/sillon-bkf/` con `utm_content=r09` |
 | Mié 13/1 | R10 · Un día en el taller (si hay video) | Ambos | — |
 
+**Con voz (cuando se resuelva la licencia o grabes tu voz):** V1 reemplaza o acompaña a R01 en la semana 1 (mismo público, más «dónde lo pongo»); V2 va en la semana 2 como segunda pieza para bares; V3 después de R08. Los de voz suelen retener mejor: intercalarlos 1 por semana y comparar con los mudos en las estadísticas.
+
 Después de cada publicación: responder todos los comentarios en la primera hora (Instagram lo premia) y, a quien pregunte precio, pedir por mensaje producto, color, cantidad y zona.
 
 Los enlaces con origen para historias se arman en `../herramienta-dueno/centro-consultas.html` (sección 4).

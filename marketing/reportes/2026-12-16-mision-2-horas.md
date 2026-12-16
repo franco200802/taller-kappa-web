@@ -26,6 +26,16 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 | R09 | ¿Cuánto sale un BKF? Cómo pedir en 3 pasos (capturas reales del sitio) | Particulares que preguntan precio | 21,2 s |
 | R11 | Solo la estructura (fabricantes, mueblerías) | Fabricantes, tapiceros, estudios | 20,0 s |
 
+- **3 Reels con voz en off** (pedido en la continuación), con subtítulos palabra por palabra sincronizados con la voz:
+
+| # | Reel | Voz | Público | Duración |
+|---|---|---|---|---|
+| V1 | ¿Dónde queda lindo un BKF? (living, rincón, dormitorio) | Santiago (porteño) | Particulares | 19,5 s |
+| V2 | Base Flat para tu bar (10 mm, 73/105 cm, YPF Full) | Franco (publicitaria) | Bares | 20,9 s |
+| V3 | ¿Para qué sirve el banco BKF? (pie de cama, apoyapiés, visitas, medidas) | Santiago | Particulares | 18,7 s |
+
+  Voces generadas con ElevenLabs (cuenta conectada, plan gratis): 1.734 créditos de los ~3.000 que quedaban este mes, 2 tomas por guion (la B queda en `_motor/voz/` como alternativa). Volumen −14 LUFS; earshot confirma la voz en primer plano y sin cortes.
+  **Antes de publicar V1-V3 — licencia:** el plan gratis de ElevenLabs no da licencia comercial (pide atribución y uso no comercial; verificalo en tu cuenta). Opciones: (a) pasar la cuenta a un plan pago (Starter es el más barato con licencia comercial) y regenerar o conservar estas tomas según lo que diga la licencia; (b) **grabar vos la voz** con el celular leyendo el mismo texto (está en cada ficha): suena más auténtico para una fábrica y el motor la monta igual (`python voz.py`, cambiando el archivo y recalculando tiempos); (c) publicar solo los 10 Reels sin voz. CONFIRMAR.
 - Guiones sin producir: R10 un día en el taller (necesita video real) y R12 del boceto al mueble (necesita un boceto real y la foto del trabajo, con permiso).
 - **Portadas de destacados** (BKF, Bares, Clientes, Cómo pedir, Garantía): `portadas/destacados/`.
 - **Honestidad del material:** todo dato en pantalla sale de la web publicada y confirmada. Fotos con fondo editado rotuladas «fondo editado digitalmente», renders rotulados «Render 3D», animación de R03 rotulada «Animación ilustrativa». Audio: efectos y cama generados localmente con earshot (libres de uso), mezcla en dos pasadas: los 10 quedan entre −14,6 y −15,3 LUFS con picos de −1,0 dBTP o menos (medido sobre el MP4 final).
@@ -62,7 +72,7 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 - En la ficha del sillón, el texto animado «Se pide en negro mate / blanco crema / …» va rotando justo arriba del selector: en una captura (y para quien lo mira medio segundo) puede leerse «negro mate» con Cromado elegido. Sugerencia: que muestre el color elegido cuando hay uno.
 
 ## G. Próximos pasos (en orden)
-1. Mirar los 10 Reels y decir cuáles van (y confirmar logos en R06 y la frase de R05).
+1. Mirar los 10 Reels + 3 con voz y decir cuáles van (y elegir la opción de licencia para los de voz) (y confirmar logos en R06 y la frase de R05).
 2. Aprobar la bio y el nombre nuevos (`auditoria-perfil.md`) y crear los destacados.
 3. Publicar R01 y R05 esta semana (calendario).
 4. Pedirle a Duet que lea y responda el documento.

@@ -1,0 +1,13 @@
+"""Tiempos de cada palabra (ElevenLabs eleven_v4, toma A de cada guion). (texto, inicio, fin) en segundos."""
+def _p(s):
+    out = []
+    for tok in s.split("|"):
+        w, a, b = tok.rsplit(" ", 2)
+        out.append((w.strip(), float(a), float(b)))
+    return out
+
+V1 = _p("¿Dónde 0 .32|queda .44 .56|lindo .6 .88|un .96 1.04|sillón 1.08 1.36|BKF? 1.44 2.16|En 2.64 2.68|el 2.72 2.8|living, 3 3.44|al 3.48 3.52|lado 3.6 3.76|de 3.8 3.84|una 3.92 4|ventana, 4.08 4.72|para 4.8 4.88|leer 4.96 5.12|con 5.2 5.28|la 5.32 5.36|luz 5.44 5.52|de 5.6 5.64|la 5.68 5.72|tarde. 5.76 6.24|En 6.56 6.64|ese 6.72 6.8|rincón 6.88 7.2|vacío 7.32 7.68|que 7.76 7.84|pide 7.92 8.08|algo 8.2 8.32|con 8.4 8.48|carácter. 8.56 9.32|Y 9.52 9.56|en 9.6 9.64|el 9.68 9.72|dormitorio, 9.76 10.56|con 10.64 10.72|el 10.76 10.8|banco 10.88 11.12|BKF 11.2 11.76|al 11.8 11.84|pie 12 12.08|de 12.12 12.16|la 12.24 12.28|cama. 12.32 12.84|Hierro 13.04 13.28|macizo 13.36 13.84|y 13.88 13.92|cuero 14 14.24|vacuno, 14.36 14.88|hecho 14.96 15.12|en 15.16 15.2|San 15.28 15.36|Martín. 15.44 16.16|Elegí 16.2 16.48|el 16.52 16.56|tuyo 16.64 16.8|en 16.84 16.88|la 16.96 17|web. 17.04 17.52")
+
+V2 = _p("Si 0 .16|tenés .24 .48|un .52 .56|bar, .64 1.12|esto 1.28 1.44|te 1.48 1.52|interesa. 1.6 2.16|La 2.56 2.64|Base 2.72 2.96|Flat 3.04 3.36|es 3.44 3.52|de 3.56 3.6|chapa 3.68 3.92|torneada 4 4.48|de 4.52 4.56|10 4.64 4.88|milímetros: 4.96 5.92|pesada, 6.04 6.72|para 6.8 6.88|que 6.92 6.96|la 7.04 7.12|mesa 7.24 7.44|no 7.52 7.68|baile. 7.76 8.16|Viene 8.64 8.88|en 8.92 8.96|73 9.04 9.6|centímetros 9.68 10.24|para 10.32 10.4|mesa 10.48 10.8|y 10.96 11.04|105 11.12 11.84|para 11.92 12.08|barra, 12.16 12.8|y 12.84 12.88|aguanta 12.96 13.36|tapas 13.44 13.76|grandes. 13.84 14.4|Ya 14.8 14.96|la 15 15.04|usan 15.12 15.28|las 15.36 15.44|tiendas 15.52 15.92|YPF 16 16.56|Full. 16.64 16.96|Pedinos 17.36 17.76|presupuesto 17.84 18.24|por 18.32 18.4|cantidad, 18.48 19.2|por 19.28 19.36|WhatsApp. 19.6 20.08")
+
+V3 = _p("¿Para 0 .16|qué .24 .32|sirve .4 .72|el .76 .8|banco .88 1.12|BKF? 1.2 2|Al 2.4 2.48|pie 2.56 2.64|de 2.72 2.76|la 2.8 2.88|cama, 2.96 3.52|para 3.6 3.68|dejar 3.72 3.92|la 4 4.08|ropa 4.28 4.48|o 4.56 4.72|sentarte 4.8 5.2|a 5.24 5.28|calzarte. 5.36 5.92|Al 6.32 6.4|lado 6.48 6.64|del 6.72 6.8|sillón, 6.88 7.52|para 7.6 7.68|apoyar 7.76 8.08|los 8.16 8.24|pies. 8.32 8.64|O 8.96 9.04|como 9.12 9.36|asiento 9.44 9.76|extra 9.84 10.08|cuando 10.16 10.32|llegan 10.4 10.64|visitas. 10.72 11.4|Mide 11.6 11.84|38 11.92 12.56|por 12.64 12.8|38, 12.84 13.68|y 13.72 13.76|45 13.84 14.4|de 14.56 14.64|alto. 14.8 15.28|Pedilo 15.36 15.68|solo, 15.76 16.24|o 16.32 16.4|junto 16.48 16.72|con 16.8 16.88|el 16.92 16.96|sillón. 17 17.6")
