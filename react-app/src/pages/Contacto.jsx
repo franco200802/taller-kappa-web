@@ -5,6 +5,7 @@ import { useCart } from '../context/CartContext';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
 import { trackEvent } from '../lib/analytics';
+import { withOrigin } from '../lib/origin';
 import { isFirebaseConfigured, loadFireDB } from '../lib/firebaseConfig';
 import { whatsappUrl, WHATSAPP_DISPLAY, CONTACT_EMAIL } from '../data/contact';
 import { BUSINESS, addressLine, googleProfileUrl, googleReviewUrl } from '../data/business';
@@ -33,7 +34,7 @@ export default function Contacto() {
     trackEvent('whatsapp_click', { location: 'contacto_form', interest: form.interest || '(sin especificar)' });
     const interestLine = form.interest ? `\nMe interesa: ${form.interest}` : '';
     const zoneLine = form.zone.trim() ? `\nZona de entrega: ${form.zone.trim()}` : '';
-    const link = whatsappUrl(`Hola, soy ${form.name.trim()}.${interestLine}${zoneLine}\n\n${form.message.trim()}`);
+    const link = withOrigin(whatsappUrl(`Hola, soy ${form.name.trim()}.${interestLine}${zoneLine}\n\n${form.message.trim()}`));
     setRetryLink(link);
     window.open(link, '_blank', 'noopener,noreferrer');
 
