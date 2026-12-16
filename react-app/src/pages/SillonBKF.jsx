@@ -74,6 +74,9 @@ export default function SillonBKF() {
   const current = typeof shot === 'number' ? SHOTS[shot] : SHOTS[0];
   const [values3d, setValues3d] = useState(() => initialValues(CONFIG_3D));
   const [measures, setMeasures] = useState(true);
+  // Hasta que la persona elige, el texto animado muestra los colores posibles; después, lo elegido (antes seguía
+  // rotando y podía leerse «negro mate» con Cromado seleccionado). Arranca en false en el servidor y el cliente.
+  const [picked, setPicked] = useState(false);
   const actionsRef = useRef(null);
   const galleryRef = useRef(null);
   const variant = CONFIG_3D.describe(values3d);
@@ -83,9 +86,10 @@ export default function SillonBKF() {
   // Desde la grilla de combinaciones de la home se llega con la combinación en el estado de la navegación. Se aplica
   // después de montar (no en el estado inicial), así el HTML prerenderizado y la hidratación no cambian.
   useEffect(() => {
-    const picked = location.state?.variant;
-    if (!picked) return;
-    setValues3d((v) => ({ ...v, ...picked }));
+    const fromHome = location.state?.variant;
+    if (!fromHome) return;
+    setValues3d((v) => ({ ...v, ...fromHome }));
+    setPicked(true);
     setShot('variant');
   }, [location.state]);
 
@@ -100,6 +104,7 @@ export default function SillonBKF() {
   // three.js) y, si el 3D ya estaba abierto, el modelo cambia de color. Antes pasaba siempre al 3D.
   const pickOption = (update) => {
     setValues3d(update);
+    setPicked(true);
     if (!is3d) setShot('variant');
   };
   // Elegir desde la grilla de combinaciones: la misma elección, y la galería sube a la vista.
@@ -183,7 +188,9 @@ export default function SillonBKF() {
             <div className="bkf-choose">
               <p className="bkf-typed">
                 Se pide en{' '}
-                <TypeWriter sequences={FINISHES} srText="negro mate, blanco crema, cromado, verde oliva, rojo Kappa o el color que necesites" />
+                {picked
+                  ? <span className="typewriter-text" aria-live="polite">{variant}</span>
+                  : <TypeWriter sequences={FINISHES} srText="negro mate, blanco crema, cromado, verde oliva, rojo Kappa o el color que necesites" />}
               </p>
               <Product3DOptions slug={PRODUCT.slug} values={values3d} onChange={pickOption} />
             </div>
