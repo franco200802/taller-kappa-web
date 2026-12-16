@@ -258,6 +258,82 @@ Cotizamos por cantidad: escribinos al 11 6124-2498 con cantidad, altura y zona d
 Mide 38 × 38 cm y 45 de alto, en hierro macizo de 12 mm con asiento de cuero (negro, marrón o natural). Pedilo solo o junto con el sillón: 11 6124-2498 · link en la bio.
 
 #bancobkf #sillonbkf #piedecama #decoracion #dormitorio #ideasdeco #hechoenargentina"""),
+dict(id="r13", file="R13-4-mitos-del-bkf", titulo="4 mitos del sillón BKF", formato="Educativo / mitos (comentarios y guardados)",
+  publico="Particulares curiosos y en etapa de compra", objetivo="Alcance y autoridad: posicionar a Taller Kappa como quien sabe del BKF",
+  producto="Sillón BKF Premium", path="/bkf/", hook="«4 mitos del sillón BKF»", cta="¿Lo querés en tu casa? Elegí estructura y cuero en la web",
+  guion=[("0,0-2,4","Placa negra","4 mitos del sillón BKF · ¿Cuál creías vos?","golpe"),
+         ("2,4-6,4","Render · mito tachado","«BKF es una marca» → son las iniciales de Bonet, Kurchan y Ferrari Hardoy (1938)","whoosh + golpe"),
+         ("6,4-10,4","Base Flat · mito tachado","«Existe la mesa BKF» → BKF es un sillón; para mesas hacemos bases, como la Base Flat","whoosh + golpe"),
+         ("10,4-14,4","Colores rotando","«Viene en negro o marrón y listo» → 5 acabados × 3 cueros, y a medida sin costo adicional","whoosh + golpe"),
+         ("14,4-18,4","Primer plano de la estructura","«Son todos iguales» → preguntá de qué es la estructura y qué diámetro tiene; el nuestro, hierro redondo macizo de 12 mm","whoosh + golpe"),
+         ("18,4-21,6","Cierre","¿Lo querés en tu casa?","pop")],
+  fuentes="products.js (definición y FAQ «¿Existe una mesa BKF?»), GuiaBKF.jsx («si es de hierro macizo redondo o de tubo, y qué diámetro tiene»). No se afirma nada de otros fabricantes.",
+  caption="""4 mitos del sillón BKF 👇
+
+1️⃣ «BKF es una marca» → Son las iniciales de Antonio Bonet, Juan Kurchan y Jorge Ferrari Hardoy, que lo diseñaron en Buenos Aires en 1938.
+2️⃣ «Existe la mesa BKF» → BKF es el nombre de un sillón. Para mesas hacemos bases, como la Base Flat.
+3️⃣ «Viene en negro o marrón y listo» → Lo hacemos en 5 acabados de estructura y 3 colores de cuero, y a medida sin costo adicional.
+4️⃣ «Son todos iguales» → Preguntá de qué es la estructura y qué diámetro tiene. El nuestro: hierro redondo macizo de 12 mm.
+
+¿Cuál creías vos? Contanos en los comentarios.
+
+#sillonbkf #bkf #disenoargentino #mitos #decoracion #mueblesdediseno"""),
+ dict(id="r14", file="R14-hierro-macizo-o-tubo", titulo="Hierro macizo o tubo: qué preguntar", formato="Educativo / comparación",
+  publico="Particulares que comparan opciones antes de comprar", objetivo="Que pregunten por la estructura y valoren el hierro macizo",
+  producto="Sillón BKF Premium", path="/sillon-bkf/", hook="«Dos sillones pueden verse iguales…»", cta="Preguntanos lo que quieras por WhatsApp",
+  guion=[("0,0-2,6","Dos renders iguales","Dos sillones pueden verse iguales…","golpe"),
+         ("2,6-6,2","Corte de un tubo (hueco) y de una varilla maciza (ilustración, rotulada)","…y ser muy distintos por dentro","metal"),
+         ("6,2-9,4","Placa","Antes de comprar, preguntá: ¿es de hierro macizo o de tubo? ¿qué diámetro tiene?","golpe"),
+         ("9,4-13,2","Primer plano de la estructura","El nuestro: hierro redondo macizo de 12 mm · sin tubos ni rellenos · garantía de por vida","whoosh"),
+         ("13,2-16,4","Cierre","Preguntanos lo que quieras","pop")],
+  fuentes="faq.js y product3d.js («sin tubos ni rellenos»), GuiaBKF.jsx (qué preguntar), garantía de /garantia/. Educativo: no compara con marcas ni dice que el tubo sea peor; solo explica la diferencia y qué preguntar.",
+  caption="""Dos sillones pueden verse iguales y ser muy distintos por dentro.
+
+Antes de comprar un BKF, preguntá:
+▪️ ¿La estructura es de hierro macizo o de tubo?
+▪️ ¿Qué diámetro tiene?
+
+El nuestro es de hierro redondo macizo de 12 mm, sin tubos ni rellenos, y la estructura tiene garantía de por vida.
+
+¿Dudas? Escribinos al 11 6124-2498.
+
+#sillonbkf #hierro #mueblesdecalidad #comprainteligente #decoracion #hechoenargentina"""),
+ dict(id="e1", file="E1-bkf-chair-made-in-buenos-aires", titulo="The BKF chair, still made in Buenos Aires (inglés)", formato="Inglés · arquitectos, interioristas y público extranjero",
+  publico="Arquitectos e interioristas que trabajan en inglés; extranjeros en Buenos Aires", objetivo="Consultas de proyectos y especificación",
+  producto="Sillón BKF Premium", path="/sillon-bkf/", hook="«Designed in Buenos Aires, 1938»", cta="Specifying furniture for a project? Quotes by WhatsApp",
+  guion=[("0,0-2,6","Dibujo del sillón trazándose","Designed in Buenos Aires, 1938","golpe"),
+         ("2,6-6,2","B · K · F con los nombres","Antonio Bonet · Juan Kurchan · Jorge Ferrari Hardoy. Three architects. Their initials named the chair.","whoosh"),
+         ("6,2-9,6","Foto real en un living","Still made in Buenos Aires · Solid 12 mm round iron frame · Vegetable-tanned cowhide","whoosh"),
+         ("9,6-13,0","Colores (renders, rotulados)","5 frame finishes × 3 leathers. Custom sizes at no extra cost.","golpe"),
+         ("13,0-16,4","Cierre","Specifying furniture for a project? · WhatsApp +54 11 6124-2498","pop")],
+  fuentes="Los mismos datos que R01 y la ficha, traducidos. No dice que respondan en inglés ni que envíen al exterior (no confirmado).",
+  caption="""Designed in Buenos Aires in 1938 by Antonio Bonet, Juan Kurchan and Jorge Ferrari Hardoy, the BKF chair is still made here.
+
+Ours: solid 12 mm round iron frame and vegetable-tanned cowhide, in 5 frame finishes and 3 leathers, with custom sizes at no extra cost. Made in our workshop in San Martín, Buenos Aires.
+
+Specifying furniture for a project? Message us on WhatsApp: +54 11 6124-2498 · tallerkappa.com.ar
+
+#bkfchair #butterflychair #argentinedesign #interiordesign #architecture #buenosaires #furnituredesign"""),
+ dict(id="e2", file="E2-custom-iron-frames-for-architects", titulo="Custom iron frames from your drawing (inglés)", formato="Inglés · B2B arquitectos e interioristas",
+  publico="Estudios de arquitectura e interiorismo, fabricantes", objetivo="Que manden planos para cotizar estructuras",
+  producto="Estructuras a medida", path="/mobiliario-comercial/", hook="«Architects & interior designers: send us the drawing»",
+  cta="Get a quote: the piece, sizes or drawing, quantity, finish, delivery area",
+  guion=[("0,0-2,6","Placa negra","Architects & interior designers: send us the drawing","golpe"),
+         ("2,6-7,8","Dos dibujos de línea (rotulados «Illustration»)","Chair frames · Table bases","whoosh x2"),
+         ("7,8-10,8","Placa roja","We build the iron frame from a plan, a sketch or a photo. Frame only is fine too.","golpe"),
+         ("10,8-13,8","Logos","Our iron furniture is in: YPF Full, McDonald's, Sandro","whoosh"),
+         ("13,8-17,4","Lista","To quote, send us: the piece, sizes or drawing, quantity, finish or colour, delivery area","ticks"),
+         ("17,4-20,8","Cierre","Get a quote · WhatsApp +54 11 6124-2498","pop")],
+  fuentes="Mismo contenido que R11 (confirmado el 25/11/2026) y clientes nombrables (YPF Full, McDonald's, Sandro), traducidos.",
+  caption="""Architects & interior designers: send us the drawing.
+
+We build the iron frame for chairs, tables, benches and table bases from a plan, a sketch or a photo. Frame only is fine too. Our iron furniture is in YPF Full stores, McDonald's and Sandro.
+
+To quote, send us the piece, sizes or drawing, quantity, finish and delivery area on WhatsApp: +54 11 6124-2498.
+
+Made in San Martín, Buenos Aires.
+
+#architecture #interiordesign #customfurniture #metalwork #ironfurniture #buenosaires #hospitalitydesign"""),
 ]
 EXTRA = [
  ("r10", "Un día en el taller (POV)", "Proceso real", "Todos", "Mostrar fábrica real: el formato que más confianza genera",

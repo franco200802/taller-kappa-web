@@ -16,6 +16,8 @@ Ritmo: **3 Reels por semana** (lunes, miércoles y viernes, entre 12 y 14 o 19 y
 | Lun 11/1 | R09 · Cómo pedir en 3 pasos (fijarlo en el destacado «Cómo pedir») | Particulares | Enlace a `/sillon-bkf/` con `utm_content=r09` |
 | Mié 13/1 | R10 · Un día en el taller (si hay video) | Ambos | — |
 
+**Tanda 2:** R13 (mitos) y R14 (macizo o tubo) entran en la semana 3, uno cada uno, en lugar de R04 si R04 rinde poco. E1 y E2 (inglés) van como colaboraciones o se mandan directo a estudios de arquitectura; en el feed, 1 cada 2 semanas como máximo para no confundir al público local.
+
 **Con voz (cuando se resuelva la licencia o grabes tu voz):** V1 reemplaza o acompaña a R01 en la semana 1 (mismo público, más «dónde lo pongo»); V2 va en la semana 2 como segunda pieza para bares; V3 después de R08. Los de voz suelen retener mejor: intercalarlos 1 por semana y comparar con los mudos en las estadísticas.
 
 Después de cada publicación: responder todos los comentarios en la primera hora (Instagram lo premia) y, a quien pregunte precio, pedir por mensaje producto, color, cantidad y zona.

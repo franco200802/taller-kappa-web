@@ -24,6 +24,11 @@ Relevado con la sesión abierta en Chrome. No se cambió nada del perfil.
 4. **No hay video del taller**: es lo que más confianza da en una fábrica y lo que más se comparte (ver estrategia §5).
 5. **Sin destacados** que respondan «¿cuánto sale? ¿cómo pido? ¿hacen envíos?» al que llega por primera vez.
 
+## Aplicado el 16/12/2026 (con OK del dueño en el chat)
+- **Nombre:** `Taller Kappa | Sillón BKF y bases de mesa` (Centro de cuentas; Instagram permite 2 cambios cada 14 días).
+- **Bio:** «Fábrica de muebles de hierro y cuero en San Martín, Bs. As. / Sillón BKF · Bases de mesa para bares · A medida / Cotizá por WhatsApp: 11 6124-2498 👇» (144 caracteres). Verificado en el perfil. En la compu, la tercera línea queda detrás de «más»; en el celular se ve entera.
+- **Destacados: no se pudieron crear.** Instagram solo arma destacados con historias ya publicadas, y el perfil no tiene ninguna. Cuando publiques historias (una por Reel, con el sticker de enlace), se agregan al destacado y se le pone la portada de `portadas/destacados/`.
+
 ## Propuesta de reactivación (para aprobar)
 
 **Nombre:** `Taller Kappa · Sillón BKF y bases de mesa`

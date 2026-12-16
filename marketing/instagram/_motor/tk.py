@@ -215,14 +215,15 @@ def draw_lines(canvas, name, p, box=(0, 0, W, H), color=HIERRO, width=3, **kw):
 
 
 # ------------------------------------------------------------------ cierre común
-def end_card(canvas, t, d, cta="Pedí tu presupuesto por WhatsApp", sub=None):
+def end_card(canvas, t, d, cta="Pedí tu presupuesto por WhatsApp", sub=None, en=False):
     canvas.paste(HIERRO, (0, 0, W, H))
     logo_mark(canvas, (W // 2, 520), 240, prog(t, 0, .4))
     text(canvas, cta, "serif", 92, (W // 2, 720), BLANCO, prog(t, .15, .6), max_w=900, align="center", lh=1.05)
     if sub:
         text(canvas, sub, "archivo", 40, (W // 2, 1000), LINEA, prog(t, .35, .5), max_w=860, align="center", weight=500)
-    pill(canvas, "WhatsApp " + WHATSAPP, (W // 2, 1150), BLANCO, WA, 42, prog(t, .5, .4), center=True, weight=700)
-    text(canvas, WEB + "  ·  link en la bio", "archivo", 34, (W // 2, 1290), LINEA, prog(t, .7, .4),
+    pill(canvas, "WhatsApp " + ("+54 11 6124-2498" if en else WHATSAPP), (W // 2, 1150), BLANCO, WA, 42, prog(t, .5, .4),
+         center=True, weight=700)
+    text(canvas, WEB + ("  ·  link in bio" if en else "  ·  link en la bio"), "archivo", 34, (W // 2, 1290), LINEA, prog(t, .7, .4),
          align="center", weight=500)
 
 

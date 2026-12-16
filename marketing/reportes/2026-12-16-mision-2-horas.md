@@ -36,6 +36,7 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 
   Voces generadas con ElevenLabs (cuenta conectada, plan gratis): 1.734 créditos de los ~3.000 que quedaban este mes, 2 tomas por guion (la B queda en `_motor/voz/` como alternativa). Volumen −14 LUFS; earshot confirma la voz en primer plano y sin cortes.
   **Antes de publicar V1-V3 — licencia:** el plan gratis de ElevenLabs no da licencia comercial (pide atribución y uso no comercial; verificalo en tu cuenta). Opciones: (a) pasar la cuenta a un plan pago (Starter es el más barato con licencia comercial) y regenerar o conservar estas tomas según lo que diga la licencia; (b) **grabar vos la voz** con el celular leyendo el mismo texto (está en cada ficha): suena más auténtico para una fábrica y el motor la monta igual (`python voz.py`, cambiando el archivo y recalculando tiempos); (c) publicar solo los 10 Reels sin voz. CONFIRMAR.
+- **Tanda 2 (pedida después):** R13 «4 mitos del sillón BKF» (21,6 s), R14 «Hierro macizo o tubo: qué preguntar» (16,4 s), y en inglés para arquitectos e interioristas E1 «The BKF chair, still made in Buenos Aires» (16,4 s) y E2 «Custom iron frames from your drawing» (20,8 s). Se sacaron antes de renderizar dos frases sin respaldo: «el 3 lo escuchamos todas las semanas» y «respondemos en inglés». Volumen −14,6 a −15,1 LUFS.
 - Guiones sin producir: R10 un día en el taller (necesita video real) y R12 del boceto al mueble (necesita un boceto real y la foto del trabajo, con permiso).
 - **Portadas de destacados** (BKF, Bares, Clientes, Cómo pedir, Garantía): `portadas/destacados/`.
 - **Honestidad del material:** todo dato en pantalla sale de la web publicada y confirmada. Fotos con fondo editado rotuladas «fondo editado digitalmente», renders rotulados «Render 3D», animación de R03 rotulada «Animación ilustrativa». Audio: efectos y cama generados localmente con earshot (libres de uso), mezcla en dos pasadas: los 10 quedan entre −14,6 y −15,3 LUFS con picos de −1,0 dBTP o menos (medido sobre el MP4 final).
@@ -66,6 +67,14 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 ## F. Git
 - Rama: `growth/instagram-reels-dic-2026`. Commits: `f9b707c` (web: origen de la consulta) y uno de `marketing/` (documentos, motor, fichas, portadas; los MP4 y WAV quedan fuera del repo por `.gitignore` porque el repo es público).
 - **No se hizo push ni deploy.** La rama `mejora/benchmark-dic-2026` quedó intacta.
+
+## F1. Cambios aplicados en cuentas (16/12/2026, con OK del dueño en el chat)
+- **Instagram:** nombre `Taller Kappa | Sillón BKF y bases de mesa` y bio nueva (verificados). Destacados pendientes: hacen falta historias publicadas.
+- **Perfil de Empresa de Google:**
+  - Servicio «Mobiliario comercial a medida»: se agregó «Hicimos mobiliario para YPF Full, McDonald's y Sandro.»
+  - Servicio «Bases de mesa para bares y restaurantes»: se agregó «Las usan las tiendas YPF Full.»
+  - **Primera novedad** (sin imagen: el cargador no acepta archivos desde la extensión) sobre el Sillón BKF, con botón «Más información» a `/sillon-bkf/?utm_source=google&utm_medium=organic&utm_campaign=perfil-empresa&utm_content=novedad-bkf`. Quedó **pendiente de revisión de Google**. Conviene agregarle una foto desde el celular.
+  - Observación: el Administrador muestra la dirección con el código **B1602IFU**; el sitio usa 1650 y el CPA completo sigue sin confirmar (ver PR #37). CONFIRMAR cuál es el correcto.
 
 ## F2. Observaciones de conversión para confirmar (no se tocó el sitio)
 - **«Te lo pasamos por WhatsApp en el día»** (ficha del sillón y fichas de producto) y **«Cotizamos por WhatsApp en el día»** (home) prometen respuesta en el día, y no figura entre los datos confirmados. Si se cumple, queda; si no, conviene cambiarlo por «Te lo pasamos por WhatsApp según acabado, cantidad y zona». CONFIRMAR.
