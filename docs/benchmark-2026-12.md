@@ -49,6 +49,9 @@ errores de consola ni imágenes rotas; elegir color, grilla, "Agregar al presupu
 
 ## 4. Pendiente para terminar la rama
 
+**Avance del 16/12/2026:** (1) inglés hecho: 31 textos nuevos en `en.js` y dos reglas en `translate.js` («Render 3D: …» y «… (render 3D)»), con `tests/unit/i18n.test.mjs`; un barrido con Chrome por las 15 páginas en inglés no encontró textos sueltos en castellano. (2) pruebas: `test:unit` 25/25 y `test:e2e:conversion` 14/14 con una prueba nueva de la grilla de combinaciones; build 15 rutas sin avisos. Falta: `react-doctor`, Lighthouse (punto 3), el punto 4 y el PR.
+
+
 1. **Inglés:** agregar a `i18n/en.js` los textos nuevos (títulos y textos de la grilla, testimonios sin comillas ya
    están, bloque de empresas, barra del hero ya estaba, tarjetas "Para elegir y pedir", grupos del pie, "Color
    elegido", "Ver proyectos") y reglas en `translate.js` para "Render 3D: …", "X: … (render 3D)" y "N acabados".

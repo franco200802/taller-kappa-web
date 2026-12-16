@@ -31,6 +31,9 @@ const COLOR_WITH_OPTIONS = /^([^,]+, (?:cuero (?:marrón|natural|negro)|(?:Mesa|
 
 /** Reglas para textos con datos variables (nombre de producto, color…) que no pueden ir en el diccionario. */
 const RULES = [
+  // Renders de cada combinación (fichas): leyenda «Render 3D: Negro Mate, cuero marrón» y alt «Producto: … (render 3D)».
+  [/^Render 3D: (.+)$/, (tr, v) => `3D render: ${trColor(tr, v)}`],
+  [/^(.+): (.+) \(render 3D\)$/, (tr, n, v) => `${tr(n)}: ${trColor(tr, v)} (3D render)`],
   [/^"(.+)" \((.+)\) agregado al presupuesto$/, (tr, n, c) => `"${tr(n)}" (${trColor(tr, c)}) added to your quote`],
   [COLOR_WITH_OPTIONS, (tr, text) => trColor(tr, text)],
   [/^(.+) · Altura y diámetro de columna a definir$/, (tr, finish) => `${tr(finish)} · Height and column diameter to be confirmed`],
