@@ -3,7 +3,7 @@
 Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push y sin deploy.** No se tocó Firebase, hosting, reglas ni el perfil de Instagram.
 
 ## A. Resumen ejecutivo
-- **8 Reels terminados** (1080×1920, 15-19 s, con sonido) + portada, ficha y caption de cada uno; 12 conceptos y 12 guiones en total. Mitad para particulares (BKF) y mitad para empresas (bases, clientes, a medida).
+- **10 Reels terminados** (1080×1920, 14-21 s, con sonido; 8 en la misión y 2 más en la continuación) + portada, ficha y caption de cada uno; 12 conceptos y 12 guiones en total. Mitad para particulares (BKF) y mitad para empresas (bases, clientes, a medida).
 - **La web ahora dice de dónde vino cada consulta**: el WhatsApp llega con «Llegué desde: Instagram (r05)», «Google», «Perfil de Google»… Antes ninguna venta se podía atribuir a un canal. Esto es lo que permite saber qué Reel vende.
 - **Centro de consultas** para el dueño: registro de consultas → presupuestos → ventas por canal, producto y Reel, y generador de enlaces con origen. Un HTML local, sin servidor ni cuentas.
 - **Claude Duet**: briefing y encargo completos en un documento de Claude Docs; **no respondió todavía** (no se puede abrir su chat desde Chrome). Ver C.
@@ -23,9 +23,12 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 | R06 | ¿Dónde ya están nuestros muebles? (5 clientes + a medida) | Empresas, arquitectos | 18,7 s |
 | R07 | 3 preguntas antes de comprar un BKF | Particulares | 19,4 s |
 | R08 | El hermano menor del BKF (banco, a escala real) | Particulares, venta cruzada | 14,4 s |
+| R09 | ¿Cuánto sale un BKF? Cómo pedir en 3 pasos (capturas reales del sitio) | Particulares que preguntan precio | 21,2 s |
+| R11 | Solo la estructura (fabricantes, mueblerías) | Fabricantes, tapiceros, estudios | 20,0 s |
 
-- Guiones sin producir: R09 cómo pedir en 3 pasos (grabar pantalla), R10 un día en el taller (necesita video real), R11 solo la estructura (fabricantes), R12 del boceto al mueble (arquitectos).
-- **Honestidad del material:** todo dato en pantalla sale de la web publicada y confirmada. Fotos con fondo editado rotuladas «fondo editado digitalmente», renders rotulados «Render 3D», animación de R03 rotulada «Animación ilustrativa». Audio: efectos y cama generados localmente con earshot (libres de uso); medido después de la mezcla: −19 a −22 LUFS y picos de −1,3 a −1,7 dBTP (sin saturar; algo bajo para Instagram, que ronda −14: subirlo es un ajuste de la mezcla en `_motor/tk.py`).
+- Guiones sin producir: R10 un día en el taller (necesita video real) y R12 del boceto al mueble (necesita un boceto real y la foto del trabajo, con permiso).
+- **Portadas de destacados** (BKF, Bares, Clientes, Cómo pedir, Garantía): `portadas/destacados/`.
+- **Honestidad del material:** todo dato en pantalla sale de la web publicada y confirmada. Fotos con fondo editado rotuladas «fondo editado digitalmente», renders rotulados «Render 3D», animación de R03 rotulada «Animación ilustrativa». Audio: efectos y cama generados localmente con earshot (libres de uso), mezcla en dos pasadas: los 10 quedan entre −14,6 y −15,3 LUFS con picos de −1,0 dBTP o menos (medido sobre el MP4 final).
 - **Borradores:** Instagram en el navegador de escritorio no permite guardar Reels como borrador (solo la app), y la misión prohíbe publicar. Quedan listos para subir desde el celular: pasá los MP4 al teléfono y usá la portada y el caption de cada uno.
 - **CONFIRMAR antes de publicar:** R06 usa logos de clientes (ya están en la web; confirmá que también van en Instagram). R05 dice «Casi nunca es la tapa: es la base» (retórica de gancho, confirmá que la compartís).
 - Calendario: `marketing/instagram/calendario-contenido.md` (desde el jueves 17/12, lunes-miércoles-viernes).
@@ -42,7 +45,7 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 - **Mejora:** `react-app/src/lib/origin.js` (nuevo): guarda el origen de la primera página de la sesión (UTM o referrer) y agrega «Llegué desde: …» al mensaje en el momento del clic. El HTML prerenderizado no cambia (sin riesgo de hidratación); visitas directas no agregan nada; la persona ve la línea y la puede borrar.
 - **Archivos:** `src/lib/origin.js` (nuevo), `src/lib/analytics.js` (completa el enlace en el clic), `src/components/Layout.jsx` (guarda el origen al montar), `src/pages/Contacto.jsx` (formulario), `tests/unit/origin.test.mjs` (nuevo), `package.json` (suma la prueba).
 - **SEO/GEO:** el build valida canonical, h1, títulos, JSON-LD y enlaces en cada compilación; no se agregó schema porque no hay datos nuevos confirmados (agregar reseñas o precios sería inventar). Estado y pendientes: `marketing/seo-geo/estado-y-cambios-2026-12-16.md`.
-- **Pruebas:** `npm run test:unit` 29/29 (7 nuevas); `npm run build` → 15 rutas + 404, sitemap 15 URLs, sin errores; `vite preview` con `?utm_source=instagram&utm_content=r05`: el enlace de la ficha de la Base Flat sale con la línea, una sola vez aunque se haga clic dos veces, y sin errores de consola en la ficha y en `/sillon-bkf/`. No se corrieron las pruebas e2e (`test:e2e:conversion` pide `CHROME_PATH`) ni Lighthouse: el cambio no toca el render.
+- **Pruebas:** `npm run test:unit` 29/29 (7 nuevas); `npm run build` → 15 rutas + 404, sitemap 15 URLs, sin errores; `vite preview` con `?utm_source=instagram&utm_content=r05`: el enlace de la ficha de la Base Flat sale con la línea, una sola vez aunque se haga clic dos veces, y sin errores de consola en la ficha y en `/sillon-bkf/`. En la continuación: `test:e2e:conversion` 13/13 (GA4 solo en el dominio publicado, contacto, presupuesto, ficha, mobiliario comercial, proyectos) y la captura del R09 confirmó el recorrido completo: el presupuesto armado en el carrito sale con «Llegué desde: Instagram (r09)». No se corrió Lighthouse: el cambio no toca el render.
 
 ## E. Herramienta del dueño
 - **Qué es:** `marketing/herramienta-dueno/centro-consultas.html`. Se abre con doble clic.
@@ -54,8 +57,12 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 - Rama: `growth/instagram-reels-dic-2026`. Commits: `f9b707c` (web: origen de la consulta) y uno de `marketing/` (documentos, motor, fichas, portadas; los MP4 y WAV quedan fuera del repo por `.gitignore` porque el repo es público).
 - **No se hizo push ni deploy.** La rama `mejora/benchmark-dic-2026` quedó intacta.
 
+## F2. Observaciones de conversión para confirmar (no se tocó el sitio)
+- **«Te lo pasamos por WhatsApp en el día»** (ficha del sillón y fichas de producto) y **«Cotizamos por WhatsApp en el día»** (home) prometen respuesta en el día, y no figura entre los datos confirmados. Si se cumple, queda; si no, conviene cambiarlo por «Te lo pasamos por WhatsApp según acabado, cantidad y zona». CONFIRMAR.
+- En la ficha del sillón, el texto animado «Se pide en negro mate / blanco crema / …» va rotando justo arriba del selector: en una captura (y para quien lo mira medio segundo) puede leerse «negro mate» con Cromado elegido. Sugerencia: que muestre el color elegido cuando hay uno.
+
 ## G. Próximos pasos (en orden)
-1. Mirar los 8 Reels y decir cuáles van (y confirmar logos en R06 y la frase de R05).
+1. Mirar los 10 Reels y decir cuáles van (y confirmar logos en R06 y la frase de R05).
 2. Aprobar la bio y el nombre nuevos (`auditoria-perfil.md`) y crear los destacados.
 3. Publicar R01 y R05 esta semana (calendario).
 4. Pedirle a Duet que lea y responda el documento.

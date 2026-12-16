@@ -8,7 +8,7 @@
 |---|---|---|
 | Producto de entrada | Sillón BKF (y Banco BKF como venta cruzada) | Base de Mesa Flat, estructuras a medida, mobiliario comercial |
 | Qué los mueve | Diseño, historia, decoración, durabilidad, elegir color | Que no se rompa, cantidad, plazo, que ya lo usen otros, a medida |
-| Formatos | Curiosidad (R01), color (R02), detalles (R04), FAQ (R07), banco (R08) | Problema-solución (R05), clientes (R06), solo la estructura (R11), del boceto al mueble (R12) |
+| Formatos | Curiosidad (R01), color (R02), detalles (R04), FAQ (R07), banco (R08), cómo pedir (R09) | Problema-solución (R05), clientes (R06), solo la estructura (R11), del boceto al mueble (R12) |
 | CTA | «Elegí estructura y cuero en la web» / «Comentá tu favorito» | «Cotizá por cantidad: cantidad, altura/medidas y zona» |
 | Proporción | 60 % | 40 % (son menos, pero cada consulta vale varias unidades) |
 
@@ -26,7 +26,7 @@ No se repasó la cuenta de referencia en esta sesión (no había notas guardadas
 Sin precios, plazos, stock, certificaciones ni clientes que no estén confirmados. Fotos con fondo editado rotuladas «fondo editado digitalmente»; renders rotulados «Render 3D»; la animación de R03 rotulada «Animación ilustrativa». Logos de clientes: ya están en la web; **CONFIRMAR** que el dueño está de acuerdo con usarlos en Instagram antes de publicar R06.
 
 ## 4. Producción (tanda 1, 16/12/2026)
-8 Reels terminados en `reels/` (1080×1920, H.264/AAC, 15-19 s), con portada, ficha y caption. 12 conceptos: R01-R08 producidos, R09-R12 con guion (necesitan grabar pantalla o video real). Motor reproducible: `_motor/reels.py` (Python + FFmpeg + efectos locales de earshot; sin servicios pagos ni GPU).
+10 Reels terminados en `reels/` (1080×1920, H.264/AAC, 14-21 s, −15 LUFS), con portada, ficha y caption. 12 conceptos: R01-R09 y R11 producidos; R10 y R12 con guion (necesitan video o boceto real). Portadas de destacados en `portadas/destacados/`. Motor reproducible: `_motor/reels.py` (Python + FFmpeg + efectos locales de earshot; sin servicios pagos ni GPU).
 
 ## 5. Lo que más subiría los resultados: 20 minutos de video real del taller
 Todos los Reels de esta tanda salen de fotos y renders. Con el celular, en vertical, 3-5 s por toma y sin hablar:

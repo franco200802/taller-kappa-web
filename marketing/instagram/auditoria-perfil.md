@@ -36,12 +36,13 @@ Presupuesto por WhatsApp 👇
 ```
 (El teléfono ya está en el botón de contacto/WhatsApp; si no lo está, dejar «Cotizá: 11 6124-2498».)
 
-**Destacados** (portadas con el isotipo sobre papel, texto en Archivo):
+**Destacados** (portadas listas en `portadas/destacados/`, 1080×1920 con el ícono en el círculo central):
 1. **BKF** — R02 (colores), R07 (preguntas), R08 (banco).
 2. **Bares** — R05 + R06.
 3. **Clientes** — R06 y fotos de proyectos con permiso.
-4. **Cómo pedir** — R09 (cuando se grabe) o 3 historias: elegir → presupuesto → WhatsApp.
+4. **Cómo pedir** — R09.
 5. **Garantía** — la placa existente + R03.
+6. **A medida** (opcional, para fabricantes) — R11; usar la portada de Clientes o Bares.
 
 **Fijar arriba** (3 publicaciones fijadas): R01 (alcance), R05 (bares), R06 (prueba social).
 

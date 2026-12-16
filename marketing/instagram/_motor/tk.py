@@ -227,8 +227,18 @@ def end_card(canvas, t, d, cta="Pedí tu presupuesto por WhatsApp", sub=None):
 
 
 # ------------------------------------------------------------------ render
+TARGET_LUFS, PEAK_DB = -14.0, -2.5  # nivel habitual de Instagram/Reels; pico real máximo
+
+
+def measure_lufs(path):
+    import json, re
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "loudnorm=print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    return float(json.loads(re.search(r"\{[^{}]*\}", r.stderr).group(0))["input_i"])
+
+
 class Reel:
-    def __init__(self, slug, scenes, sfx=(), bed="bed.wav", bed_gain=-17.0, cover_t=None):
+    def __init__(self, slug, scenes, sfx=(), bed="bed.wav", bed_gain=-11.0, cover_t=None):
         """scenes: [(dur, draw, transition_in)] con transition_in en {"cut", "wipe", "flash", "fade", "slide"}."""
         self.slug, self.scenes, self.sfx, self.bed, self.bed_gain = slug, scenes, list(sfx), bed, bed_gain
         self.dur = sum(s[0] for s in scenes)
@@ -284,9 +294,20 @@ class Reel:
             filt.append(f"[{k}:a]volume={g}dB,adelay={ms}|{ms}[s{j}]")
             labels.append(f"[s{j}]"); k += 1
         filt.append("".join(labels) + f"amix=inputs={len(labels)}:normalize=0,"
-                    f"apad,atrim=0:{self.dur},loudnorm=I=-15:TP=-2:LRA=11,aformat=sample_rates=48000:channel_layouts=stereo[a]")
+                    f"apad,atrim=0:{self.dur},acompressor=threshold=-20dB:ratio=4:attack=5:release=120:makeup=4,"
+                    f"aformat=sample_rates=48000:channel_layouts=stereo[a]")
+        raw = wav.with_name(wav.stem + ".raw.wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filt),
-                        "-map", "[a]", "-ar", "48000", str(wav)], check=True)
+                        "-map", "[a]", "-ar", "48000", str(raw)], check=True)
+        # Dos pasadas: se mide el nivel integrado y se aplica la ganancia exacta hacia TARGET_LUFS, con un limitador
+        # de picos (loudnorm de una pasada en clips de 15 s quedaba 5-7 dB por debajo).
+        I = measure_lufs(raw)
+        gain = TARGET_LUFS - I
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                        f"volume={gain:.2f}dB,aresample=192000,alimiter=limit={10 ** (PEAK_DB / 20):.3f}:attack=0.5:release=60:level=false,"
+                        "aresample=48000",
+                        "-ar", "48000", str(wav)], check=True)
+        raw.unlink(missing_ok=True)
 
     def render(self, preview=False):
         OUT.mkdir(parents=True, exist_ok=True)

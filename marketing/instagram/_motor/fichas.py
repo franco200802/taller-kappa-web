@@ -157,17 +157,55 @@ El Banco BKF sigue la misma línea en 38 × 38 × 45 cm: hierro macizo de 12 mm 
 Sumalo al presupuesto del sillón o pedilo solo: escribinos al 11 6124-2498 o armá el presupuesto en la web (link en la bio).
 
 #bancobkf #sillonbkf #piedecama #decoracion #dormitorio #disenoargentino #cuero"""),
+dict(id="r09", file="R09-como-pedir-en-3-pasos", titulo="¿Cuánto sale un BKF? Cómo pedir en 3 pasos", formato="Comercial / proceso (capturas reales)",
+  publico="Particulares que preguntan precio y no avanzan", objetivo="Bajar la fricción: que armen el presupuesto en la web y lo manden por WhatsApp",
+  producto="Sillón BKF Premium", path="/sillon-bkf/", hook="«¿Cuánto sale un BKF?» (la pregunta que más llega)",
+  cta="Armá el tuyo en la web: elegí, agregá y pedí",
+  guion=[("0,0-2,4","Placa roja","¿Cuánto sale un BKF? Te mostramos cómo pedir el precio en 3 pasos","golpe"),
+         ("2,4-6,0","Celular con la ficha real, se desplaza","1 · Entrá al Sillón BKF desde el link de la bio","whoosh"),
+         ("6,0-9,8","Celular: selector de colores, círculos sobre Cromado y Natural","2 · Elegí estructura y cuero","whoosh"),
+         ("9,8-13,6","Celular: presupuesto con la zona escrita, círculo sobre el botón verde","3 · Agregalo y tocá «Pedir presupuesto»","whoosh"),
+         ("13,6-18,0","El mensaje real que arma la web, escribiéndose","Y te llega así, con todo el detalle","golpe"),
+         ("18,0-21,2","Cierre","Armá el tuyo en la web · WhatsApp","pop")],
+  fuentes="Capturas reales del build de producción servido en local (`react-app/scripts/capture-reel-r09.mjs`), rotuladas «Captura real». El mensaje es el que genera la web. No se promete tiempo de respuesta: «Te lo pasamos por WhatsApp en el día» está publicado en la web pero no figura como confirmado (CONFIRMAR); se dejó fuera de cuadro.",
+  caption="""¿Cuánto sale un sillón BKF? Depende de la estructura, el cuero, la cantidad y la zona de entrega, así que lo cotizamos a medida. Pedirlo es así:
+
+1️⃣ Entrá al Sillón BKF desde el link de la bio
+2️⃣ Elegí estructura y cuero
+3️⃣ Agregalo al presupuesto y tocá «Pedir presupuesto por WhatsApp»
+
+Te llega el mensaje armado con todo el detalle y te respondemos con la cotización.
+
+#sillonbkf #bkf #presupuesto #decoracion #mueblesdediseno #hechoenargentina"""),
+ dict(id="r11", file="R11-solo-la-estructura", titulo="Solo la estructura", formato="B2B fabricantes / mueblerías",
+  publico="Fabricantes de muebles, mueblerías, tapiceros, estudios", objetivo="Consultas de estructuras de hierro por encargo",
+  producto="Estructuras a medida", path="/mobiliario-comercial/", hook="«¿Hacés muebles y te falta la parte de hierro?»",
+  cta="Cotizá estructuras por encargo: pieza, medidas o plano, cantidad, acabado y zona",
+  guion=[("0,0-2,4","Placa negra","¿Hacés muebles y te falta la parte de hierro?","golpe"),
+         ("2,4-10,2","Tres dibujos de línea que se trazan (rotulados «Ilustración»)","Estructuras de asientos · Bases de mesa · Bancos","whoosh x3"),
+         ("10,2-13,2","Placa roja","Te hacemos solo la estructura, desde un plano, un boceto o una foto","golpe"),
+         ("13,2-16,8","Lista","Para cotizar, mandanos: qué pieza es, medidas o plano, cantidad, acabado o color, zona de entrega","ticks"),
+         ("16,8-20,0","Cierre","Cotizá estructuras por encargo · WhatsApp","pop")],
+  fuentes="Confirmado por el dueño el 25/11/2026 (estructuras a medida desde plano, boceto o foto; «solo la estructura»). La lista es la misma que pide el mensaje de WhatsApp de /mobiliario-comercial/ (STRUCTURES_QUOTE_MESSAGE).",
+  caption="""¿Hacés muebles y te falta la parte de hierro? 🔩
+
+Te hacemos solo la estructura: de sillas, mesas, bancos y bases de mesa, desde un plano, un boceto o una foto.
+
+Para cotizar, mandanos por WhatsApp (11 6124-2498):
+1. Qué pieza es
+2. Medidas o plano
+3. Cantidad
+4. Acabado o color
+5. Zona de entrega
+
+Fabricamos en San Martín, Buenos Aires.
+
+#estructurasmetalicas #herreria #fabricantesdemuebles #muebleria #tapiceria #hierro #mueblesamedida #buenosaires"""),
 ]
 EXTRA = [
- ("r09", "Cómo pedir en 3 pasos", "Comercial / proceso", "Particulares indecisos", "Bajar la fricción: mostrar que pedir presupuesto es fácil y sin compromiso",
-  "«¿Cuánto sale? Te lo decimos en 3 pasos»", "1) Grabación de pantalla del celular: elegir el sillón y el color en tallerkappa.com.ar. 2) «Agregar al presupuesto» y completar nombre y zona. 3) Se abre WhatsApp con el pedido escrito: «te respondemos con la cotización». Cierre: link en la bio.",
-  "Necesita grabar la pantalla del celular (5 min, lo puede hacer Claude con el navegador en una próxima sesión). No decir plazos de respuesta que no estén confirmados."),
  ("r10", "Un día en el taller (POV)", "Proceso real", "Todos", "Mostrar fábrica real: el formato que más confianza genera",
   "«POV: pediste un BKF y esto pasa en el taller»", "Planos de 1-2 s grabados con el celular: varilla, corte, doblado, soldadura (chispas), pintura, cuero, armado, embalaje. Texto en pantalla por paso. Sonido real del taller.",
   "REQUIERE VIDEO REAL del taller (no existe todavía). Lista de tomas en estrategia.md §5."),
- ("r11", "Solo la estructura (para fabricantes)", "B2B fabricantes / mueblerías", "Fabricantes de muebles, mueblerías, tapiceros", "Consultas de estructuras por encargo",
-  "«¿Hacés muebles y te falta el herrero?»", "Placa con el problema → «Te hacemos solo la estructura: desde un plano, un boceto o una foto» → ejemplos (base, estructura de silla, banco) → «Cotizá con medidas, cantidad y acabado».",
-  "Confirmado por el dueño el 25/11/2026 (estructuras a medida, «solo la estructura»). Ideal con fotos reales de estructuras sin tapizar."),
  ("r12", "Del boceto al mueble (arquitectos)", "B2B arquitectos e interioristas", "Estudios de arquitectura e interiorismo", "Que manden planos para cotizar",
   "«Mandanos el boceto. Te devolvemos el mueble.»", "Boceto a mano (dibujo real del dueño o del cliente, con permiso) que se transforma en la foto del producto terminado. Datos: hierro macizo 12 mm, acabados epoxi o cromado, medidas a pedido.",
   "Necesita un boceto real y la foto del trabajo terminado (con permiso del cliente)."),

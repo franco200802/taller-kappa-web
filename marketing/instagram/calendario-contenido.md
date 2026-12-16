@@ -12,7 +12,9 @@ Ritmo: **3 Reels por semana** (lunes, miércoles y viernes, entre 12 y 14 o 19 y
 | Mié 30/12 | R08 · El hermano menor | Particulares | Enlace al banco |
 | Lun 4/1 | R03 · De varilla a sillón | Ambos | Enlace a `/garantia/` |
 | Mié 6/1 | R04 · Detalles de cerca | Particulares | — |
-| Vie 8/1 | R10 · Un día en el taller (si hay video) o R11 · Solo la estructura | Ambos / fabricantes | — |
+| Vie 8/1 | R11 · Solo la estructura | Fabricantes, mueblerías | Enlace a `/mobiliario-comercial/` con `utm_content=r11` |
+| Lun 11/1 | R09 · Cómo pedir en 3 pasos (fijarlo en el destacado «Cómo pedir») | Particulares | Enlace a `/sillon-bkf/` con `utm_content=r09` |
+| Mié 13/1 | R10 · Un día en el taller (si hay video) | Ambos | — |
 
 Después de cada publicación: responder todos los comentarios en la primera hora (Instagram lo premia) y, a quien pregunte precio, pedir por mensaje producto, color, cantidad y zona.
 
