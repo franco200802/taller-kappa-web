@@ -1639,6 +1639,9 @@ details.bkf-faq-item:last-of-type { border-bottom: 1px solid var(--linea); margi
 
 /* Grilla de combinaciones (VariantWall.jsx): una fila por color de cuero, un acabado por columna. */
 .variant-wall { border-top: 1px solid var(--linea); }
+/* Las secciones nuevas de abajo (grilla, testimonios, casos) no se dibujan hasta acercarse: sumaban ~120 nodos y
+   0,5 s de hilo principal en el celular (Lighthouse, 16/12/2026). El contenido sigue en el HTML para buscadores. */
+.variant-wall, .quotes, .cases { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 .home-feature + .variant-wall { border-top: 0; }
 .variant-wall-head { display: grid; gap: 12px; margin-bottom: clamp(28px, 4vw, 44px); }
 .variant-wall-head .section-title { margin-bottom: 0; }

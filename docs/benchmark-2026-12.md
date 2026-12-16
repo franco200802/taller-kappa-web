@@ -49,7 +49,7 @@ errores de consola ni imágenes rotas; elegir color, grilla, "Agregar al presupu
 
 ## 4. Pendiente para terminar la rama
 
-**Avance del 16/12/2026:** (1) inglés hecho: 31 textos nuevos en `en.js` y dos reglas en `translate.js` («Render 3D: …» y «… (render 3D)»), con `tests/unit/i18n.test.mjs`; un barrido con Chrome por las 15 páginas en inglés no encontró textos sueltos en castellano. (2) pruebas: `test:unit` 25/25 y `test:e2e:conversion` 14/14 con una prueba nueva de la grilla de combinaciones; build 15 rutas sin avisos. Falta: `react-doctor`, Lighthouse (punto 3), el punto 4 y el PR.
+**Avance del 16/12/2026:** (1) inglés hecho: 31 textos nuevos en `en.js` y dos reglas en `translate.js` («Render 3D: …» y «… (render 3D)»), con `tests/unit/i18n.test.mjs`; un barrido con Chrome por las 15 páginas en inglés no encontró textos sueltos en castellano. (2) pruebas: `test:unit` 25/25 y `test:e2e:conversion` 14/14 con una prueba nueva de la grilla de combinaciones; build 15 rutas sin avisos. Lighthouse móvil (punto 3), comparado contra la versión publicada en la misma máquina y corridas intercaladas: la ficha del sillón había bajado de 94 a 83-86 (LCP 4,0 s, 573 kB) porque Chrome bajaba las 15 imágenes de la grilla con la foto principal, y el hilo principal pasaba de 1,1 a 1,6 s por ~120 nodos más. Arreglos: la grilla pide sus imágenes recién a 600 px de la pantalla (`VariantWall`, IntersectionObserver) y la grilla, los testimonios y los casos usan `content-visibility: auto`. Resultado: ficha 91-92 (publicada: 94-95), home 89-93 (publicada: 93), 275 kB, CLS 0. Falta: `react-doctor`, el punto 4 y el PR.
 
 
 1. **Inglés:** agregar a `i18n/en.js` los textos nuevos (títulos y textos de la grilla, testimonios sin comillas ya
