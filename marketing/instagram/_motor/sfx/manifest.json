@@ -1,0 +1,111 @@
+{
+ "theme": null,
+ "format": "wav",
+ "formats": [
+  "wav"
+ ],
+ "sounds": [
+  {
+   "name": "whoosh",
+   "file": "whoosh.wav",
+   "files": [
+    "whoosh.wav"
+   ],
+   "sound": "whoosh/fast",
+   "dur_s": 0.38,
+   "lufs_max": -21.6,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 3,
+    "recording": "recording 1 of 3"
+   }
+  },
+  {
+   "name": "hit",
+   "file": "hit.wav",
+   "files": [
+    "hit.wav"
+   ],
+   "sound": "slam/title",
+   "dur_s": 0.45,
+   "lufs_max": -20.5,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 2,
+    "recording": "recording 1 of 2"
+   }
+  },
+  {
+   "name": "metal",
+   "file": "metal.wav",
+   "files": [
+    "metal.wav"
+   ],
+   "sound": "metal/drop",
+   "dur_s": 1.046,
+   "lufs_max": -15.9,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 1,
+    "recording": "recording 1 of 1"
+   }
+  },
+  {
+   "name": "tick",
+   "file": "tick.wav",
+   "files": [
+    "tick.wav"
+   ],
+   "sound": "tick/soft",
+   "dur_s": 0.042,
+   "lufs_max": -20.2,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  },
+  {
+   "name": "riser",
+   "file": "riser.wav",
+   "files": [
+    "riser.wav"
+   ],
+   "sound": "rise/air",
+   "dur_s": 1.484,
+   "lufs_max": -14.0,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 1,
+    "of": 4,
+    "recording": "recording 1 of 4"
+   }
+  },
+  {
+   "name": "pop",
+   "file": "pop.wav",
+   "files": [
+    "pop.wav"
+   ],
+   "sound": "thump/appear",
+   "dur_s": 0.057,
+   "lufs_max": -23.4,
+   "loop": false,
+   "ok": true,
+   "member": {
+    "n": 3,
+    "of": 8,
+    "recording": "recording 3 of 8"
+   }
+  }
+ ]
+}

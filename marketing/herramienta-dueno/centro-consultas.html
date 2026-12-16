@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centro de consultas · Taller Kappa</title>
+<style>
+:root{--cal:#F2EFE9;--blanco:#FBFAF7;--arena:#E9E4DA;--hierro:#191817;--grafito:#5C5852;--linea:#D9D3C7;--kappa:#B71C1C;--wa:#1E7F47}
+*{box-sizing:border-box}body{margin:0;background:var(--cal);color:var(--hierro);font:15px/1.45 system-ui,Segoe UI,Arial,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px}h1{font:400 32px Georgia,serif;margin:8px 0 4px}h2{font:600 18px system-ui;margin:28px 0 10px}
+p.sub{color:var(--grafito);margin:0 0 16px}section{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:16px;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--grafito);margin-bottom:8px}input,select,textarea{width:100%;font:inherit;padding:8px;border:1px solid #9b958b;border-radius:6px;background:#fff}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}button{font:600 14px system-ui;padding:9px 14px;border-radius:999px;border:0;background:var(--hierro);color:#fff;cursor:pointer}
+button.alt{background:transparent;color:var(--hierro);border:1px solid var(--hierro)}button.wa{background:var(--wa)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.kpi{border:1px solid var(--linea);border-radius:8px;padding:10px}.kpi b{display:block;font:400 30px Georgia,serif}.kpi span{font-size:13px;color:var(--grafito)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--linea);vertical-align:top}th{font-size:12px;color:var(--grafito)}
+.bar{height:8px;background:var(--kappa);border-radius:4px}.scroll{overflow-x:auto}code{background:var(--arena);padding:2px 5px;border-radius:4px;word-break:break-all}.muted{color:var(--grafito);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<h1>Centro de consultas</h1>
+<p class="sub">Taller Kappa · herramienta local del dueño. Los datos quedan en este navegador (y en el CSV que exportes): no se envían a ningún lado.</p>
+
+<section>
+<h2 style="margin-top:0">1. Anotar una consulta</h2>
+<label>Pegá el mensaje de WhatsApp (opcional): completa canal, producto y zona solo
+<textarea id="paste" rows="4" placeholder="Hola, quiero consultar el precio de la Base de Mesa Flat.&#10;https://tallerkappa.com.ar/catalogo/base-de-mesa-flat/&#10;&#10;Llegué desde: Instagram (r05)"></textarea></label>
+<div class="g">
+<label>Fecha<input id="fecha" type="date"></label>
+<label>Canal<input id="canal" list="canales" placeholder="Instagram (r05)"></label>
+<label>Página del mensaje<input id="pagina" placeholder="/catalogo/base-de-mesa-flat/"></label>
+<label>Segmento<select id="segmento"><option>particular</option><option>empresa</option><option>arquitecto/diseñador</option><option>fabricante/mueblería</option><option>otro</option></select></label>
+<label>Producto<input id="producto" list="productos"></label>
+<label>Cantidad<input id="cantidad" type="number" min="0"></label>
+<label>¿Consulta real?<select id="consulta_real"><option>si</option><option>no</option></select></label>
+<label>¿Presupuesto enviado?<select id="presupuesto_enviado"><option>no</option><option>si</option></select></label>
+<label>Monto presupuesto (ARS)<input id="monto_presupuesto_ars" type="number" min="0"></label>
+<label>¿Venta?<select id="venta"><option>pendiente</option><option>si</option><option>no</option></select></label>
+<label>Monto venta (ARS)<input id="monto_venta_ars" type="number" min="0"></label>
+<label>Motivo si no compró<input id="motivo_si_no" placeholder="precio, plazo, sin respuesta…"></label>
+</div>
+<div class="row"><button id="add">Guardar consulta</button><span id="msg" class="muted"></span></div>
+<datalist id="canales"><option>Instagram</option><option>Google</option><option>Perfil de Google</option><option>Facebook</option><option>WhatsApp</option><option>ChatGPT</option><option>Recomendación</option><option>Directo / no sabe</option></datalist>
+<datalist id="productos"><option>Sillón BKF Premium</option><option>Banco BKF</option><option>Base de Mesa Flat</option><option>Estructuras a medida</option><option>Mobiliario comercial</option></datalist>
+</section>
+
+<section>
+<h2 style="margin-top:0">2. Qué está funcionando</h2>
+<div class="row" style="margin:0 0 12px"><label style="margin:0">Desde <input id="desde" type="date"></label><label style="margin:0">Hasta <input id="hasta" type="date"></label></div>
+<div class="kpis" id="kpis"></div>
+<div class="g" style="margin-top:14px">
+<div><h2>Por canal</h2><div id="porCanal"></div></div>
+<div><h2>Por producto</h2><div id="porProducto"></div></div>
+<div><h2>Por Reel o campaña</h2><div id="porPieza"></div></div>
+</div>
+<p class="muted">Tasa = ventas ÷ consultas reales. Con menos de 10 consultas por fila, tomalo como señal, no como conclusión.</p>
+</section>
+
+<section>
+<h2 style="margin-top:0">3. Consultas</h2>
+<div class="row" style="margin:0 0 10px"><button class="alt" id="exp">Exportar CSV</button><label class="alt" style="margin:0"><input id="imp" type="file" accept=".csv,text/csv" style="display:none"><span style="border:1px solid var(--hierro);border-radius:999px;padding:8px 14px;cursor:pointer;display:inline-block;color:var(--hierro)">Importar registro-consultas.csv</span></label></div>
+<div class="scroll"><table id="tabla"></table></div>
+</section>
+
+<section>
+<h2 style="margin-top:0">4. Enlace con origen para un Reel, una historia o un mensaje</h2>
+<p class="muted">Usalo en el sticker de enlace de una historia, en la bio cuando destaques un Reel, o en un mensaje. La web recuerda el origen y la consulta llega con «Llegué desde: …».</p>
+<div class="g">
+<label>Página<select id="u_page"><option value="/sillon-bkf/">Sillón BKF</option><option value="/catalogo/banco-bkf/">Banco BKF</option><option value="/catalogo/base-de-mesa-flat/">Base de Mesa Flat</option><option value="/mobiliario-comercial/">Mobiliario comercial</option><option value="/proyectos/">Proyectos</option><option value="/">Inicio</option></select></label>
+<label>Canal<select id="u_src"><option value="instagram">Instagram</option><option value="facebook">Facebook</option><option value="whatsapp">WhatsApp</option><option value="tiktok">TikTok</option></select></label>
+<label>Pieza (ej. r05, historia-0112)<input id="u_piece" value="r01"></label>
+</div>
+<div class="row"><code id="u_out"></code><button class="alt" id="u_copy">Copiar</button></div>
+</section>
+</main>
+<script>
+const COLS=['fecha','canal','pagina_del_mensaje','segmento','producto','cantidad','consulta_real','presupuesto_enviado','monto_presupuesto_ars','venta','monto_venta_ars','motivo_si_no'];
+const KEY='tk_consultas_v1';
+const $=id=>document.getElementById(id);
+let rows=[];
+try{rows=JSON.parse(localStorage.getItem(KEY)||'[]')}catch{rows=[]}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(rows))}catch{$('msg').textContent='No se pudo guardar en el navegador: exportá el CSV.'}};
+$('fecha').valueAsDate=new Date();
+
+const PRODUCT_PATHS=[['/sillon-bkf','Sillón BKF Premium'],['/banco-bkf','Banco BKF'],['/base-de-mesa-flat','Base de Mesa Flat'],['/mobiliario-comercial','Mobiliario comercial'],['/proyectos','Mobiliario comercial']];
+$('paste').addEventListener('input',e=>{
+  const t=e.target.value;
+  const o=t.match(/Llegué desde:\s*(.+)/i); if(o)$('canal').value=o[1].trim();
+  const u=t.match(/tallerkappa\.com\.ar(\/[^\s]*)/i); if(u){$('pagina').value=u[1];const p=PRODUCT_PATHS.find(([k])=>u[1].includes(k));if(p)$('producto').value=p[1];}
+  if(/empresa|local|franquicia|restaurante|bar\b/i.test(t))$('segmento').value='empresa';
+  const q=t.match(/cantidad[^0-9]*(\d+)/i); if(q)$('cantidad').value=q[1];
+});
+$('add').onclick=()=>{
+  const r={};COLS.forEach(c=>{const el=$(c==='pagina_del_mensaje'?'pagina':c);r[c]=el?String(el.value).trim():''});
+  if(!r.fecha){$('msg').textContent='Falta la fecha.';return}
+  rows.push(r);save();render();$('msg').textContent='Guardada. Ya van '+rows.length+'.';
+  ['paste','canal','pagina','producto','cantidad','monto_presupuesto_ars','monto_venta_ars','motivo_si_no'].forEach(i=>$(i).value='');
+};
+
+const chan=c=>(c||'Sin dato').replace(/\s*\(.*\)$/,'')||'Sin dato';
+const piece=c=>{const m=(c||'').match(/\(([^)]+)\)/);return m?m[1]:null};
+const num=v=>Number(String(v||'').replace(/[^0-9.]/g,''))||0;
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function group(list,keyFn){const m=new Map();list.forEach(r=>{const k=keyFn(r);if(k==null)return;const g=m.get(k)||{n:0,real:0,pres:0,ven:0,monto:0};g.n++;if(r.consulta_real!=='no')g.real++;if(r.presupuesto_enviado==='si')g.pres++;if(r.venta==='si'){g.ven++;g.monto+=num(r.monto_venta_ars)}m.set(k,g)});return [...m].sort((a,b)=>b[1].real-a[1].real)}
+function gtable(list){if(!list.length)return '<p class="muted">Todavía sin datos.</p>';const max=Math.max(...list.map(([,g])=>g.real),1);
+  return '<table><tr><th></th><th>Reales</th><th>Presup.</th><th>Ventas</th><th>Tasa</th></tr>'+list.map(([k,g])=>`<tr><td>${esc(k)}<div class="bar" style="width:${g.real/max*100}%"></div></td><td>${g.real}</td><td>${g.pres}</td><td>${g.ven}</td><td>${g.real?Math.round(g.ven/g.real*100)+'%':'–'}</td></tr>`).join('')+'</table>'}
+function render(){
+  const d=$('desde').value,h=$('hasta').value;
+  const L=rows.filter(r=>(!d||r.fecha>=d)&&(!h||r.fecha<=h));
+  const real=L.filter(r=>r.consulta_real!=='no'),pres=L.filter(r=>r.presupuesto_enviado==='si'),ven=L.filter(r=>r.venta==='si');
+  const monto=ven.reduce((s,r)=>s+num(r.monto_venta_ars),0);
+  const pendientes=L.filter(r=>r.presupuesto_enviado==='si'&&r.venta==='pendiente').length;
+  $('kpis').innerHTML=[['Consultas reales',real.length],['Presupuestos enviados',pres.length],['Ventas',ven.length],['Vendido (ARS)',monto.toLocaleString('es-AR')],['Presupuestos sin respuesta',pendientes]].map(([k,v])=>`<div class="kpi"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('porCanal').innerHTML=gtable(group(L,r=>chan(r.canal)));
+  $('porProducto').innerHTML=gtable(group(L,r=>r.producto||'Sin dato'));
+  $('porPieza').innerHTML=gtable(group(L,r=>piece(r.canal)));
+  $('tabla').innerHTML='<tr>'+COLS.map(c=>`<th>${c.replace(/_/g,' ')}</th>`).join('')+'<th></th></tr>'+L.map((r)=>{const i=rows.indexOf(r);return '<tr>'+COLS.map(c=>`<td>${esc(r[c])}</td>`).join('')+`<td><button class="alt" data-del="${i}" title="Borrar fila">×</button></td></tr>`}).reverse().join('');
+}
+$('tabla').addEventListener('click',e=>{const i=e.target.dataset.del;if(i!=null&&confirm('¿Borrar esta consulta del registro?')){rows.splice(+i,1);save();render()}});
+['desde','hasta'].forEach(i=>$(i).addEventListener('change',render));
+
+// CSV con ; (el formato de docs/growth/registro-consultas.csv); neutraliza fórmulas al exportar
+const cell=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+$('exp').onclick=()=>{const csv=[COLS.join(';'),...rows.map(r=>COLS.map(c=>cell(r[c])).join(';'))].join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download='registro-consultas.csv';a.click()};
+function parseCsv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'&&t[i+1]==='"'){f+='"';i++}else if(c==='"')q=false;else f+=c}else if(c==='"')q=true;else if(c===';'){row.push(f);f=''}else if(c==='\n'){row.push(f.replace(/\r$/,''));out.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);out.push(row)}return out}
+$('imp').onchange=async e=>{const f=e.target.files[0];if(!f)return;const data=parseCsv((await f.text()).replace(/^﻿/,''));const head=data.shift()||[];
+  const add=data.filter(r=>r.some(Boolean)).map(r=>Object.fromEntries(COLS.map(c=>[c,r[head.indexOf(c)]??''])));
+  rows=rows.concat(add);save();render();$('msg').textContent=`Importadas ${add.length} filas.`};
+
+const utm=()=>{const piece=$('u_piece').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'');
+  $('u_out').textContent=`https://tallerkappa.com.ar${$('u_page').value}?utm_source=${$('u_src').value}&utm_medium=social&utm_content=${piece||'sin-pieza'}`};
+['u_page','u_src','u_piece'].forEach(i=>$(i).addEventListener('input',utm));utm();
+$('u_copy').onclick=()=>navigator.clipboard?.writeText($('u_out').textContent).then(()=>{$('u_copy').textContent='Copiado'});
+render();
+</script>
+</body>
+</html>

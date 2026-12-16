@@ -1,0 +1,6 @@
+# Videos y audio pesados: quedan en la PC (no en el repo público)
+instagram/reels/*.mp4
+instagram/reels/_*
+instagram/_motor/sfx/*.wav
+instagram/_motor/assets/variantes/
+instagram/_motor/__pycache__/
