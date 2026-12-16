@@ -80,6 +80,12 @@ Rama `growth/instagram-reels-dic-2026` (desde `origin/main` 6029588). **Sin push
 - **«Te lo pasamos por WhatsApp en el día»** (ficha del sillón y fichas de producto) y **«Cotizamos por WhatsApp en el día»** (home) prometen respuesta en el día, y no figura entre los datos confirmados. Si se cumple, queda; si no, conviene cambiarlo por «Te lo pasamos por WhatsApp según acabado, cantidad y zona». CONFIRMAR.
 - En la ficha del sillón, el texto animado «Se pide en negro mate / blanco crema / …» va rotando justo arriba del selector: en una captura (y para quien lo mira medio segundo) puede leerse «negro mate» con Cromado elegido. Sugerencia: que muestre el color elegido cuando hay uno.
 
+## F3. Mientras volvías (16/12/2026, a la tarde)
+- **Datos:** `reportes/2026-12-16-datos-ga4-search-console.md`. 15 clics a WhatsApp en 28 días; los asistentes de IA convierten mejor que nada (17,6 %); Instagram no trae visitas todavía; la ficha del sillón retiene solo 10 s y la del banco, 1 s; «fabrica de sillones en san martín» está en la posición 10.
+- **Ficha del sillón** (esta rama, commit `7190447`): el texto «Se pide en…» muestra el color elegido en lugar de seguir rotando. Pruebas 29/29 unitarias y 13/13 de conversión.
+- **Prospectos:** `investigacion/prospectos-gastronomia-zona-2026-12.md`, 18 bares y cafeterías de Villa Ballester y San Martín con mensajes listos (no se contactó a nadie).
+- **Rama `mejora/benchmark-dic-2026`** (carpeta aparte `C:/Users/franc/tk-benchmark`, commits `7d66a43` y `bf7328d`, sin push): inglés completo de lo nuevo (31 textos + 2 reglas), prueba de la grilla de combinaciones y un arreglo de rendimiento: la ficha del sillón había bajado de 94 a 83-86 en Lighthouse móvil y ahora da 91-92. Le falta `react-doctor` y el PR.
+
 ## G. Próximos pasos (en orden)
 1. Mirar los 10 Reels + 3 con voz y decir cuáles van (y elegir la opción de licencia para los de voz) (y confirmar logos en R06 y la frase de R05).
 2. Aprobar la bio y el nombre nuevos (`auditoria-perfil.md`) y crear los destacados.
