@@ -1,23 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import Icon from './Icon';
+import LogoMark from './LogoMark';
 import { whatsappUrl, WHATSAPP_DISPLAY, CONTACT_EMAIL } from '../data/contact';
 import { BUSINESS, addressLine } from '../data/business';
 
-const FOOTER_LINKS = [
-  { to: '/', label: 'Inicio' },
-  { to: '/catalogo/', label: 'Catálogo' },
-  { to: '/sillon-bkf/', label: 'Sillón BKF' },
-  { to: '/catalogo/asientos/', label: 'Sillones y bancos BKF' },
-  { to: '/catalogo/mesas/', label: 'Bases de mesa' },
-  { to: '/bkf/', label: 'Qué es el sillón BKF' },
-  { to: '/mobiliario-comercial/', label: 'Mobiliario comercial' },
-  { to: '/proyectos/', label: 'Proyectos y clientes' },
-  { to: '/envios/', label: 'Envíos' },
-  { to: '/garantia/', label: 'Garantía' },
-  { to: '/nosotros/', label: 'Nosotros' },
-  { to: '/faq/', label: 'Preguntas frecuentes' },
-  { to: '/contacto/', label: 'Contacto' },
+// Enlaces del pie, agrupados como en los sitios de referencia (antes era una sola lista de 13): las mismas páginas.
+const FOOTER_GROUPS = [
+  { title: 'Productos', links: [
+    { to: '/catalogo/', label: 'Catálogo' },
+    { to: '/sillon-bkf/', label: 'Sillón BKF' },
+    { to: '/catalogo/asientos/', label: 'Sillones y bancos BKF' },
+    { to: '/catalogo/mesas/', label: 'Bases de mesa' },
+  ] },
+  { title: 'Empresas', links: [
+    { to: '/mobiliario-comercial/', label: 'Mobiliario comercial' },
+    { to: '/proyectos/', label: 'Proyectos y clientes' },
+  ] },
+  { title: 'Ayuda', links: [
+    { to: '/envios/', label: 'Envíos' },
+    { to: '/garantia/', label: 'Garantía' },
+    { to: '/faq/', label: 'Preguntas frecuentes' },
+    { to: '/bkf/', label: 'Qué es el sillón BKF' },
+  ] },
+  { title: 'Taller Kappa', links: [
+    { to: '/', label: 'Inicio' },
+    { to: '/nosotros/', label: 'Nosotros' },
+    { to: '/contacto/', label: 'Contacto' },
+  ] },
 ];
 
 /**
@@ -64,7 +74,7 @@ export default function Footer() {
     <footer id="contacto" aria-label="Información de contacto">
       <div className="footer-content">
         <div className="footer-col">
-          <span className="footer-logo">Taller Kappa</span>
+          <span className="footer-logo"><LogoMark /> Taller Kappa</span>
           <address className="footer-info">
             <p><strong>Fábrica &amp; Showroom</strong></p>
             <p><Icon name="map-marker-alt" /> {addressLine()}</p>
@@ -74,14 +84,19 @@ export default function Footer() {
             <p><Icon name="envelope" /> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
             <p><Icon name="instagram" /> <a href={BUSINESS.instagram.url} target="_blank" rel="me noopener noreferrer" aria-label={`Instagram de Taller Kappa: ${BUSINESS.instagram.handle}`}>{BUSINESS.instagram.handle}</a></p>
           </address>
-          <div className="footer-nav">
-            {FOOTER_LINKS.map((l) => <NavLink key={l.to} to={l.to}>{l.label}</NavLink>)}
-          </div>
         </div>
         <div className="footer-col">
           <LazyMap />
         </div>
       </div>
+      <nav className="footer-nav" aria-label="Páginas del sitio">
+        {FOOTER_GROUPS.map((g) => (
+          <div key={g.title} className="footer-nav-group">
+            <p className="footer-nav-title">{g.title}</p>
+            {g.links.map((l) => <NavLink key={l.to} to={l.to} end={l.to === '/'}>{l.label}</NavLink>)}
+          </div>
+        ))}
+      </nav>
       <p className="footer-copy">© {__BUILD_YEAR__} {BUSINESS.legalName} Todos los derechos reservados. Fotos de producto ilustrativas: el fondo fue editado digitalmente.</p>
     </footer>
   );

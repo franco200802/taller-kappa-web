@@ -23,6 +23,20 @@
 
 ---
 
+## Nuevo (16/12/2026): mejoras por relevamiento de sitios del rubro
+
+Rama `mejora/benchmark-dic-2026` (detalle en `docs/benchmark-2026-12.md`). Lo que
+depende del dueño, por impacto:
+
+1. **Revisar el PR y decidir el merge** (el merge publica el sitio).
+2. **Fotos reales** del taller (soldadura, varilla, costuras), del producto en varios
+   ángulos y de locales equipados (YPF Full, Shell Select). Hoy la grilla de
+   combinaciones usa renders 3D.
+3. **Fotos de clientes** con el sillón en su casa y pedir reseñas en Google.
+4. Confirmar si `FOTOCONMEDIDAS.png` se puede publicar en la galería.
+
+---
+
 ## Nuevo (25/11/2026): operación growth (más consultas y ventas)
 
 Informe, datos y plan en `docs/growth/` (empezar por `README.md`). Rama
@@ -166,7 +180,7 @@ Después se corre `scripts/build-images.sh` y `scripts/build-social-images.sh`
 | Dato | Por qué | Qué hace falta |
 |---|---|---|
 | **Barrio**: ¿Villa Chacabuco o Villa Lynch? | El sitio dice Villa Chacabuco; Bing dice Villa Lynch y el CP viejo de Google (B1672) es de Villa Lynch | Confirmarlo. Si es Villa Lynch, se cambia en el sitio |
-| **CPA completo** (formato B1650XXX) | Google Business no acepta "1650" solo; hoy el campo quedó vacío | Buscarlo en una factura o en el buscador de CPA de Correo Argentino (correoargentino.com.ar) y cargarlo en el perfil |
+| **CPA completo** (formato B1650XXX) | Google Business no acepta "1650" solo; hoy el campo quedó vacío. El "B1502IFU" que se cargó en el PR #37 no es de San Martín y se sacó (4/12/2026) | Buscarlo en una factura o en el buscador de CPA de Correo Argentino (correoargentino.com.ar) y cargarlo en el perfil |
 | ¿El 011 4753-0099 sigue siendo del taller? | Figura en Google y Bing | Si no es del taller, se borra de todos lados; si lo es, se puede agregar como teléfono secundario |
 
 ## 4. Precio

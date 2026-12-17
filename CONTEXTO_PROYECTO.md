@@ -658,6 +658,35 @@ al tocar el código:
   (`B2B_QUOTE_MESSAGE`, estructuras, casos) usan `whatsappUrlFor`, que agrega la URL de la
   página: así el taller sabe de dónde vino cada conversación.
 
+## 5p. Mejoras por relevamiento de 22 sitios del rubro (4/12 y 16/12/2026)
+
+Qué se revisó, qué se copió y qué no, en `docs/benchmark-2026-12.md`. Lo que hay que
+saber al tocar el código:
+
+- **Imágenes por combinación**: `npm run render:variants` (con `CHROME_PATH`) genera las
+  60 WebP de `public/images/variantes/` con el mismo motor del visor 3D. Los nombres salen
+  de `data/variants.js`; si cambia un color o el modelo, hay que regenerarlas (el build
+  avisa si falta una). Siempre se rotulan como **render 3D**: no son fotos.
+- **Componentes nuevos**: `LogoMark` (isotipo SVG en barra y pie), `ProductSwatches`
+  (puntos de color en tarjetas), `VariantWall` (grilla de 15 combinaciones), `Testimonials`
+  y `ClientCases`. Testimonios y proyectos tienen una sola fuente: `data/testimonials.js` y
+  `data/projects.js`. Testimonios **sin estrellas**: nadie calificó con puntaje.
+- **Rendimiento de la grilla**: `VariantWall` no pone el `src` de sus imágenes hasta que la
+  grilla está a 600 px de la pantalla (IntersectionObserver). Con `loading="lazy"` solo,
+  Chrome las bajaba junto con la foto principal y la ficha del sillón caía de 94 a 83-86 en
+  Lighthouse móvil. Grilla, testimonios y casos usan `content-visibility: auto`. No sacar
+  ninguna de las dos cosas sin volver a medir (quedó 91-92).
+- **Inglés**: textos en `en.js` y dos reglas en `translate.js` («Render 3D: …» y
+  «… (render 3D)»), cubiertas por `tests/unit/i18n.test.mjs`.
+- **Medición**: evento `pick_variant` (`item_name`, `color`, `location`) al elegir desde la
+  grilla; enlaces con `data-cta` (`home_combinaciones`, `home_empresas_b2b`, …).
+- **No se agregó a propósito**: precio, cuotas, descuentos (decisión del dueño, 25/11/2026),
+  estrellas, popups ni fotos de personas o lugares que el taller no tiene.
+- **CPA**: el "B1502IFU" del PR #37 no corresponde a San Martín; el sitio dice CP 1650 y el
+  CPA completo sigue pendiente (`docs/tareas-pendientes.md` §3).
+- **react-doctor** (16/12/2026): 97/100; el único aviso, `no-giant-component` en
+  `SillonBKF.jsx`, ya estaba en `main`.
+
 ## 6. Problemas conocidos / pendientes (a la fecha de este archivo)
 
 ### 🔴 Crítico — Firebase con credenciales placeholder

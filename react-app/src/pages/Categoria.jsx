@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import Seo from '../components/Seo';
 import PageHero from '../components/PageHero';
+import ProductSwatches from '../components/ProductSwatches';
 import Picture from '../components/Picture';
 import ProductTable from '../components/ProductTable';
 import { CATEGORIES, SOCIAL_IMAGE_SIZE, getCategoryBySlug, productHref, productsInCategory, socialImage } from '../data/products';
@@ -58,6 +59,7 @@ export default function Categoria() {
                 </div>
                 <h3>{p.name}</h3>
                 <p>{p.desc}</p>
+                <ProductSwatches slug={p.slug} />
               </Link>
             </li>
           ))}

@@ -193,6 +193,20 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.waitForSelector(drawer, { hidden: true });
   });
 
+  await t.test('la grilla de combinaciones muestra el render elegido y lo agrega tal cual', async () => {
+    await page.evaluate(() => sessionStorage.clear());
+    await go('/sillon-bkf/');
+    const tile = '.variant-wall .variant-tile[aria-label="Verde Oliva, cuero negro"]';
+    await page.$eval(tile, (el) => el.scrollIntoView({ block: 'center' }));
+    await page.click(tile);
+    await page.waitForFunction(() => /Render 3D: Verde Oliva, cuero negro/.test(document.querySelector('.bkf-product-section figcaption')?.textContent ?? ''));
+    assert.equal(await page.$eval(tile, (el) => el.getAttribute('aria-pressed')), 'true');
+    await page.$eval(`${ficha} .bkf-actions .btn-main`, (el) => el.scrollIntoView({ block: 'center' }));
+    await page.click(`${ficha} .bkf-actions .btn-main`);
+    await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart') || '[]')
+      .some((line) => line.color === 'Verde Oliva, cuero negro'));
+  });
+
   await t.test('en la ficha el botón está a mano: barra fija en el celular y caja de compra en escritorio', async () => {
     await page.evaluate(() => sessionStorage.clear());
     await go('/sillon-bkf/');

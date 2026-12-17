@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import Icon from './Icon';
+import LogoMark from './LogoMark';
 import { useEffect, useRef, useState } from 'react';
 import { useCart } from '../context/CartContext';
 import { useLang } from '../i18n/LangContext';
@@ -52,7 +53,8 @@ export default function Navbar() {
   return (
     <nav id="main-nav">
       <NavLink to="/" className="logo" aria-label="Inicio — Taller Kappa" onClick={() => setOpen(false)}>
-        Taller <span>Kappa</span>
+        <LogoMark />
+        <span className="logo-word">Taller <span className="logo-k">Kappa</span></span>
       </NavLink>
 
       <ul id="nav-menu" className={`nav-menu ${open ? 'open' : ''}`} role="list">

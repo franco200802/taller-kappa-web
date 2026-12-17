@@ -6,6 +6,10 @@ import ScrollText from '../components/ScrollText';
 import ShimmerText from '../components/ShimmerText';
 import TypeWriter from '../components/TypeWriter';
 import Showroom3D from '../components/Showroom3D';
+import ProductSwatches from '../components/ProductSwatches';
+import VariantWall from '../components/VariantWall';
+import Testimonials from '../components/Testimonials';
+import ClientCases from '../components/ClientCases';
 import { PRODUCTS, factOf, productHref } from '../data/products';
 import { whatsappUrlFor } from '../data/contact';
 import { BUSINESS, addressLine } from '../data/business';
@@ -21,8 +25,13 @@ const REASONS = [
 // Lo que se escribe en el hero (la primera frase es la que ve quien no ejecuta JavaScript).
 const HERO_PHRASES = ['sillones BKF', 'bancos BKF', 'bases de mesa de hierro', 'mobiliario comercial a medida'];
 
-// Datos cortos bajo los botones del hero: salen de la ficha del sillón y de /garantia/ y /envios/.
-const HERO_FACTS = ['Hierro macizo de 12 mm', 'Garantía de por vida en la estructura', 'A medida, sin costo adicional', 'Envíos a todo el país'];
+// Barra de confianza al pie del hero (como la de Cuero o Fermob): salen de la ficha del sillón y de /garantia/ y /envios/.
+const HERO_FACTS = [
+  { icon: 'industry', text: 'Hierro macizo de 12 mm' },
+  { icon: 'shield-alt', text: 'Garantía de por vida en la estructura' },
+  { icon: 'paint-roller', text: 'A medida, sin costo adicional' },
+  { icon: 'truck', text: 'Envíos a todo el país' },
+];
 
 // Foto sin editar del sillón en una casa (assets-src/fotos/sillon-bkf-cuero-en-casa.jpg).
 const REAL_PHOTO = {
@@ -77,9 +86,6 @@ export default function Home() {
               <Icon name="whatsapp" /> Consultar precio
             </a>
           </div>
-          <ul className="hero-facts">
-            {HERO_FACTS.map((f) => <li key={f}>{f}</li>)}
-          </ul>
           <p className="home-hero-b2b">
             ¿Es para un local o una empresa? <Link to="/mobiliario-comercial/">Cotizá mobiliario comercial a medida</Link>
           </p>
@@ -96,6 +102,9 @@ export default function Home() {
           />
           <figcaption className="home-hero-caption">Sillón BKF Premium, cuero suela</figcaption>
         </figure>
+        <ul className="hero-facts" role="list">
+          {HERO_FACTS.map((f) => <li key={f.text}><Icon name={f.icon} /> {f.text}</li>)}
+        </ul>
       </section>
 
       <section className="clients-strip" aria-label="Empresas que equipamos">
@@ -106,6 +115,7 @@ export default function Home() {
               <Picture key={c.src} src={c.src} alt={c.alt} width={c.w} height={c.h} loading="lazy" className={c.wide ? 'logo-wide' : undefined} />
             ))}
           </div>
+          <Link to="/proyectos/" className="clients-strip-link">Ver proyectos <Icon name="chevron-right" /></Link>
         </div>
       </section>
 
@@ -129,6 +139,7 @@ export default function Home() {
                 <h3>{p.name}</h3>
                 <p>{p.specs[0]}</p>
                 <p className="home-product-use">{factOf(p, 'Uso')}</p>
+                <ProductSwatches slug={p.slug} />
                 <span className="home-product-more" aria-hidden="true">Ver ficha <Icon name="chevron-right" /></span>
               </Link>
             </li>
@@ -167,6 +178,16 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Las 15 combinaciones del sillón (renders del modelo 3D a escala): cada una lleva a la ficha con esa elegida. */}
+      <VariantWall
+        slug={BKF.slug}
+        to="/sillon-bkf/"
+        id="combinaciones-home"
+        cta="home_combinaciones"
+        title="Elegí la combinación de tu sillón BKF"
+        lead="Cinco acabados de estructura y tres colores de cuero. Tocá la que te guste para verla en la ficha y agregarla al presupuesto."
+      />
+
       <section className="section-padding how-section section-fade" aria-labelledby="como-comprar-home">
         <div className="how-head">
           <p className="eyebrow">Cómo se compra</p>
@@ -198,6 +219,10 @@ export default function Home() {
         <ScrollText items={REASONS.map((r) => ({ title: r.title, text: r.text }))} />
       </section>
 
+      <Testimonials id="home_testimonios" />
+
+      <ClientCases path="/" id="home_empresas" />
+
       <section className="section-padding about-facts" aria-labelledby="que-es-kappa">
         <div>
           <p className="eyebrow">La empresa</p>
@@ -226,26 +251,40 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className="section-padding home-links">
+      {/* Antes eran tres párrafos llenos de enlaces; ahora, tres tarjetas con los mismos enlaces (los usan los buscadores
+          para llegar a cada página y el prerender avisa si una queda huérfana). */}
+      <section className="section-padding home-links" aria-labelledby="para-elegir">
         <p className="eyebrow">Antes de pedir</p>
-        <h2 className="section-title">Para elegir y pedir</h2>
-        <div className="home-links-grid">
-          <p>
-            <strong>Sillón BKF:</strong> conocé el <Link to="/sillon-bkf/">sillón BKF de hierro y cuero fabricado en Buenos Aires</Link>, leé{' '}
-            <Link to="/bkf/">qué es el sillón BKF, su historia y cómo elegir uno</Link> o mirá los{' '}
-            <Link to="/catalogo/asientos/">sillones y bancos BKF</Link> del catálogo.
-          </p>
-          <p>
-            <strong>Mesas y locales:</strong> las <Link to="/catalogo/mesas/">bases de mesa de hierro</Link> para bares y restaurantes, el{' '}
-            <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link> y los <Link to="/proyectos/">proyectos que hicimos</Link> para YPF,
-            McDonald&apos;s y Burger King.
-          </p>
-          <p>
-            <strong>Antes de pedir tu presupuesto:</strong> revisá las <Link to="/envios/">zonas y tiempos de envío</Link> y las{' '}
-            <Link to="/garantia/">condiciones de garantía</Link>. Si te queda alguna duda, están las{' '}
-            <Link to="/faq/">preguntas frecuentes</Link> o podés <Link to="/contacto/">escribirnos directamente</Link>.
-          </p>
-        </div>
+        <h2 className="section-title" id="para-elegir">Para elegir y pedir</h2>
+        <ul className="home-links-grid" role="list">
+          <li className="home-link-card">
+            <Icon name="chair" />
+            <h3>Sillón BKF</h3>
+            <p>
+              Conocé el <Link to="/sillon-bkf/">sillón BKF de hierro y cuero fabricado en Buenos Aires</Link>, leé{' '}
+              <Link to="/bkf/">qué es el sillón BKF, su historia y cómo elegir uno</Link> o mirá los{' '}
+              <Link to="/catalogo/asientos/">sillones y bancos BKF</Link> del catálogo.
+            </p>
+          </li>
+          <li className="home-link-card">
+            <Icon name="store" />
+            <h3>Mesas y locales</h3>
+            <p>
+              Las <Link to="/catalogo/mesas/">bases de mesa de hierro</Link> para bares y restaurantes, el{' '}
+              <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link> y los <Link to="/proyectos/">proyectos que hicimos</Link> para YPF,
+              McDonald&apos;s y Burger King.
+            </p>
+          </li>
+          <li className="home-link-card">
+            <Icon name="question-circle" />
+            <h3>Antes de pedir tu presupuesto</h3>
+            <p>
+              Revisá las <Link to="/envios/">zonas y tiempos de envío</Link> y las{' '}
+              <Link to="/garantia/">condiciones de garantía</Link>. Si te queda alguna duda, están las{' '}
+              <Link to="/faq/">preguntas frecuentes</Link> o podés <Link to="/contacto/">escribirnos directamente</Link>.
+            </p>
+          </li>
+        </ul>
       </section>
 
       <section className="cta-section">
