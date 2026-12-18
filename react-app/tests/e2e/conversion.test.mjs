@@ -215,7 +215,11 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     assert.ok(await page.$eval(bar, (el) => el.getBoundingClientRect().bottom <= innerHeight));
     await choose(ficha, 'Color del cuero', '[aria-label="Negro"]');
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForSelector(bar, { visible: true });
+    // La barra vuelve a entrar deslizándose (transform .4s): se hace clic cuando terminó de llegar, no a mitad de camino.
+    await page.waitForFunction((sel) => {
+      const el = document.querySelector(sel);
+      return el && el.getAnimations().length === 0 && el.getBoundingClientRect().bottom <= innerHeight;
+    }, {}, bar);
     await page.click(`${bar} .btn-main`);
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart') || '[]')
       .some((line) => line.color === 'Negro Mate, cuero negro'));
