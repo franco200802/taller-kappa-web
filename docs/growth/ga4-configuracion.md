@@ -141,3 +141,12 @@ la página`, `Boton o zona` y `Producto`; valor `Número de eventos`; filtro
 | C. Dimensiones | **Aplicado.** 8 dimensiones de alcance Evento: `Asistente IA` (`ai_source`), `Boton o zona` (`location`), `Interes del formulario` (`interest`), `Presupuesto con comentario` (`has_comment`), `Presupuesto con zona` (`has_zone`), `Producto` (`item_name`), `Tipo de cliente` (`customer_type`), `Variante` (`color`). GA4 aceptó `item_name` | Empiezan a mostrar datos en 24 a 48 h; no hay datos hacia atrás |
 | D. Borrar `link_url` histórico | No se hizo (irreversible y sin evidencia de que haya llegado un nombre) | — |
 | E. Exploración | No se hizo | Se puede crear cuando haya datos |
+
+### Cambio del 18/12/2026 (autorizado por el dueño ese día)
+
+| Cambio | Estado | Verificación |
+|---|---|---|
+| F. Vincular Search Console | **Aplicado.** Administrar → Vinculaciones con Search Console: propiedad de dominio `tallerkappa.com.ar` con el flujo TallerKappa (13914609544), responsable `ingfranciscomarotta@gmail.com` | La tabla de vinculaciones la muestra con fecha 18 dic 2026, y en Informes aparece la colección «Search Console». Los datos tardan 1 a 2 días. Se deshace borrando la vinculación |
+
+El mismo día se publicó el PR #39: los mensajes de WhatsApp agregan «Llegué desde: …».
+No cambia nada acá: el `text` sigue oculto (cambio A), así que GA4 no recibe esa línea.
