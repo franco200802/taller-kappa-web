@@ -687,6 +687,28 @@ saber al tocar el código:
 - **react-doctor** (16/12/2026): 97/100; el único aviso, `no-giant-component` en
   `SillonBKF.jsx`, ya estaba en `main`.
 
+## 5q. Origen de cada consulta en el WhatsApp (PR #39, 18/12/2026)
+
+- **`lib/origin.js`**: `rememberOrigin()` (en `Layout`, al montar) guarda en `sessionStorage`
+  el origen de la primera página de la sesión: UTM o referrer (Instagram, Google, Perfil de
+  Google con `utm_campaign=perfil-empresa`, Google Ads con `utm_medium=cpc`, Facebook, asistentes de IA, WhatsApp). `withOrigin(url)`
+  agrega «Llegué desde: Instagram (r05)» al `text` de un enlace `wa.me`. Se aplica **en el
+  clic** (`trackClicks` en `lib/analytics.js`) y en el formulario de `Contacto.jsx`, nunca en
+  el render: el HTML prerenderizado no cambia y no hay riesgo de hidratación. Las visitas
+  directas no agregan nada; la línea va una sola vez aunque se haga clic dos veces.
+  Pruebas: `tests/unit/origin.test.mjs`.
+- **Para qué**: el dueño pega cada mensaje en el Centro de consultas
+  (`marketing/herramienta-dueno/centro-consultas.html`, rama `growth/instagram-reels-dic-2026`)
+  y ve consultas y ventas por canal y por Reel. Para que un Reel o una historia se atribuya,
+  su enlace tiene que llevar `utm_source=instagram&utm_content=<id del Reel>`.
+- **GA4 no ve el mensaje**: el parámetro `text` está oculto en el flujo desde el 25/11/2026
+  (`docs/growth/ga4-configuracion.md` §3 A), así que la línea nueva tampoco llega.
+- **Ficha del sillón**: «Se pide en …» rota los acabados hasta que la persona elige; después
+  muestra la combinación elegida (estado `picked`, arranca en `false` en servidor y cliente).
+- **Search Console ↔ GA4**: vinculados el 18/12/2026 (`sc-domain:tallerkappa.com.ar` ↔ flujo
+  TallerKappa). Informes → colección «Search Console»: consultas y páginas de destino de Google
+  con su interacción y eventos clave.
+
 ## 6. Problemas conocidos / pendientes (a la fecha de este archivo)
 
 ### 🔴 Crítico — Firebase con credenciales placeholder
