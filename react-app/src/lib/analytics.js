@@ -1,3 +1,4 @@
+import { withOrigin } from './origin.js';
 /**
  * analytics.js — Google Analytics 4 (gtag.js), cargado solo en el navegador.
  *
@@ -185,6 +186,10 @@ export function trackClicks(productNameForPath) {
     const page_path = window.location.pathname;
     const location = ctaLocation(a);
     if (href.startsWith('https://wa.me/')) {
+      // El mensaje sale con la línea «Llegué desde: …» (lib/origin.js): se completa recién al hacer clic, así el
+      // HTML prerenderizado no cambia.
+      const withSource = withOrigin(href);
+      if (withSource !== href) a.setAttribute('href', withSource);
       const item_name = a.closest('[data-item]')?.dataset.item ?? productNameForPath(page_path) ?? undefined;
       trackEvent('whatsapp_click', { location, page_path, item_name });
     } else if (href.startsWith('https://search.google.com/local/writereview')) {

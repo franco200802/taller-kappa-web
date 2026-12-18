@@ -10,6 +10,7 @@ import Toast from './Toast';
 import { whatsappUrlFor } from '../data/contact';
 import { priceQuestion, productByPath } from '../data/products';
 import { siteNodes } from '../lib/schema';
+import { rememberOrigin } from '../lib/origin';
 import { useLang } from '../i18n/LangContext';
 
 const productNameForPath = (pathname) => productByPath(pathname)?.name ?? null;
@@ -72,7 +73,7 @@ export default function Layout() {
   // GA4: se inicializa una sola vez (no-op en desarrollo, en SSR y fuera del
   // dominio publicado). El pageview de cada ruta lo manda FloatWaSentinel, cuando
   // la página ya montó y tiene su título (ver trackPageview en lib/analytics.js).
-  useEffect(() => { initGA(); trackAiReferral(); trackClicks(productNameForPath); }, []);
+  useEffect(() => { rememberOrigin(); initGA(); trackAiReferral(); trackClicks(productNameForPath); }, []);
 
   return (
     <div>
