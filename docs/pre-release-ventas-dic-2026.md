@@ -65,7 +65,8 @@ Corridas el 22/12/2026 sobre esta rama. Comandos en `CONTEXTO_PROYECTO.md` §7.
 
 La lista de contenido se probó contra la versión anterior: falla en 7 de sus 7 temas y en los testimonios, como corresponde.
 
-**Sin probar:** el envío real de un WhatsApp, las reglas de Firestore (no cambiaron) e INP, que solo se mide con visitas reales.
+**Sin probar:** que el enlace de WhatsApp abra el chat del taller en un celular (§6, paso 1), el envío real de un mensaje, las reglas de
+Firestore (no cambiaron) e INP, que solo se mide con visitas reales.
 
 ## 5. Seguridad y dependencias
 
@@ -87,8 +88,15 @@ sabe cuál de los dos cambios fue. **Pasa a urgente** si se activan productos de
 
 ## 6. Cómo publicar
 
-1. Merge del PR #41 **con merge commit** (no squash), para que el rollback sea un solo paso.
-2. Esperar el workflow «Deploy React App to GitHub Pages» (unos 2 minutos) y hasta 10 más por la caché del HTML.
+1. **Antes del merge, comprobar el número de WhatsApp.** Desde un celular que no sea el del taller, entrar a
+   `https://tallerkappa.com.ar` y tocar cualquier botón de WhatsApp: tiene que abrir el chat de Taller Kappa. No hace falta enviar nada.
+   - Por qué: los enlaces usan `541161242498`, igual que en producción desde hace meses. La
+     [ayuda de WhatsApp](https://faq.whatsapp.com/1294841057948784) pide un 9 después del 54 en los números de Argentina
+     (`5491161242498`). Puede funcionar igual, pero sin una cuenta no se puede comprobar.
+   - Si no abre el chat: cambiar `WHATSAPP_NUMBER` en `react-app/src/data/contact.js` y `WHATSAPP` en
+     `react-app/tests/dist/dist.test.mjs`. Ensayado: cambian los 75 enlaces y pasan las unitarias, el build y las del sitio construido.
+2. Merge del PR #41 **con merge commit** (no squash), para que el rollback sea un solo paso.
+3. Esperar el workflow «Deploy React App to GitHub Pages» (unos 2 minutos) y hasta 10 más por la caché del HTML.
 
 ## 7. Validación después del deploy
 
@@ -128,12 +136,13 @@ Cuando el dueño los pase, se agregan a la ficha, al 3D, a los datos estructurad
 - Medidas del banco; alturas, columna y apoyo de la base; tapa recomendada.
 - Descripción técnica del hierro, el cuero y la pintura.
 - Condiciones posventa y de entrega.
-- Autorizaciones escritas de clientes (testimonios, imágenes de marca, fotos en locales).
+- Material de clientes (testimonios, imágenes, fotos en locales), cada uno con su autorización escrita.
 
 ## 10. Riesgos pendientes
 
 | Riesgo | Nivel | Qué hacer |
 |---|---|---|
+| El número de los enlaces de WhatsApp va sin el 9 que pide WhatsApp para Argentina, y no se comprobó con un celular | Alto hasta probarlo | §6, paso 1: diez segundos |
 | Las fichas del banco y la base tienen menos datos: alguien puede irse sin preguntar | Medio | Completar §9. Mientras tanto, el botón de WhatsApp pide lo que hace falta |
 | `/garantia/` cambió de tema: puede perder las búsquedas de garantía | Bajo | Mirar Search Console a las 4 semanas |
 | Las pruebas no corren solas y `main` no está protegida | Medio | Activar `docs/propuestas/tests.yml` y pedirla antes del merge |
