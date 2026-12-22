@@ -68,7 +68,7 @@ export default function Home() {
           </p>
           <p className="home-hero-lead">
             Directo de fábrica: hierro macizo de 12 mm y cuero vacuno, hechos en nuestro taller de
-            San Martín. <ShimmerText>Cotizamos por WhatsApp en el día.</ShimmerText>
+            San Martín. <ShimmerText>Cotizamos por WhatsApp.</ShimmerText>
           </p>
           <div className="home-hero-actions" data-cta="home_hero">
             <Link to="/sillon-bkf/" className="btn-main">Ver el sillón BKF</Link>

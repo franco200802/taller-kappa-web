@@ -42,6 +42,6 @@ export const PROJECTS = [
     brand: 'Shell Select', where: 'Tiendas de conveniencia en Zona Norte, Buenos Aires',
     summary: 'Bases de mesa y sillas de hierro',
     desc: 'Equipamos el sector gastronómico de Shell Select con bases de mesa y sillas de hierro. Producto resistente a uso intensivo con estética industrial moderna.',
-    specs: ['Estética industrial', 'Resistente a intemperie', 'Entrega coordinada'],
+    specs: ['Estética industrial', 'Resistente al uso intensivo', 'Entrega coordinada'],
   },
 ];

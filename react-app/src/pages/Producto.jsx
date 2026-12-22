@@ -123,7 +123,7 @@ function FichaMain({ product, path, category }) {
           <div className="bkf-price-box">
             <span className="bkf-price-name">{product.name}</span>
             <span className="bkf-price">{formatPrice(product) ?? 'Precio a consultar'}</span>
-            <span className="bkf-price-note">{product.price?.note ?? 'Te lo pasamos por WhatsApp en el día, según acabado, cantidad y zona de entrega'}</span>
+            <span className="bkf-price-note">{product.price?.note ?? 'Te lo pasamos por WhatsApp según acabado, cantidad y zona de entrega'}</span>
           </div>
           {cfg && <Product3DOptions slug={product.slug} values={values} onChange={pickOption} />}
           <div className="bkf-actions" data-cta="ficha_actions" ref={actionsRef}>

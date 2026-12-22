@@ -183,7 +183,7 @@ export default function SillonBKF() {
             <div className="bkf-price-box">
               <span className="bkf-price-name">Sillón BKF Premium</span>
               <span className="bkf-price">{formatPrice(PRODUCT) ?? 'Precio a consultar'}</span>
-              <span className="bkf-price-note">{PRODUCT.price?.note ?? 'Te lo pasamos por WhatsApp en el día, según acabado, cantidad y zona de entrega'}</span>
+              <span className="bkf-price-note">{PRODUCT.price?.note ?? 'Te lo pasamos por WhatsApp según acabado, cantidad y zona de entrega'}</span>
             </div>
             {/* Un solo selector (antes había otro en el panel 3D y estas muestras agregaban al presupuesto con un
                 toque): las opciones cambian el 3D y el botón agrega exactamente lo elegido. */}
