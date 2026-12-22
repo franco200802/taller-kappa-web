@@ -1,6 +1,6 @@
 // Requiere npm run build. Usar CHROME_PATH si Chromium no está en la ruta habitual.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import puppeteer from 'puppeteer-core';
 import { preview } from 'vite';
@@ -58,7 +58,6 @@ test('contacto y presupuesto en el build de producción', async (t) => {
   const catalogModal = '.modal[open]';
   const ficha = '.bkf-product-section';
   const choose = (scope, group, option) => page.click(`${scope} [aria-label="${group}"] [role="radio"]${option}`);
-  const isDisabled = (selector) => page.$eval(selector, (button) => button.disabled);
 
   await t.test('el contacto conserva los campos si se bloquea WhatsApp y ofrece un enlace equivalente', async () => {
     await go('/contacto/');
@@ -71,7 +70,7 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.waitForSelector(retry, { visible: true });
     const href = await page.$eval(retry, (link) => link.href);
     assert.equal(href, await page.evaluate(() => window.attemptedWhatsApp));
-    assert.equal(messageIn(href), 'Hola, soy Ana Prueba.\nMe interesa: Base de Mesa\nZona de entrega: San Martín\n\n¿Pueden cotizar 2 bases?');
+    assert.equal(messageIn(href), 'Hola, soy Ana Prueba.\nMe interesa: Base de Mesa\nZona de entrega: San Martín\n\n¿Pueden cotizar 2 bases?\n\nhttps://tallerkappa.com.ar/contacto/');
     assert.equal(await page.$eval('#contact-name', (input) => input.value), 'Ana Prueba');
     assert.equal(await page.$eval('#contact-interest', (input) => input.value), 'Base de Mesa');
     assert.equal(await page.$eval('#contact-zone', (input) => input.value), 'San Martín');
@@ -83,32 +82,26 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.waitForSelector(retry, { hidden: true });
   });
 
-  await t.test('Base Flat requiere dos medidas y conserva variantes separadas por acabado al recargar', async () => {
+  await t.test('la Base Flat se agrega por acabado y cada variante conserva su renglón al recargar', async () => {
+    await page.evaluate(() => sessionStorage.clear());
     await go('/catalogo/');
-    await page.click('.btn-add-cart[aria-haspopup="dialog"]');
+    assert.equal(await page.$eval('.cart-icon-container', (button) => button.getAttribute('aria-label')), 'Abrir presupuesto');
+    await page.click('[aria-label="Vista rápida en 3D: Base de Mesa Flat"]');
     const catalogAdd = `${catalogModal} .modal-info > .btn-main`;
     await page.waitForSelector(catalogAdd, { visible: true });
-    assert.equal(await isDisabled(catalogAdd), true);
-    assert.equal(await page.$eval('.cart-icon-container', (button) => button.getAttribute('aria-label')), 'Abrir presupuesto');
-    await choose(catalogModal, 'Acabado de la estructura', '[aria-label="Cromado"]');
-    await choose(catalogModal, 'Altura de la base', ':last-child');
-    assert.equal(await isDisabled(catalogAdd), true);
-    await choose(catalogModal, 'Diámetro de la columna', ':last-child');
+    await choose(catalogModal, 'Acabado de la estructura', '[aria-label="Verde Oliva"]');
     await page.click(catalogAdd);
     await page.waitForSelector(catalogModal, { hidden: true });
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart')).length === 1);
 
     await go('/catalogo/base-de-mesa-flat/');
     const fichaAdd = `${ficha} .bkf-actions button`;
-    assert.equal(await isDisabled(fichaAdd), true);
-    await choose(ficha, 'Diámetro de la columna', ':first-child');
-    assert.equal(await isDisabled(fichaAdd), true);
-    await choose(ficha, 'Altura de la base', ':first-child');
-    assert.match(await page.$eval(`${ficha} figcaption`, (caption) => caption.textContent), /73 cm de alto, columna de 77 mm/);
     await page.click(fichaAdd);
     await page.click(fichaAdd);
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart'))[1]?.qty === 2);
     await choose(ficha, 'Acabado de la estructura', '[aria-label="Cromado"]');
+    // El modelo 3D de la base es ilustrativo: ni la leyenda ni las cotas publican medidas.
+    assert.match(await page.$eval(`${ficha} figcaption`, (caption) => caption.textContent), /Modelo 3D ilustrativo/);
     await page.click(fichaAdd);
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart')).length === 3);
     await page.reload({ waitUntil: 'networkidle0' });
@@ -119,9 +112,9 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.type('#quote-zone', 'San Martín');
     const checkout = `${drawer} .btn-whatsapp-checkout`;
     const whatsappMessage = messageIn(await page.$eval(checkout, (link) => link.href));
-    assert.match(whatsappMessage, /1 unidad - Variante: Cromado, Barra \(105 cm\), columna de 101 mm/);
-    assert.match(whatsappMessage, /2 unidades - Variante: Negro Mate, Mesa \(73 cm\), columna de 77 mm/);
-    assert.match(whatsappMessage, /1 unidad - Variante: Cromado, Mesa \(73 cm\), columna de 77 mm/);
+    assert.match(whatsappMessage, /1 unidad - Acabado: Verde Oliva · Altura y tapa a definir/);
+    assert.match(whatsappMessage, /2 unidades - Acabado: Negro Mate · Altura y tapa a definir/);
+    assert.match(whatsappMessage, /1 unidad - Acabado: Cromado · Altura y tapa a definir/);
     assert.match(whatsappMessage, /Zona de entrega: San Martín/);
 
     const copy = `${drawer} .cart-secondary-actions button:first-child`;
@@ -139,8 +132,8 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     assert.equal((await page.$$(`${drawer} .cart-item`)).length, 3);
     await page.click(`${drawer} .cart-secondary-actions button:last-child`);
     const pdf = await page.evaluate(() => window.printedQuote);
-    assert.match(pdf, /Cromado, Barra \(105 cm\), columna de 101 mm/);
-    assert.match(pdf, /Negro Mate, Mesa \(73 cm\), columna de 77 mm/);
+    assert.match(pdf, /Verde Oliva · Altura y tapa a definir/);
+    assert.match(pdf, /Negro Mate · Altura y tapa a definir/);
     const layout = await page.$eval(drawer, (dialog) =>
       [dialog, ...dialog.querySelectorAll('.cart-sidebar, .cart-items, #cart-footer, .cart-secondary-actions')]
         .map((element) => ({ element: element.id || element.className, width: element.clientWidth, content: element.scrollWidth })));
@@ -158,17 +151,96 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.setViewport({ width: 360, height: 740, isMobile: true, hasTouch: true });
   });
 
-  await t.test('el showroom también exige medidas y mantiene los acabados', async () => {
+  await t.test('el showroom 3D agrega el acabado elegido', async () => {
+    await page.evaluate(() => sessionStorage.clear());
     await go('/catalogo/base-de-mesa-flat/');
     const showroom = 'section[aria-labelledby="base-3d"]';
-    const showroomAdd = `${showroom} .bkf-stage-actions .btn-main`;
-    assert.equal(await isDisabled(showroomAdd), true);
-    await choose(showroom, 'Altura de la base', ':last-child');
-    assert.equal(await isDisabled(showroomAdd), true);
-    await choose(showroom, 'Diámetro de la columna', ':first-child');
-    await page.click(showroomAdd);
-    await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart'))
-      .some((line) => line.color === 'Negro Mate, Barra (105 cm), columna de 77 mm'));
+    await choose(showroom, 'Acabado de la estructura', '[aria-label="Rojo Kappa"]');
+    await page.click(`${showroom} .bkf-stage-actions .btn-main`);
+    await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart') || '[]')
+      .some((line) => line.color === 'Rojo Kappa'));
+  });
+
+  await t.test('la cantidad se escribe a mano y llega al mensaje', async () => {
+    await page.evaluate(() => sessionStorage.clear());
+    await go('/catalogo/');
+    await page.click('.product-card[data-item="Banco BKF"] .btn-add-cart');
+    await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart') || '[]').length === 1);
+    await page.click('.cart-icon-container');
+    const qty = `${drawer} .qty-value`;
+    await page.waitForSelector(qty, { visible: true });
+    const qtySaved = () => page.evaluate(() => JSON.parse(sessionStorage.getItem('kappa-cart'))[0].qty);
+    const write = async (text) => {
+      await page.focus(qty);
+      await page.$eval(qty, (input) => input.select());
+      await page.keyboard.press('Backspace');
+      if (text) await page.keyboard.type(text);
+      await page.keyboard.press('Tab');
+    };
+    await write('40');
+    await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart'))[0].qty === 40);
+    assert.match(messageIn(await page.$eval(`${drawer} .btn-whatsapp-checkout`, (link) => link.href)), /Banco BKF - 40 unidades[\s\S]*Total: 40 unidades/);
+    await write(''); // vacío: vuelve la cantidad que había
+    assert.equal(await page.$eval(qty, (input) => input.value), '40');
+    assert.equal(await qtySaved(), 40);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector(drawer, { hidden: true });
+  });
+
+  await t.test('un presupuesto guardado con otra forma no rompe la página', async () => {
+    for (const saved of ['no es json', '{}', '[null,{"product":null},{"product":{"slug":"banco-bkf"},"qty":2}]']) {
+      await page.evaluate((value) => sessionStorage.setItem('kappa-cart', value), saved);
+      await go('/catalogo/');
+      assert.ok(await page.$('h1'), saved);
+      await page.click('.cart-icon-container');
+      await page.waitForSelector(drawer, { visible: true });
+      assert.equal((await page.$$(`${drawer} .cart-item`)).length, 0, saved);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector(drawer, { hidden: true });
+    }
+    await page.evaluate(() => sessionStorage.clear());
+  });
+
+  await t.test('si falta el archivo de una página (sitio recién actualizado), se recarga una vez; si sigue faltando, queda el aviso', async () => {
+    const chunk = readdirSync(new URL('../../dist/assets/', import.meta.url)).find((f) => /^Contacto-.*\.js$/.test(f));
+    assert.ok(chunk, 'no se encontró el archivo de /contacto/');
+    // Pestaña aparte: los errores de descarga de esta prueba son a propósito.
+    const visitor = await browser.newPage();
+    let failures = 1;
+    let asked = 0;
+    await visitor.setCacheEnabled(false);
+    await visitor.setRequestInterception(true);
+    visitor.on('request', (request) => {
+      if (!request.url().startsWith(origin + '/')) return request.abort();
+      if (!request.url().endsWith(chunk)) return request.continue();
+      asked += 1;
+      return asked <= failures ? request.respond({ status: 404, body: '' }) : request.continue();
+    });
+    const toContact = async () => {
+      await visitor.goto(`${origin}/`, { waitUntil: 'load' });
+      await visitor.waitForFunction(() => document.querySelector('.cart-icon-container'));
+      asked = 0;
+      await visitor.$eval('footer a[href="/contacto/"]', (link) => link.click());
+    };
+    await toContact();
+    await visitor.waitForSelector('#contact-form', { timeout: 15000 });
+    assert.equal(new URL(visitor.url()).pathname, '/contacto/');
+    // El formulario ya está en el HTML prerenderizado: se espera a que el archivo se vuelva a pedir.
+    for (let i = 0; i < 50 && asked < 2; i += 1) await new Promise((resolve) => setTimeout(resolve, 100));
+    assert.equal(asked, 2, 'el archivo se pide de nuevo una sola vez, después de recargar');
+    // React tomó la página: el campo responde y su valor queda.
+    await visitor.type('#contact-name', 'Ana');
+    assert.equal(await visitor.$eval('#contact-name', (input) => input.value), 'Ana');
+
+    await visitor.evaluate(() => sessionStorage.clear());
+    failures = Infinity;
+    await toContact();
+    // Al recargar queda la página prerenderizada: se lee y sus enlaces a WhatsApp andan.
+    await visitor.waitForFunction(() => location.pathname === '/contacto/' && document.readyState === 'complete' && document.querySelector('h1'), { timeout: 15000 });
+    await new Promise((resolve) => setTimeout(resolve, 1000));
+    assert.match(await visitor.$eval('h1', (h1) => h1.textContent), /Contacto|Contact/i);
+    assert.ok((await visitor.$$('main a[href^="https://wa.me/"]')).length > 0);
+    await visitor.close();
   });
 
   await t.test('la tarjeta del catálogo agrega el sillón con acabado y cuero, y el aviso abre el presupuesto', async () => {
@@ -272,7 +344,7 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     const block = '[data-cta="ficha_empresas"]';
     const message = messageIn(await page.$eval(`${block} a[href^="https://wa.me/"]`, (link) => link.href));
     assert.match(message, /^Hola, quiero cotizar bases de mesa Flat para un local\./);
-    assert.match(message, /Cantidad y altura \(mesa 73 cm o barra 105 cm\): /);
+    assert.match(message, /Cantidad: \nAltura que necesito: \nMedida y peso de la tapa: /);
     assert.match(message, /https:\/\/tallerkappa\.com\.ar\/catalogo\/base-de-mesa-flat\/$/);
     assert.match(await page.$eval(block, (el) => el.closest('section').innerText), /YPF Full/);
     // Con esos botones a la vista, la barra fija de compra se esconde (no se superponen en el celular).
