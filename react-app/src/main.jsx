@@ -3,6 +3,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { matchRoutes } from 'react-router-dom';
 import App from './App.jsx';
 import { PAGE_LOADERS, ROUTES } from './routes';
+import { loadPage } from './lib/loadPage';
 import './styles/global.css';
 
 // GitHub Pages sirve /index.html y /<ruta>/index.html con 200 (el mismo HTML
@@ -19,12 +20,12 @@ import './styles/global.css';
 // La página de la URL de entrada se descarga ANTES de hidratar y se le pasa a App ya resuelta.
 // Con React.lazy, la hidratación arrancaba sin el chunk de la página: el <Suspense> de Layout quedaba
 // a medio hidratar y la primera actualización de estado lo pasaba a render de cliente (error #421),
-// tirando el HTML prerenderizado. Si la descarga falla, se sigue con lazy() como antes.
+// tirando el HTML prerenderizado. Si la descarga falla, loadPage recarga una vez; si vuelve a fallar, null.
 async function loadInitialPage() {
   const routes = ROUTES.map(({ path, page }) => ({ path, page, caseSensitive: true }));
   const name = matchRoutes(routes, window.location.pathname)?.[0]?.route.page ?? 'NotFound';
   try {
-    const mod = await PAGE_LOADERS[name]();
+    const mod = await loadPage(PAGE_LOADERS[name])();
     return { name, Component: mod.default };
   } catch {
     return null;
@@ -34,6 +35,10 @@ async function loadInitialPage() {
 const container = document.getElementById('root');
 
 loadInitialPage().then((initialPage) => {
+  // Sin el archivo de la página, el HTML prerenderizado se deja como está: se lee entero y sus enlaces funcionan.
+  // Hidratarlo lo cambiaría por un error.
+  if (!initialPage && container.hasChildNodes()) return;
+
   const app = (
     <StrictMode>
       <App initialPage={initialPage} />

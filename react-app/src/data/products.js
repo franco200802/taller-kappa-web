@@ -5,10 +5,10 @@
  * routes.js (para generar las URLs prerenderizables), lib/schema.js (JSON-LD)
  * y el llms.txt que genera scripts/prerender.js.
  *
- * Solo contiene propiedades verificables dentro del proyecto (no hay
- * precio numérico, SKU, GTIN, stock exacto ni rating: el sitio funciona a
- * cotización por WhatsApp, sin esos datos). Cada dato de `facts` sale de
- * `specs`, de la ficha del Sillón BKF o de las páginas de Garantía y Envíos.
+ * Solo contiene datos confirmados por el dueño (CONTEXTO_PROYECTO.md §6). No
+ * hay precio numérico, SKU, GTIN, stock exacto ni rating: el sitio funciona a
+ * cotización por WhatsApp. Un dato que falta se consulta (`ASK`): no se deduce
+ * de textos anteriores. Lo controla tests/unit/claims.test.mjs.
  *
  * `width`/`height` son las dimensiones reales del archivo en
  * public/images (verificadas con `file`), no valores inventados.
@@ -27,8 +27,10 @@
  * Los imports llevan extensión .js: este archivo lo carga Node directo.
  */
 
-/** Garantía que publica /garantia/ para toda pieza de hierro. */
-const GARANTIA_HIERRO = 'Estructura de hierro de por vida; pintura epoxi 2 años';
+/** Valor de una fila de `facts` que se responde por WhatsApp. Se ve en la ficha y no va al JSON-LD (lib/schema.js). */
+export const ASK = 'Consultanos por WhatsApp';
+
+const FINISHES_TEXT = 'Negro mate, blanco crema, cromado y colores a pedido (como verde oliva o rojo Kappa)';
 
 /**
  * Categorías del catálogo. `key` coincide con `category` de cada producto.
@@ -45,13 +47,13 @@ export const CATEGORIES = [
     quoteLabel: 'sillones y bancos BKF',
     heading: 'Sillones y bancos BKF de hierro y cuero',
     seoTitle: 'Sillones y Bancos BKF en Buenos Aires | Hierro y Cuero | Taller Kappa',
-    seoDescription: 'Sillón BKF Premium y Banco BKF de Taller Kappa: hierro macizo de 12 mm y cuero. Medidas, materiales y cotización. Fábrica en San Martín, Buenos Aires.',
-    definition: 'Los asientos de Taller Kappa son el sillón BKF y el banco BKF: piezas de estructura de hierro macizo de 12 mm y asiento de cuero, fabricadas en San Martín, Buenos Aires.',
+    seoDescription: 'Sillón y banco BKF de hierro y cuero, fabricados por Taller Kappa en San Martín, Buenos Aires. Cinco acabados, tres colores de cuero y cotización por WhatsApp.',
+    definition: 'Los asientos de Taller Kappa son el sillón BKF y el banco BKF: piezas con estructura de hierro y asiento de cuero, fabricadas en San Martín, Buenos Aires.',
     faq: [
-      { q: '¿Para qué espacios sirven los sillones y bancos BKF de Taller Kappa?', a: 'Para interiores residenciales y para locales gastronómicos con uso intensivo. El banco BKF, además, se usa como pie de cama o asiento auxiliar.' },
-      { q: '¿Los sillones y bancos BKF se pueden pedir en otros colores o medidas?', a: 'Sí. Se fabrican con colores y medidas a pedido, sin costo adicional. Los acabados habituales de la estructura son negro mate, blanco crema y cromado.' },
+      { q: '¿Para qué espacios sirven los sillones y bancos BKF de Taller Kappa?', a: 'Para casas, oficinas y locales, en interiores o bajo techo. El banco BKF, además, se usa como pie de cama o asiento auxiliar.' },
+      { q: '¿En qué colores se pueden pedir los sillones y bancos BKF?', a: 'La estructura, en negro mate, blanco crema o cromado, y en colores a pedido, como verde oliva o rojo Kappa. El cuero, en negro, marrón o natural.' },
     ],
-    difference: 'Comparten diseño y materiales y se diferencian por tamaño y uso: el Sillón BKF Premium mide 77 x 87 x 102 cm y el Banco BKF, 38 x 38 x 45 cm, y se usa como pie de cama o asiento auxiliar.',
+    difference: 'Comparten diseño, materiales y colores, y se diferencian por tamaño y uso: el Sillón BKF Premium mide 77 x 87 x 102 cm y el Banco BKF es una banqueta, para usar como pie de cama o asiento auxiliar.',
   },
   {
     key: 'mesas',
@@ -59,19 +61,19 @@ export const CATEGORIES = [
     name: 'Mesas',
     // Antes el mensaje decía "consultar precios de mesas", y el taller no vende mesas: vende la base.
     quoteLabel: 'bases de mesa',
-    heading: 'Bases de mesa de hierro para mesas y barras',
+    heading: 'Bases de mesa de hierro para bares y restaurantes',
     seoTitle: 'Bases de Mesa de Hierro en Buenos Aires | Taller Kappa',
-    seoDescription: 'Base de Mesa Flat de Taller Kappa: chapa torneada de 10 mm, en altura de mesa (73 cm) y de barra (105 cm). Uso gastronómico. San Martín, Buenos Aires.',
-    definition: 'En mesas, Taller Kappa fabrica la Base de Mesa Flat: una base de chapa torneada de 10 mm con columna central, en altura de mesa (73 cm) y de barra (105 cm), pensada para uso gastronómico intenso, como en bares y restaurantes.',
+    seoDescription: 'Bases de mesa de hierro para bares, restaurantes y locales, fabricadas por Taller Kappa en San Martín, Buenos Aires. Se cotizan por cantidad por WhatsApp.',
+    definition: 'En mesas, Taller Kappa fabrica la Base de Mesa Flat: una base de hierro con columna central para mesas de bares, restaurantes y locales. Se vende la base, sin la tapa.',
     faq: [
       { q: '¿Existe una mesa BKF?', a: 'BKF es el nombre de un diseño de sillón, formado por las iniciales de Bonet, Kurchan y Ferrari Hardoy. Taller Kappa no vende una "mesa BKF": en mesas fabrica la Base de Mesa Flat, y del diseño BKF fabrica el sillón y el banco.' },
-      { q: '¿La Base de Mesa Flat incluye la tapa de la mesa?', a: 'El catálogo del sitio ofrece la base, que admite tapas grandes. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
+      { q: '¿La Base de Mesa Flat incluye la tapa de la mesa?', a: 'No: se vende la base. Consultanos por la medida y el peso de tu tapa. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
       // 12 de las 17 consultas por WhatsApp del sitio salieron de páginas para locales (GA4, 28/10 al 24/11/2026).
       // Prueba ya publicada en /proyectos/ (YPF Full). Desde el 25/11/2026 el envío se cotiza siempre según la zona
       // y no se publica el tipo de factura (pedido del dueño).
       { q: '¿Venden bases de mesa por cantidad para locales gastronómicos?', a: 'Sí. Taller Kappa fabricó y entregó bases de mesa Flat para las tiendas YPF Full. Se cotizan por cantidad, y el costo de envío depende de la zona de entrega.' },
     ],
-    difference: 'El catálogo incluye la base de mesa; el sitio no publica tapas. Para otros modelos o medidas de mesa, la consulta se hace por WhatsApp.',
+    difference: 'El catálogo incluye la base de mesa, sin la tapa. Decinos la altura que necesitás y la medida y el peso de tu tapa, y te la cotizamos por WhatsApp.',
   },
 ];
 
@@ -87,34 +89,32 @@ export const PRODUCTS = [
     name: 'Sillón BKF Premium',
     alternateName: ['Sillón BKF', 'Sillón BKF de cuero', 'Silla BKF', 'Silla paleta', 'Butterfly chair'],
     seoTitle: 'Sillón BKF Premium de Hierro y Cuero | Taller Kappa',
-    seoDescription: 'Sillón BKF Premium: hierro macizo de 12 mm y cuero vacuno curtido al vegetal, 77 x 87 x 102 cm. Fabricado por Taller Kappa en San Martín, Buenos Aires.',
+    seoDescription: 'Sillón BKF Premium de hierro y cuero, 77 x 87 x 102 cm, en cinco acabados y tres colores de cuero. Fabricado por Taller Kappa en San Martín, Buenos Aires.',
     image: '/images/sillon-bkf-hierro-cuero.jpg',
     imageWidth: 1600,
     imageHeight: 1600,
-    alt: 'Sillón BKF Premium de hierro negro y cuero suela, fabricado por Taller Kappa',
+    alt: 'Sillón BKF Premium de hierro negro y cuero, fabricado por Taller Kappa',
     badge: 'Diseño icónico',
     stock: true,
-    desc: 'Icono del diseño argentino. Estructura maciza indeformable de 12mm. Incluye funda de cuero vacuno seleccionado.',
-    definition: 'El Sillón BKF Premium es un sillón de estructura de hierro redondo macizo de 12 mm y funda de cuero vacuno curtido al vegetal, que Taller Kappa fabrica en San Martín, Buenos Aires. Sigue el diseño BKF creado en 1938 por Antonio Bonet, Juan Kurchan y Jorge Ferrari Hardoy.',
-    material: 'Hierro redondo macizo de 12 mm y cuero vacuno curtido al vegetal',
-    specs: ['Hierro redondo macizo 12mm', 'Cuero vacuno de 1ra', 'Pintura epoxi o cromado', 'Medidas: 77x87x102 cm'],
-    // Medidas estándar en cm: las de FOTOCONMEDIDAS.png, confirmadas el 19/11/2026 como las reales. Las usa el
+    desc: 'Ícono del diseño argentino, hecho en nuestro taller de San Martín. Estructura de hierro y funda de cuero, en el color que elijas.',
+    definition: 'El Sillón BKF Premium es un sillón de estructura de hierro y funda de cuero que Taller Kappa fabrica en San Martín, Buenos Aires. Sigue el diseño BKF creado en 1938 por Antonio Bonet, Juan Kurchan y Jorge Ferrari Hardoy.',
+    material: 'Estructura de hierro y funda de cuero',
+    specs: ['Estructura de hierro y funda de cuero', 'Cinco acabados de estructura', 'Cuero negro, marrón o natural', '77 x 87 x 102 cm'],
+    // Medidas en cm: las de FOTOCONMEDIDAS.png, confirmadas el 19/11/2026 como las reales. Las usa el
     // modelo 3D de /sillon-bkf/ para escalar la silla; si cambian, actualizar también los textos con "77 x 87 x 102".
     dimensions: { width: 77, depth: 87, height: 102 },
     facts: [
       ['Categoría', 'Asientos (sillones BKF)'],
-      ['Estructura', 'Hierro redondo macizo de 12 mm'],
-      ['Tapizado', 'Cuero vacuno de primera selección, curtido al vegetal'],
-      ['Terminación', 'Pintura epoxi anticorrosiva de doble capa o cromado'],
-      ['Colores', 'Negro mate, blanco crema, cromado y colores a pedido (como verde oliva o rojo Kappa)'],
-      ['Medidas', '77 cm de ancho x 87 cm de profundidad x 102 cm de alto (estándar); a medida sin costo adicional'],
-      ['Uso', 'Residencial e intensivo gastronómico'],
-      ['Garantía', 'Estructura de por vida; pintura epoxi 2 años; cuero 1 año'],
+      ['Estructura', 'Hierro'],
+      ['Tapizado', 'Funda de cuero en negro, marrón o natural'],
+      ['Colores', FINISHES_TEXT],
+      ['Medidas', '77 cm de ancho x 87 cm de profundidad x 102 cm de alto'],
+      ['Uso', 'Casas y locales, en interiores o bajo techo'],
       ['Precio', 'Cotización por WhatsApp'],
     ],
     faq: [
-      { q: '¿Qué medidas tiene el Sillón BKF Premium?', a: 'Mide 77 cm de ancho, 87 cm de profundidad y 102 cm de alto en su versión estándar. También se fabrica a medida, sin costo adicional.' },
-      { q: '¿De qué está hecho el Sillón BKF Premium?', a: 'Tiene estructura de hierro redondo macizo de 12 mm, funda de cuero vacuno de primera selección curtido al vegetal y pintura epoxi anticorrosiva de doble capa, o cromado.' },
+      { q: '¿Qué medidas tiene el Sillón BKF Premium?', a: 'Mide 77 cm de ancho, 87 cm de profundidad y 102 cm de alto. Si necesitás otra medida, consultanos por WhatsApp.' },
+      { q: '¿De qué está hecho el Sillón BKF Premium?', a: 'Tiene estructura de hierro y funda de cuero. La estructura se pide en negro mate, blanco crema, cromado o colores a pedido, y el cuero en negro, marrón o natural.' },
     ],
   },
   {
@@ -125,31 +125,30 @@ export const PRODUCTS = [
     heading: 'Banco BKF de hierro y cuero, fabricado en Buenos Aires',
     alternateName: ['Banco BKF de hierro y cuero', 'Banqueta BKF'],
     seoTitle: 'Banco BKF de Hierro y Cuero en Buenos Aires | Taller Kappa',
-    seoDescription: 'Banco BKF de hierro macizo de 12 mm y asiento de cuero, 38 x 38 x 45 cm: pie de cama o asiento auxiliar en la línea del sillón BKF. Hecho en San Martín.',
+    seoDescription: 'Banco BKF de hierro y asiento de cuero: pie de cama o asiento auxiliar en la línea del sillón BKF, en los mismos colores. Hecho en San Martín, Buenos Aires.',
     image: '/images/banco-bkf-hierro-cuero.jpg',
     imageWidth: 1024,
     imageHeight: 1024,
     alt: 'Dos bancos BKF de hierro negro y asiento de cuero, fabricados por Taller Kappa',
     badge: 'Ideal para regalo',
     stock: true,
-    desc: 'El complemento ideal de diseño. Versatilidad y resistencia en tamaño compacto, siguiendo la línea BKF.',
-    definition: 'El Banco BKF es un banco bajo (una banqueta) de hierro macizo de 12 mm y asiento de cuero que sigue la línea del sillón BKF en formato compacto: 38 x 38 x 45 cm. Taller Kappa lo fabrica en San Martín, Buenos Aires, para usarlo como pie de cama o asiento auxiliar.',
-    material: 'Hierro macizo de 12 mm y asiento de cuero',
-    specs: ['Hierro macizo 12mm', 'Altura 45cm', 'Ideal pie de cama o auxiliar', 'Medidas: 38x38x45 cm'],
-    // Medidas en cm (ancho, profundidad, alto): las de la ficha. Las usa el modelo 3D para escalar el banco.
-    dimensions: { width: 38, depth: 38, height: 45 },
+    desc: 'El compañero del sillón BKF: una banqueta de hierro y cuero para el pie de la cama o como asiento auxiliar.',
+    definition: 'El Banco BKF es una banqueta de hierro con asiento de cuero que sigue la línea del sillón BKF. Taller Kappa lo fabrica en San Martín, Buenos Aires, para usarlo como pie de cama o asiento auxiliar.',
+    material: 'Estructura de hierro y asiento de cuero',
+    specs: ['Estructura de hierro y asiento de cuero', 'Cinco acabados de estructura', 'Cuero negro, marrón o natural', 'Haciendo juego con el sillón BKF'],
     facts: [
       ['Categoría', 'Asientos (bancos BKF)'],
-      ['Estructura', 'Hierro macizo de 12 mm'],
+      ['Estructura', 'Hierro'],
       ['Tapizado', 'Asiento de cuero en negro, marrón o natural'],
-      ['Medidas', '38 x 38 x 45 cm (altura 45 cm)'],
-      ['Uso', 'Pie de cama o asiento auxiliar'],
-      ['Garantía', `${GARANTIA_HIERRO}; cuero 1 año`],
+      ['Colores', FINISHES_TEXT],
+      ['Medidas', ASK],
+      ['Uso', 'Pie de cama o asiento auxiliar, en interiores o bajo techo'],
       ['Precio', 'Cotización por WhatsApp'],
     ],
     faq: [
-      { q: '¿Qué medidas tiene el Banco BKF?', a: 'Mide 38 x 38 x 45 cm; su altura es de 45 cm.' },
-      { q: '¿Para qué se usa el Banco BKF?', a: 'Se usa como pie de cama o como asiento auxiliar. Sigue la línea del sillón BKF en un tamaño compacto.' },
+      { q: '¿Para qué se usa el Banco BKF?', a: 'Se usa como pie de cama o como asiento auxiliar, en interiores o bajo techo.' },
+      { q: '¿Se puede pedir haciendo juego con el sillón BKF?', a: 'Sí. El banco y el sillón comparten los acabados de la estructura y los colores del cuero, así que podés pedir los dos en la misma combinación.' },
+      { q: '¿En qué colores viene el Banco BKF?', a: 'La estructura, en negro mate, blanco crema, cromado y colores a pedido, como verde oliva o rojo Kappa. El cuero, en negro, marrón o natural.' },
     ],
   },
   {
@@ -167,35 +166,34 @@ export const PRODUCTS = [
     // apuntando a "bases de mesa de hierro" (y a "fábrica de bases", donde ya sale primera). Sin "| Taller Kappa" para
     // no pasar de 70 caracteres: Google muestra el nombre del sitio aparte.
     seoTitle: 'Base de Mesa de Hierro para Bar y Restaurante | Buenos Aires',
-    seoDescription: 'Base de mesa de hierro para bares, restaurantes y franquicias: chapa de 10 mm, columna de 77 o 101 mm, alto de mesa (73 cm) o de barra (105 cm). Hecha en San Martín.',
+    seoDescription: 'Base de mesa de hierro para bares, restaurantes y franquicias, en cinco acabados. Hecha en San Martín, Buenos Aires. Cotizá por cantidad por WhatsApp.',
     image: '/images/base-mesa-flat-hierro.jpg',
     imageWidth: 1024,
     imageHeight: 1536,
     alt: 'Base de Mesa Flat de hierro negro con columna central y base circular, fabricada por Taller Kappa',
-    badge: 'Uso gastronómico',
+    badge: 'Para bares y restaurantes',
     stock: true,
-    desc: 'Base de chapa torneada pesada que evita el balanceo, pensada para uso gastronómico intenso.',
-    definition: 'La Base de Mesa Flat es una base de mesa de chapa torneada de 10 mm con columna central de 77 o 101 mm, que Taller Kappa fabrica en San Martín, Buenos Aires, para uso gastronómico, como mesas de bares y restaurantes. Se ofrece en altura de mesa (73 cm) y de barra (105 cm), admite tapas grandes y su base pesada evita el balanceo.',
-    material: 'Chapa torneada de 10 mm con columna central de 77 o 101 mm',
-    specs: ['Base chapa torneada 10mm', 'Columna central 77/101mm', 'Alturas: 73cm (Mesa) / 105cm (Barra)', 'Apta tapas grandes'],
-    // Datos de la ficha que usa el modelo 3D: alturas en cm (mesa, barra), columnas y chapa en mm. El diámetro del
-    // disco de la base no se publica: el 3D lo estima desde la foto y no lo rotula.
-    dimensions: { heights: [73, 105], columnsMm: [77, 101], plateMm: 10 },
+    desc: 'Base de hierro con columna central para mesas de bares, restaurantes y locales. Contanos la altura y la tapa que necesitás y te la cotizamos.',
+    definition: 'La Base de Mesa Flat es una base de hierro con apoyo circular y columna central que Taller Kappa fabrica en San Martín, Buenos Aires, para mesas de bares, restaurantes y locales. Se vende la base, sin la tapa. Consultanos por la medida y el peso de tu tapa.',
+    material: 'Hierro, con apoyo circular y columna central',
+    specs: ['Hierro, con apoyo circular y columna central', 'Cinco acabados para elegir', 'Se vende la base, sin la tapa', 'Consultanos por la medida y el peso de tu tapa'],
+    /** Lo que hace falta para cotizarla, además de la cantidad y la zona: va escrito en el mensaje de WhatsApp. */
+    quoteFields: ['Altura que necesito', 'Medida y peso de la tapa'],
     facts: [
       ['Categoría', 'Mesas (bases de mesa)'],
-      ['Estructura', 'Base de chapa torneada de 10 mm con columna central de 77 o 101 mm'],
-      ['Medidas', 'Altura de mesa 73 cm; altura de barra 105 cm'],
+      ['Estructura', 'Hierro, con apoyo circular y columna central'],
       // Los mismos acabados que el sillón (confirmado por el dueño el 19/11/2026); el 3D los deja elegir.
-      ['Colores', 'Negro mate, blanco crema, cromado y colores a pedido (como verde oliva o rojo Kappa)'],
-      ['Uso', 'Gastronómico intenso; admite tapas grandes'],
-      ['Garantía', GARANTIA_HIERRO],
+      ['Colores', FINISHES_TEXT],
+      ['Medidas', ASK],
+      ['Tapa', 'No incluida. Consultanos por la medida y el peso de tu tapa'],
+      ['Uso', 'Mesas de bares, restaurantes y locales, en interiores o bajo techo'],
       ['Precio', 'Cotización por WhatsApp'],
     ],
     faq: [
-      { q: '¿Qué alturas tiene la Base de Mesa Flat?', a: 'Se ofrece en dos alturas: 73 cm para mesa y 105 cm para barra.' },
-      { q: '¿La Base de Mesa Flat sirve para uso gastronómico?', a: 'Sí, está pensada para eso: es una base de chapa torneada pesada de 10 mm que evita el balanceo y admite tapas grandes.' },
-      { q: '¿Sirve para una mesa alta o una barra?', a: 'Sí. La versión de barra mide 105 cm de alto; para una mesa común está la versión de 73 cm.' },
-      { q: '¿La base incluye la tapa?', a: 'No: se vende la base, que admite tapas grandes. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
+      { q: '¿Qué datos hacen falta para cotizar la Base de Mesa Flat?', a: 'La cantidad, la altura que necesitás, la medida y el peso de la tapa, el color y la zona de entrega. Con eso te respondemos por WhatsApp con el presupuesto.' },
+      { q: '¿Para qué mesas es la Base de Mesa Flat?', a: 'La fabricamos para mesas de bares, restaurantes y locales. Taller Kappa fabricó y entregó bases de mesa Flat para las tiendas YPF Full.' },
+      { q: '¿En qué colores viene la Base de Mesa Flat?', a: 'En negro mate, blanco crema, cromado y colores a pedido, como verde oliva o rojo Kappa.' },
+      { q: '¿La base incluye la tapa?', a: 'No: se vende la base. Consultanos por la medida y el peso de tu tapa. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
     ],
     /**
      * Bloque "para locales" de la ficha (Producto.jsx → ProductBusiness). La prueba es la de /proyectos/ (YPF Full,
@@ -205,13 +203,15 @@ export const PRODUCTS = [
     business: {
       heading: 'Bases de mesa por cantidad para bares, restaurantes y franquicias',
       proof: 'Taller Kappa fabricó y entregó bases de mesa Flat para las tiendas YPF Full, con acabado epoxi negro mate.',
-      terms: 'Para equipar un local se cotizan por cantidad, en la altura y el color que elijas. El costo de envío depende de la zona de entrega.',
+      terms: 'Para equipar un local se cotizan por cantidad, en el color que elijas. El costo de envío depende de la zona de entrega.',
       cta: 'Cotizar bases por cantidad',
       message: [
         'Hola, quiero cotizar bases de mesa Flat para un local.',
         '',
         'Rubro del local: ',
-        'Cantidad y altura (mesa 73 cm o barra 105 cm): ',
+        'Cantidad: ',
+        'Altura que necesito: ',
+        'Medida y peso de la tapa: ',
         'Color: ',
         'Zona de entrega: ',
       ].join('\n'),
@@ -220,13 +220,6 @@ export const PRODUCTS = [
 ];
 
 export const BASE_FLAT_SLUG = 'base-de-mesa-flat';
-const { heights, columnsMm } = getProductBySlug(BASE_FLAT_SLUG).dimensions;
-export const BASE_FLAT_HEIGHTS = [
-  { name: `Mesa (${heights[0]} cm)`, value: heights[0] },
-  { name: `Barra (${heights[1]} cm)`, value: heights[1] },
-];
-export const BASE_FLAT_COLUMNS = columnsMm.map((value) => ({ name: `${value} mm`, value }));
-export const describeBaseFlat = ({ finish, height, column }) => [finish, height, `columna de ${column}`].filter(Boolean).join(', ');
 
 /**
  * Acabados de la estructura que se pueden elegir al agregar al presupuesto (los mismos que
@@ -288,8 +281,14 @@ export const theName = (p) => `${p.article ?? 'el'} ${p.name}`;
 /** "del Banco BKF" / "de la Base de Mesa Flat". */
 export const ofName = (p) => (p.article === 'la' ? `de la ${p.name}` : `del ${p.name}`);
 
-/** Primer mensaje de WhatsApp para pedir el precio de un producto. */
-export const priceQuestion = (p) => `Hola, quiero consultar el precio ${ofName(p)}.`;
+/**
+ * Primer mensaje de WhatsApp para pedir el precio de un producto, con la variante si la persona ya la eligió. Deja
+ * escritos los datos que definen el precio (cantidad, zona y los `quoteFields` del producto), así se cotiza sin repreguntar.
+ */
+export const priceQuestion = (p, variant) => [
+  `Hola, quiero consultar el precio ${ofName(p)}${variant ? ` (${variant})` : ''}.`,
+  ...['Cantidad', ...(p.quoteFields ?? []), 'Zona de entrega'].map((field) => `${field}: `),
+].join('\n');
 
 export function getProductBySlug(slug) {
   return PRODUCTS.find((p) => p.slug === slug) ?? null;

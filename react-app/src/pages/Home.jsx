@@ -9,27 +9,28 @@ import Showroom3D from '../components/Showroom3D';
 import ProductSwatches from '../components/ProductSwatches';
 import VariantWall from '../components/VariantWall';
 import Testimonials from '../components/Testimonials';
+import ClientsStrip from '../components/ClientsStrip';
 import ClientCases from '../components/ClientCases';
-import { PRODUCTS, factOf, productHref } from '../data/products';
-import { whatsappUrlFor } from '../data/contact';
+import { PRODUCTS, factOf, priceQuestion, productHref } from '../data/products';
+import { QUOTE_MESSAGE, whatsappUrlFor } from '../data/contact';
 import { BUSINESS, addressLine } from '../data/business';
 import { ORG_ID } from '../lib/schema';
 
 const REASONS = [
   { title: 'Directo de fábrica', text: 'Sin intermediarios: comprás al productor, con cotización directa por WhatsApp.' },
-  { title: 'Hecho para uso intensivo', text: 'Hierro macizo de 12 mm. Nuestras piezas soportan el uso gastronómico diario sin deformarse.' },
-  { title: 'A medida, sin recargo', text: 'Adaptamos medidas, colores y acabados a lo que necesites, sin costo adicional.' },
-  { title: 'Garantía de por vida', text: 'La estructura de hierro tiene garantía de por vida; la pintura, 2 años.' },
+  { title: 'Elegís la combinación', text: 'Cinco acabados de estructura y tres colores de cuero. Ves cada combinación en la web antes de pedir el precio.' },
+  { title: 'Para tu casa o tu local', text: 'Vendemos a particulares y a empresas, y hacemos piezas de hierro por encargo con tu plano, un boceto o una foto.' },
+  { title: 'Lo ves y lo retirás en el taller', text: 'El showroom de San Martín atiende con turno. También podés retirar tu pedido o recibirlo en tu zona.' },
 ];
 
 // Lo que se escribe en el hero (la primera frase es la que ve quien no ejecuta JavaScript).
 const HERO_PHRASES = ['sillones BKF', 'bancos BKF', 'bases de mesa de hierro', 'mobiliario comercial a medida'];
 
-// Barra de confianza al pie del hero (como la de Cuero o Fermob): salen de la ficha del sillón y de /garantia/ y /envios/.
+// Barra de confianza al pie del hero (como la de Cuero o Fermob): salen de /nosotros/, /contacto/ y /envios/.
 const HERO_FACTS = [
-  { icon: 'industry', text: 'Hierro macizo de 12 mm' },
-  { icon: 'shield-alt', text: 'Garantía de por vida en la estructura' },
-  { icon: 'paint-roller', text: 'A medida, sin costo adicional' },
+  { icon: 'industry', text: 'Fábrica propia en San Martín' },
+  { icon: 'calendar-alt', text: 'Más de 15 años de experiencia' },
+  { icon: 'store', text: 'Showroom con turno' },
   { icon: 'truck', text: 'Envíos a todo el país' },
 ];
 
@@ -42,22 +43,14 @@ const REAL_PHOTO = {
 };
 const BKF = PRODUCTS[0];
 // Filas de la ficha del sillón que se repiten junto a la foto (misma fuente: data/products.js).
-const BKF_FACTS = ['Estructura', 'Tapizado', 'Medidas', 'Garantía'];
-
-const CLIENTS = [
-  { src: '/images/logoypf.png', alt: 'YPF', w: 213, h: 60, wide: true },
-  { src: '/images/mcdonaldslogo.png', alt: "McDonald's", w: 246, h: 205 },
-  { src: '/images/burguerlogo.png', alt: 'Burger King', w: 215, h: 234 },
-  { src: '/images/shelllogo.png', alt: 'Shell', w: 245, h: 206 },
-  { src: '/images/sandrologo.png', alt: 'Sandro Paris', w: 211, h: 63, wide: true },
-];
+const BKF_FACTS = ['Tapizado', 'Colores', 'Medidas', 'Uso'];
 
 export default function Home() {
   return (
     <>
       <Seo
         title="Fábrica de Sillón BKF y Muebles de Hierro | Taller Kappa, Buenos Aires"
-        description="Fábrica de sillones BKF, bancos y bases de mesa de hierro y cuero en San Martín, Buenos Aires. Fabricación a medida, envíos y atención a empresas."
+        description="Fábrica de sillones BKF, bancos y bases de mesa de hierro y cuero en San Martín, Buenos Aires. Fabricación propia, envíos y atención a empresas."
         path="/"
         about={[ORG_ID]}
       />
@@ -74,13 +67,13 @@ export default function Home() {
             />
           </p>
           <p className="home-hero-lead">
-            Directo de fábrica: hierro macizo de 12 mm y cuero vacuno, hechos en nuestro taller de
-            San Martín. <ShimmerText>Cotizamos por WhatsApp en el día.</ShimmerText>
+            Directo de fábrica: muebles de hierro y cuero hechos en nuestro taller de
+            San Martín. <ShimmerText>Cotizamos por WhatsApp.</ShimmerText>
           </p>
           <div className="home-hero-actions" data-cta="home_hero">
             <Link to="/sillon-bkf/" className="btn-main">Ver el sillón BKF</Link>
             <a
-              href={whatsappUrlFor('Hola, quiero consultar el precio del sillón BKF.', '/')}
+              href={whatsappUrlFor(priceQuestion(BKF), '/')}
               target="_blank" rel="noopener noreferrer" className="btn-outline"
             >
               <Icon name="whatsapp" /> Consultar precio
@@ -100,24 +93,14 @@ export default function Home() {
             fetchPriority="high"
             sizes="(max-width: 860px) 100vw, 52vw"
           />
-          <figcaption className="home-hero-caption">Sillón BKF Premium, cuero suela</figcaption>
+          <figcaption className="home-hero-caption">Sillón BKF Premium</figcaption>
         </figure>
         <ul className="hero-facts" role="list">
           {HERO_FACTS.map((f) => <li key={f.text}><Icon name={f.icon} /> {f.text}</li>)}
         </ul>
       </section>
 
-      <section className="clients-strip" aria-label="Empresas que equipamos">
-        <div className="clients-strip-inner">
-          <p>Equipamos locales de estas marcas</p>
-          <div className="clients-strip-logos">
-            {CLIENTS.map((c) => (
-              <Picture key={c.src} src={c.src} alt={c.alt} width={c.w} height={c.h} loading="lazy" className={c.wide ? 'logo-wide' : undefined} />
-            ))}
-          </div>
-          <Link to="/proyectos/" className="clients-strip-link">Ver proyectos <Icon name="chevron-right" /></Link>
-        </div>
-      </section>
+      <ClientsStrip />
 
       <section className="section-padding" aria-labelledby="lo-que-fabricamos">
         <div className="section-head">
@@ -147,8 +130,8 @@ export default function Home() {
         </ul>
       </section>
 
-      {/* El sillón en 3D que se mueve con el scroll (three.js se descarga recién al acercarse a esta sección). */}
-      <Showroom3D slug="sillon-bkf-premium" location="home_showroom" cta="home_3d" fadeTo="var(--blanco)" />
+      {/* Los dos caminos: primero las empresas (sus páginas son las que más consultas traen) y después el sillón para la casa. */}
+      <ClientCases path="/" id="home_empresas" />
 
       <section className="home-feature" aria-labelledby="bkf-en-casa">
         <figure className="home-feature-media">
@@ -156,10 +139,10 @@ export default function Home() {
           <figcaption>Foto sin editar, en una casa</figcaption>
         </figure>
         <div className="home-feature-text">
-          <p className="eyebrow">Sillón BKF Premium</p>
+          <p className="eyebrow">Para tu casa</p>
           <h2 className="section-title" id="bkf-en-casa">El sillón BKF, puesto en una casa</h2>
           <p>
-            Hierro redondo macizo de 12 mm y cuero vacuno curtido al vegetal, que toma color con el uso. Lo fabricamos en nuestro taller de San Martín y lo enviamos a todo el país.
+            Estructura de hierro y funda de cuero, siguiendo el diseño argentino de 1938. Lo fabricamos en nuestro taller de San Martín y lo enviamos a todo el país.
           </p>
           <dl className="facts">
             {BKF_FACTS.map((label) => (
@@ -169,7 +152,7 @@ export default function Home() {
           <div className="cta-btns" data-cta="home_feature" data-item={BKF.name}>
             <Link to="/sillon-bkf/" className="btn-main">Ver medidas y colores</Link>
             <a
-              href={whatsappUrlFor('Hola, quiero pedir un presupuesto del Sillón BKF Premium.', '/')}
+              href={whatsappUrlFor(priceQuestion(BKF), '/')}
               target="_blank" rel="noopener noreferrer" className="btn-outline"
             >
               <Icon name="whatsapp" /> Pedir presupuesto
@@ -178,7 +161,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Las 15 combinaciones del sillón (renders del modelo 3D a escala): cada una lleva a la ficha con esa elegida. */}
+      {/* El sillón en 3D que se mueve con el scroll (three.js se descarga recién al acercarse a esta sección). */}
+      <Showroom3D slug="sillon-bkf-premium" location="home_showroom" cta="home_3d" fadeFrom="var(--blanco)" />
+
+      {/* Las 15 combinaciones del sillón (renders del modelo 3D): cada una lleva a la ficha con esa elegida. */}
       <VariantWall
         slug={BKF.slug}
         to="/sillon-bkf/"
@@ -199,15 +185,15 @@ export default function Home() {
         <ol className="buy-steps buy-steps--cards">
           <li><strong>Elegí en el catálogo</strong> y agregá los productos al presupuesto.</li>
           <li><strong>Enviá el presupuesto por WhatsApp</strong> y te respondemos con el precio final y el plazo.</li>
-          <li><strong>Fabricamos a medida</strong> y coordinamos el envío o el retiro en el taller de San Martín (el plazo depende del stock).</li>
+          <li><strong>Acordás el pedido con el taller</strong> y coordinamos el envío o el retiro en San Martín (el plazo depende del stock).</li>
         </ol>
         <div className="how-notes">
           <p>
             Entregamos en San Martín y alrededores, en Capital Federal (CABA), en el Gran Buenos Aires (Zona Norte, Oeste y Sur) y en todo el país. Mirá las{' '}
-            <Link to="/envios/">zonas y tiempos de envío</Link>.
+            <Link to="/envios/">zonas de envío</Link>.
           </p>
           <p>
-            ¿Querés comprar un sillón BKF? Conocé el <Link to="/sillon-bkf/">Sillón BKF Premium</Link>, con medidas, colores, garantía y envíos.
+            ¿Querés comprar un sillón BKF? Conocé el <Link to="/sillon-bkf/">Sillón BKF Premium</Link>, con sus medidas, colores y envíos.
             Para locales y empresas, el <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link>.
           </p>
         </div>
@@ -221,15 +207,13 @@ export default function Home() {
 
       <Testimonials id="home_testimonios" />
 
-      <ClientCases path="/" id="home_empresas" />
-
       <section className="section-padding about-facts" aria-labelledby="que-es-kappa">
         <div>
           <p className="eyebrow">La empresa</p>
           <h2 className="section-title" id="que-es-kappa">Qué es Taller Kappa</h2>
           <p>{BUSINESS.summary}</p>
           <p>
-            {BUSINESS.salesModel} Las piezas se pueden fabricar a medida. Conocé la historia de la empresa en <Link to="/nosotros/">quiénes somos</Link>. Si es para un local o una empresa,
+            {BUSINESS.salesModel} También hacemos piezas de hierro por encargo. Conocé la historia de la empresa en <Link to="/nosotros/">quiénes somos</Link>. Si es para un local o una empresa,
             mirá el <Link to="/mobiliario-comercial/">mobiliario comercial de hierro a medida para locales y franquicias</Link>.
           </p>
         </div>
@@ -271,16 +255,16 @@ export default function Home() {
             <h3>Mesas y locales</h3>
             <p>
               Las <Link to="/catalogo/mesas/">bases de mesa de hierro</Link> para bares y restaurantes, el{' '}
-              <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link> y los <Link to="/proyectos/">proyectos que hicimos</Link> para YPF,
-              McDonald&apos;s y Burger King.
+              <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link> y los <Link to="/proyectos/">proyectos que hicimos</Link> para YPF Full,
+              McDonald&apos;s y Sandro.
             </p>
           </li>
           <li className="home-link-card">
             <Icon name="question-circle" />
             <h3>Antes de pedir tu presupuesto</h3>
             <p>
-              Revisá las <Link to="/envios/">zonas y tiempos de envío</Link> y las{' '}
-              <Link to="/garantia/">condiciones de garantía</Link>. Si te queda alguna duda, están las{' '}
+              Revisá las <Link to="/envios/">zonas de envío</Link> y los{' '}
+              <Link to="/garantia/">cuidados de los muebles</Link>. Si te queda alguna duda, están las{' '}
               <Link to="/faq/">preguntas frecuentes</Link> o podés <Link to="/contacto/">escribirnos directamente</Link>.
             </p>
           </li>
@@ -294,7 +278,7 @@ export default function Home() {
           <p>Contanos qué necesitás, la cantidad y la zona de entrega, y te respondemos por WhatsApp con el precio y el plazo.</p>
           <div className="cta-btns" data-cta="home_cta_final">
             <a
-              href={whatsappUrlFor('Hola, quiero pedir un presupuesto.', '/')}
+              href={whatsappUrlFor(QUOTE_MESSAGE, '/')}
               target="_blank" rel="noopener noreferrer" className="btn-main"
             >
               <Icon name="whatsapp" /> Pedir presupuesto por WhatsApp

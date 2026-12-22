@@ -18,7 +18,7 @@
  * único `@graph` con un solo contexto.
  */
 import { BUSINESS, googleProfileUrl } from '../data/business';
-import { CATEGORIES, PRODUCTS, getCategory, productImages, productPath, productsInCategory, relatedProducts, socialImage } from '../data/products';
+import { ASK, CATEGORIES, PRODUCTS, getCategory, productImages, productPath, productsInCategory, relatedProducts, socialImage } from '../data/products';
 import { SITE, absoluteUrl, assetUrl, breadcrumbId, breadcrumbList, pageId } from './site';
 
 export const ORG_ID = `${SITE}/#organization`;
@@ -192,7 +192,7 @@ export function productNode(p, extra = {}) {
     manufacturer: ref(ORG_ID),
     countryOfOrigin: COUNTRY,
     additionalProperty: (p.facts ?? [])
-      .filter(([label]) => label !== 'Precio')
+      .filter(([label, value]) => label !== 'Precio' && value !== ASK)
       .map(([name, value]) => ({ '@type': 'PropertyValue', name, value })),
     isRelatedTo: relatedProducts(p).map(productStub),
     offers: offerNode(p),

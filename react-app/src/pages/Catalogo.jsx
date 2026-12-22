@@ -7,19 +7,19 @@ import ProductSwatches from '../components/ProductSwatches';
 import Picture from '../components/Picture';
 import Modal from '../components/Modal';
 import ProductTable from '../components/ProductTable';
-import { OptionGroup, Product3DViewer } from '../components/Product3D';
+import { MeasuresToggle, OptionGroup, Product3DViewer } from '../components/Product3D';
 import { CATEGORIES, FINISH_COLORS as COLORS, PRODUCTS, getCategory, priceQuestion, productHref, productPath } from '../data/products';
-import { PRODUCT_3D, canQuote, initialValues } from '../data/product3d';
-import { whatsappUrl, whatsappUrlFor } from '../data/contact';
+import { PRODUCT_3D, initialValues } from '../data/product3d';
+import { whatsappUrlFor } from '../data/contact';
 import { itemListNode } from '../lib/schema';
 import { trackEvent } from '../lib/analytics';
 import { loadProduct3d } from '../lib/loadProduct3d';
 
 const MATERIALS = [
-  { color: '#1a1a1a', title: 'Hierro macizo', desc: 'Varilla redonda de 12 mm, sin costuras ni rellenos. Indeformable ante el uso intensivo.' },
-  { color: '#9a5a2c', title: 'Cuero vacuno', desc: 'Cuero de primera selección, curtido al vegetal. Toma color con el uso.' },
-  { color: '#b71c1c', title: 'Pintura epoxi', desc: 'Tratamiento anticorrosivo de doble capa. Resiste humedad, rayones y rayos UV.' },
-  { color: 'linear-gradient(135deg,#ccc,#fff,#aaa)', title: 'Cromado', desc: 'Acabado espejado de nivel industrial. Resistente a la corrosión y fácil de limpiar.' },
+  { color: '#1a1a1a', title: 'Hierro', desc: 'La estructura de los sillones, los bancos y las bases de mesa, hecha en nuestro taller.' },
+  { color: '#9a5a2c', title: 'Cuero', desc: 'En negro, marrón o natural, para el sillón y el banco BKF.' },
+  { color: '#b71c1c', title: 'Pintura', desc: 'Negro mate o blanco crema. Verde oliva y rojo Kappa, a pedido.' },
+  { color: 'linear-gradient(135deg,#ccc,#fff,#aaa)', title: 'Cromado', desc: 'Un acabado metálico y brillante para la estructura.' },
 ];
 
 const track3d = (p) => trackEvent('view_3d', { item_name: p.name, location: 'catalogo_modal', page_path: '/catalogo/' });
@@ -68,7 +68,6 @@ function QuickView({ product, open, onClose, onAdd }) {
   const [color, setColor] = useState('Negro Mate');
   const [view3d, setView3d] = useState(Boolean(cfg));
   const [measures, setMeasures] = useState(true);
-  const quoteReady = !cfg || canQuote(cfg, values);
   const onView = (to3d) => {
     if (to3d && !view3d) track3d(product);
     setView3d(to3d);
@@ -96,13 +95,9 @@ function QuickView({ product, open, onClose, onAdd }) {
         {cfg ? cfg.options.map((o) => (
           <OptionGroup key={o.key} option={o} value={values[o.key]} onChange={(name) => setValues((v) => ({ ...v, [o.key]: name }))} />
         )) : <FinishSelector value={color} onChange={setColor} />}
-        {cfg && view3d && (
-          <label className="bkf3d-check">
-            <input type="checkbox" checked={measures} onChange={(e) => setMeasures(e.target.checked)} /> Mostrar medidas
-          </label>
-        )}
-        <button type="button" className="btn-main" disabled={!quoteReady} onClick={() => onAdd(cfg ? cfg.describe(values) : color)}>
-          <Icon name="plus" /> {quoteReady ? 'Agregar al presupuesto' : 'Elegí la altura y el diámetro'}
+        {cfg && view3d && <MeasuresToggle slug={product.slug} values={values} measures={measures} onMeasures={setMeasures} />}
+        <button type="button" className="btn-main" onClick={() => onAdd(cfg ? cfg.describe(values) : color)}>
+          <Icon name="plus" /> Agregar al presupuesto
         </button>
         <p className="modal-hint"><Icon name="whatsapp" /> Te pasamos el precio por WhatsApp</p>
         {product.slug && (
@@ -117,13 +112,10 @@ function QuickView({ product, open, onClose, onAdd }) {
  * Variante con la que se agrega un producto desde su tarjeta, sin abrir la vista rápida: las opciones iniciales
  * del 3D, las mismas con las que arrancan la ficha y la vista rápida ("Negro Mate, cuero marrón"). Antes la
  * tarjeta agregaba solo "Negro Mate" y el sillón y el banco llegaban al presupuesto sin el color del cuero.
- * Si el producto tiene opciones obligatorias (altura y columna de la base) devuelve null: hay que elegirlas.
  */
 function cardVariant(p) {
   const cfg = PRODUCT_3D[p.slug];
-  if (!cfg) return 'Negro Mate';
-  if (cfg.options.some((o) => o.requiredForQuote)) return null;
-  return cfg.describe(initialValues(cfg));
+  return cfg ? cfg.describe(initialValues(cfg)) : 'Negro Mate';
 }
 
 function ProductCard({ p, onOpen, priority = false }) {
@@ -134,18 +126,18 @@ function ProductCard({ p, onOpen, priority = false }) {
   // a /catalogo/undefined en vez de simplemente no enlazar a un detalle.
   const detailHref = p.slug ? productHref(p) : null;
   const has3d = Boolean(PRODUCT_3D[p.slug]);
-  const variant = cardVariant(p);
+  const quickView = has3d ? 'Vista rápida en 3D' : 'Vista rápida';
   const category = getCategory(p.category)?.name;
   return (
     <article className="product-card" data-category={p.category} data-cta="catalogo_card" data-item={p.name}>
-      <div className="card-img-wrapper" role="button" tabIndex={0} aria-label={`Vista rápida: ${p.name}`}
+      <div className="card-img-wrapper" role="button" tabIndex={0} aria-label={`${quickView}: ${p.name}`}
         onClick={() => onOpen(p)}
         // La vista rápida abre en 3D: con el mouse encima ya se empieza a descargar three.js.
         onPointerEnter={has3d ? loadProduct3d : undefined}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(p); } }}>
         {/* La primera foto está en la primera pantalla y es el LCP: va sin diferir y con prioridad alta. */}
         <Picture src={p.image} alt={p.alt ?? p.name} loading={priority ? 'eager' : 'lazy'} fetchPriority={priority ? 'high' : undefined} width={p.imageWidth} height={p.imageHeight} sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1100px) 50vw, 400px" />
-        <div className="card-overlay" aria-hidden="true">{has3d && <Icon name="cube" />}{has3d ? 'Vista rápida en 3D' : 'Vista rápida'}</div>
+        <div className="card-overlay" aria-hidden="true">{has3d && <Icon name="cube" />}{quickView}</div>
       </div>
       <div className="card-info">
         {/* Rótulo: categoría y distintivo, en nodos de texto separados (el modo en inglés traduce cada uno). */}
@@ -154,17 +146,11 @@ function ProductCard({ p, onOpen, priority = false }) {
         <p className="card-specs-preview">{p.specs?.[0] || ''}</p>
         {p.slug && <ProductSwatches slug={p.slug} />}
         <div className="card-actions">
-          {variant ? (
-            <button type="button" className="btn-add-cart" onClick={() => addToCart(p, variant)}><Icon name="plus" /> Agregar al presupuesto</button>
-          ) : (
-            <button type="button" className="btn-add-cart" aria-haspopup="dialog" onClick={() => onOpen(p)}>
-              <Icon name="plus" /> Elegir medidas
-            </button>
-          )}
+          <button type="button" className="btn-add-cart" onClick={() => addToCart(p, cardVariant(p))}><Icon name="plus" /> Agregar al presupuesto</button>
           {detailHref && <Link to={detailHref} className="btn-detail" aria-label={`Ver ficha de ${p.name}`}>Ver ficha</Link>}
         </div>
         <a className="card-consult" target="_blank" rel="noopener noreferrer"
-          href={p.slug ? whatsappUrlFor(priceQuestion(p), productPath(p)) : whatsappUrl(priceQuestion(p))}>
+          href={whatsappUrlFor(priceQuestion(p), productPath(p))}>
           <Icon name="whatsapp" /> Consultar precio
         </a>
       </div>
@@ -211,7 +197,7 @@ export default function Catalogo() {
     <>
       <Seo
         title="Muebles de Hierro y Cuero en Buenos Aires | Catálogo | Taller Kappa"
-        description="Catálogo de muebles de hierro y cuero hechos en San Martín, Buenos Aires: sillón BKF, banco BKF y bases de mesa. Directo de fábrica, con presupuesto por WhatsApp."
+        description="Catálogo de muebles de hierro y cuero hechos en San Martín, Buenos Aires: sillón BKF, banco BKF y bases de mesa. Directo de fábrica, cotización por WhatsApp."
         path="/catalogo"
         pageType="CollectionPage"
         mainEntity={itemList['@id']}
@@ -244,7 +230,7 @@ export default function Catalogo() {
 
         <div className="catalog-intro">
           <p>
-            Catálogo de sillones BKF, bancos y bases de mesa fabricados en hierro macizo y cuero vacuno.
+            Catálogo de sillones BKF, bancos y bases de mesa de hierro y cuero, fabricados en nuestro taller de San Martín.
             Conocé en detalle nuestro producto insignia, el <Link to="/sillon-bkf/">sillón BKF</Link>, o leé <Link to="/bkf/">qué es el sillón BKF</Link>.
           </p>
           <p className="catalog-categories">
@@ -258,13 +244,13 @@ export default function Catalogo() {
 
       <section className="why-section section-fade" aria-label="Comparación de productos">
         <h2 className="section-title">Comparación de productos</h2>
-        <p className="section-subtitle">Estructura, medidas y uso de cada producto del catálogo de Taller Kappa.</p>
+        <p className="section-subtitle">Materiales, medidas y uso de cada producto del catálogo de Taller Kappa.</p>
         <ProductTable products={PRODUCTS} />
       </section>
 
       <section className="materials-section section-fade" aria-label="Nuestros materiales">
-        <h2 className="section-title">Calidad que se ve y se toca</h2>
-        <p className="section-subtitle">Cada pieza fabricada con materiales seleccionados y controles de calidad propios.</p>
+        <h2 className="section-title">Materiales y acabados</h2>
+        <p className="section-subtitle">Elegís el color de la estructura y el del cuero. Para verlos en persona, pedí un turno en el showroom.</p>
         <div className="materials-layout">
           <Picture
             src="/images/base-mesa-flat-hierro.jpg"

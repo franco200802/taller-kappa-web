@@ -6,7 +6,7 @@ import { OptionGroup } from './Product3D';
 import { useCart } from '../context/CartContext';
 import { getProductBySlug, priceQuestion, productPath } from '../data/products';
 import { whatsappUrlFor } from '../data/contact';
-import { PRODUCT_3D, canQuote, initialValues, selectedItems } from '../data/product3d';
+import { PRODUCT_3D, initialValues, selectedItems } from '../data/product3d';
 import { trackEvent } from '../lib/analytics';
 import { loadProduct3d } from '../lib/loadProduct3d';
 
@@ -21,10 +21,10 @@ import { loadProduct3d } from '../lib/loadProduct3d';
  *   Con "ahorro de datos" o sin WebGL se muestra una foto en su lugar.
  * - El progreso del scroll se escribe en una variable CSS y en la escena, sin re-renderizar React en cada cuadro.
  *
- * @param {{ slug: string, location: string, cta: string, fadeTo?: string }} props  location y cta: para GA4 (view_3d y
- *   data-cta). fadeTo: fondo de la sección que sigue, para el degradé de salida (por defecto, el de la página).
+ * @param {{ slug: string, location: string, cta: string, fadeFrom?: string }} props  location y cta: para GA4 (view_3d y
+ *   data-cta). fadeFrom: fondo de la sección anterior, para el degradé de entrada (por defecto, el de la página).
  */
-export default function Showroom3D({ slug, location, cta, fadeTo }) {
+export default function Showroom3D({ slug, location, cta, fadeFrom }) {
   const cfg = PRODUCT_3D[slug];
   const product = getProductBySlug(slug);
   const { showroom } = cfg;
@@ -41,7 +41,6 @@ export default function Showroom3D({ slug, location, cta, fadeTo }) {
   const [active, setActive] = useState(0);
   const [status, setStatus] = useState('idle'); // idle → loading → ready | fallback
   const [values, setValues] = useState(() => initialValues(cfg));
-  const quoteReady = canQuote(cfg, values);
 
   // Scroll → progreso de la sección (0 a 1). Un solo listener pasivo, a lo sumo una cuenta por cuadro.
   useEffect(() => {
@@ -111,7 +110,7 @@ export default function Showroom3D({ slug, location, cta, fadeTo }) {
           if (cancelled || !hostRef.current) return;
           stageRef.current = createStage(hostRef.current, {
             model: slug,
-            dimensions: product.dimensions,
+            dimensions: cfg.geometry,
             values: selectedItems(cfg, values),
             reducedMotion: reduced,
             // Las etiquetas de las cotas se mueven escribiendo el estilo directo (sin re-render en cada cuadro).
@@ -165,7 +164,7 @@ export default function Showroom3D({ slug, location, cta, fadeTo }) {
 
   return (
     <>
-    <div className="bkf-stage-fade bkf-stage-fade--in" aria-hidden="true" />
+    <div className="bkf-stage-fade bkf-stage-fade--in" aria-hidden="true" style={fadeFrom ? { '--fade-from': fadeFrom } : undefined} />
     <section ref={sectionRef} className="bkf-stage" aria-labelledby={showroom.id} data-status={status}>
       <div ref={stickyRef} className="bkf-stage-sticky">
         <div className="bkf-stage-word" aria-hidden="true">{[showroom.word, showroom.word, showroom.word].join(' · ')}</div>
@@ -206,8 +205,8 @@ export default function Showroom3D({ slug, location, cta, fadeTo }) {
                     <OptionGroup key={o.key} option={o} value={values[o.key]} onChange={(name) => setValues((v) => ({ ...v, [o.key]: name }))} />
                   ))}
                   <div className="bkf-stage-actions" data-cta={cta} data-item={product.name}>
-                    <button type="button" className="btn-main" disabled={!quoteReady} onClick={() => addToCart(product, cfg.describe(values))}>
-                      <Icon name="plus" /> {quoteReady ? 'Agregar al presupuesto' : 'Elegí la altura y el diámetro'}
+                    <button type="button" className="btn-main" onClick={() => addToCart(product, cfg.describe(values))}>
+                      <Icon name="plus" /> Agregar al presupuesto
                     </button>
                     {showroom.link ? (
                       <Link to={showroom.link.to} className="btn-outline">{showroom.link.label}</Link>
@@ -224,7 +223,7 @@ export default function Showroom3D({ slug, location, cta, fadeTo }) {
         ))}
       </div>
     </section>
-    <div className="bkf-stage-fade bkf-stage-fade--out" aria-hidden="true" style={fadeTo ? { '--fade-to': fadeTo } : undefined} />
+    <div className="bkf-stage-fade bkf-stage-fade--out" aria-hidden="true" />
     </>
   );
 }

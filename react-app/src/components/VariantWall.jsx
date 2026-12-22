@@ -8,8 +8,8 @@ const namesOf = (picks) => Object.fromEntries(Object.entries(picks).map(([k, v])
 
 /**
  * Todas las combinaciones de color de un producto en una grilla: una fila por color de cuero y un acabado por columna
- * (como las cartas de colores de ProyectoBKF, Calmachicha o Carl Hansen). Las imágenes son renders del modelo 3D a
- * escala (data/variants.js) y lo dice el texto de la sección.
+ * (como las cartas de colores de ProyectoBKF, Calmachicha o Carl Hansen). Las imágenes son renders del modelo 3D
+ * (data/variants.js) y lo dice el texto de la sección.
  *
  * - En la ficha (`onPick`), cada combinación es un botón que la elige: la galería la muestra y "Agregar al
  *   presupuesto" agrega exactamente esa.
@@ -88,7 +88,7 @@ export default function VariantWall({ slug, selected, onPick, to, id = 'combinac
         ))}
       </div>
       <p className="variant-note">
-        Imágenes generadas con el modelo 3D a escala: el tono del cuero real puede variar. También fabricamos en el color que necesites.
+        Imágenes ilustrativas generadas en 3D: el tono real puede variar. ¿Buscás otro color? Consultanos por WhatsApp.
       </p>
     </section>
   );

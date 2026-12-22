@@ -20,6 +20,19 @@
 | Campañas | UTM (GA4 las toma solas) | Funciona; convenciones en §4 |
 | ¿Fue una consulta real? ¿Se presupuestó? ¿Se vendió? | — | **No se puede medir en la web**: pasa en WhatsApp. Se anota en `registro-consultas.csv` (§2) |
 
+Desde el 22/12/2026 (se aplica al publicar el PR #41):
+
+- `page_view` manda en `page_location` los parámetros de la URL (`utm_*`, `gclid`). Antes salían recortados y la campaña
+  dependía de que Google la tomara de otro lado: comparar campañas solo desde esa fecha.
+- Un doble clic cuenta una vez, en todos los eventos de clic.
+- `whatsapp_retry`: la persona usó el enlace de respaldo del formulario de contacto porque WhatsApp no se abrió. Es la misma
+  consulta que ya contó `whatsapp_click` (`contacto_form`): no marcarlo como evento clave.
+- `page_error` (`page_path`, `reason`): una página no pudo cargar. Si aparece más de una vez por semana, revisar el último deploy.
+- `location` nuevos: `contacto_turno`, `nosotros_cta_final`, `faq_cta_final`, `error_pagina`.
+- El mensaje de WhatsApp termina con la URL de la página en todos los enlaces. En las tarjetas del catálogo es la URL de la
+  ficha, para que se sepa qué producto es; la página de origen queda en `page_path`. La única excepción es
+  `presupuesto_chat`, que abre el chat vacío para pegar el mensaje copiado.
+
 Reglas para no duplicar: el único evento clave es `whatsapp_click`. No marcar
 también `whatsapp_checkout` ni `add_to_cart` (contarían dos veces el mismo
 pedido). No agregar `trackEvent('whatsapp_click')` a mano en botones: lo hace

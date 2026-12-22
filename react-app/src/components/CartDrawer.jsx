@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Icon from './Icon';
 import { useCart } from '../context/CartContext';
 import { QUOTE_KINDS, WHATSAPP_DISPLAY, whatsappUrl } from '../data/contact';
@@ -9,11 +9,12 @@ import Picture from './Picture';
 import Modal from './Modal';
 import { trackEvent } from '../lib/analytics';
 import { isFirebaseConfigured } from '../lib/firebaseConfig';
+import { parseQty } from '../lib/cart';
+import { absoluteUrl } from '../lib/site';
 import { LIMITS, commentLine, quoteItemOption } from '../lib/leads';
 import { useLang } from '../i18n/LangContext';
 
-// Los nombres pueden venir de Firestore y los datos opcionales los escribe la persona: se escapan antes de
-// interpolarlos en el HTML de la ventana de impresión.
+// Los datos opcionales los escribe la persona: todo se escapa antes de interpolarlo en el HTML de la ventana de impresión.
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function selectQuoteMessage(field) {
@@ -25,16 +26,38 @@ function selectQuoteMessage(field) {
 
 const units = (n) => `${n} ${n === 1 ? 'unidad' : 'unidades'}`;
 
+/** Cantidad: de a una con − y +, o escribiendo el número (un local puede pedir 40). */
+function QtyStepper({ name, qty, onChange }) {
+  // Lo que se está escribiendo; null = se muestra la cantidad del presupuesto. Si el campo queda vacío, vale la anterior.
+  const [draft, setDraft] = useState(null);
+  const write = (e) => {
+    const next = parseQty(e.target.value);
+    setDraft(next === null ? '' : String(next));
+    if (next !== null) onChange(next);
+  };
+  return (
+    <div className="qty-stepper">
+      <button type="button" className="qty-btn" aria-label={`Quitar una unidad de ${name}`} onClick={() => onChange(qty - 1)}>−</button>
+      <input className="qty-value" inputMode="numeric" autoComplete="off" maxLength={3} aria-label={`Cantidad de ${name}`}
+        value={draft ?? qty} onChange={write} onFocus={(e) => e.target.select()} onBlur={() => setDraft(null)} />
+      <button type="button" className="qty-btn" aria-label={`Agregar una unidad de ${name}`} onClick={() => onChange(qty + 1)}>+</button>
+    </div>
+  );
+}
+
 export default function CartDrawer() {
-  const { cart, totalItems, isOpen, setIsOpen, changeQty, removeItem, quoteMessage, showToast, quote, setQuote, saveQuote } = useCart();
+  const { cart, totalItems, isOpen, setIsOpen, setQty, removeItem, quoteMessage, showToast, quote, setQuote, saveQuote } = useCart();
   const { lang, t } = useLang();
+  const { pathname } = useLocation();
   const [manualCopy, setManualCopy] = useState(false);
+  // El mismo texto va en el botón de WhatsApp y en «Copiar mensaje»: termina con la página, para saber de dónde vino.
+  const message = `${quoteMessage}\n\n${absoluteUrl(pathname)}`;
   const close = () => setIsOpen(false);
   const setField = (field) => (e) => setQuote({ ...quote, [field]: e.target.value });
 
   const copyBudget = async () => {
     try {
-      await navigator.clipboard.writeText(quoteMessage);
+      await navigator.clipboard.writeText(message);
       setManualCopy(false);
       showToast(t('Mensaje copiado.'));
     } catch {
@@ -100,7 +123,7 @@ export default function CartDrawer() {
     <Modal className="cart-overlay" label="Presupuesto" open={isOpen} onClose={close}>
       <div className="cart-sidebar">
         <div className="cart-header">
-          <h2>Tu presupuesto{totalItems > 0 && <span className="cart-count">{units(totalItems)}</span>}</h2>
+          <h2>Tu presupuesto{totalItems > 0 && <span className="cart-count" aria-live="polite">{units(totalItems)}</span>}</h2>
           <button className="cart-close" aria-label="Cerrar presupuesto" onClick={close}>×</button>
         </div>
 
@@ -127,18 +150,12 @@ export default function CartDrawer() {
                 <Picture src={product.image} alt="" width={product.imageWidth} height={product.imageHeight} loading="lazy" sizes="72px" />
                 <div>
                   {/* El nombre lleva a la ficha: ahí se cambia el acabado o las medidas. */}
-                  {product.slug
-                    ? <Link to={productHref(product)} className="cart-item-name" onClick={close}>{product.name}</Link>
-                    : <b className="cart-item-name">{product.name}</b>}
+                  <Link to={productHref(product)} className="cart-item-name" onClick={close}>{product.name}</Link>
                   <small className="cart-item-color"><Icon name="palette" /> {quoteItemOption(product, color)}</small>
                 </div>
               </div>
               <div className="cart-item-qty">
-                <div className="qty-stepper">
-                  <button className="qty-btn" aria-label={`Quitar una unidad de ${product.name}`} onClick={() => changeQty(key, -1)}>−</button>
-                  <span className="qty-value" aria-live="polite">{qty}</span>
-                  <button className="qty-btn" aria-label={`Agregar una unidad de ${product.name}`} onClick={() => changeQty(key, 1)}>+</button>
-                </div>
+                <QtyStepper name={product.name} qty={qty} onChange={(next) => setQty(key, next)} />
                 <button className="remove-item" aria-label={`Eliminar ${product.name}`} onClick={() => removeItem(key)}><Icon name="trash-alt" /></button>
               </div>
             </div>
@@ -147,7 +164,7 @@ export default function CartDrawer() {
             <div className="form-group cart-manual-copy">
               <p className="form-hint">Copiá el texto y pegalo en el chat de Taller Kappa.</p>
               <label htmlFor="quote-message">Mensaje del presupuesto</label>
-              <textarea id="quote-message" ref={selectQuoteMessage} value={quoteMessage} readOnly />
+              <textarea id="quote-message" ref={selectQuoteMessage} value={message} readOnly />
               <a className="btn-outline" href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-cta="presupuesto_chat">
                 Abrir el chat de Taller Kappa
               </a>
@@ -166,8 +183,8 @@ export default function CartDrawer() {
               </select>
               <label htmlFor="quote-zone">Zona de entrega</label>
               <input id="quote-zone" autoComplete="address-level2" maxLength={80} placeholder="Barrio o localidad" value={quote.zone} onChange={setField('zone')} />
-              <label htmlFor="quote-comment">Comentarios o medidas a medida</label>
-              <textarea id="quote-comment" maxLength={LIMITS.comment} placeholder="Ej.: 4 bancos para un local, en blanco crema" value={quote.comment} onChange={setField('comment')} />
+              <label htmlFor="quote-comment">Comentarios o medidas</label>
+              <textarea id="quote-comment" maxLength={LIMITS.comment} placeholder="Ej.: altura de la base y medida de la tapa" value={quote.comment} onChange={setField('comment')} />
             </div>
           )}
         </div>
@@ -184,7 +201,7 @@ export default function CartDrawer() {
                 <span>{totalItems} <small>· precio por WhatsApp</small></span>
               </div>
               <a
-                href={whatsappUrl(quoteMessage)}
+                href={whatsappUrl(message)}
                 className="btn-whatsapp-checkout"
                 target="_blank" rel="noopener noreferrer"
                 // whatsapp_click lo envía trackClicks (con estos data-*); whatsapp_checkout suma el detalle del presupuesto.

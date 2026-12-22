@@ -1,11 +1,11 @@
 /**
  * Productos de Taller Kappa en 3D (three.js puro, sin React Three Fiber: el sitio usa React 18 y evita librerías extra).
  *
- * Tres modelos, hechos por código y escalados a las medidas de data/products.js:
- *  - 'sillon-bkf-premium': dos varillas de 12 mm cruzadas en X y el cuero colgado de las 4 puntas (77 x 87 x 102 cm).
- *  - 'banco-bkf': la misma construcción en formato banqueta, con las 4 puntas a la misma altura (38 x 38 x 45 cm).
- *  - 'base-de-mesa-flat': disco de chapa de 10 mm, columna central y soporte de la tapa. Cambia de altura (73/105 cm)
- *    y de columna (77/101 mm). El diámetro del disco no se publica: se estimó desde la foto y no se rotula.
+ * Tres modelos, hechos por código con las proporciones de `geometry` (data/product3d.js):
+ *  - 'sillon-bkf-premium': dos varillas cruzadas en X y el cuero colgado de las 4 puntas, con las medidas publicadas.
+ *  - 'banco-bkf': la misma construcción en formato banqueta, con las 4 puntas a la misma altura.
+ *  - 'base-de-mesa-flat': apoyo circular, columna central y soporte de la tapa.
+ * Los espesores de los tres y las medidas del banco y la base son de dibujo: no se rotulan ni se citan en los textos.
  *
  * Dos usos, mismo modelo:
  *  - `createViewer`: la miniatura "3D" de la galería de cada ficha (se gira y se acerca, muestra las cotas).
@@ -27,7 +27,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 /* ---------- Geometría compartida ---------- */
 
 const V = (x, y, z) => new Vector3(x, y, z);
-const ROD = 0.006; // radio de la varilla: 12 mm de diámetro, en metros
+const ROD = 0.006; // radio con el que se dibuja la varilla, en metros
 
 /** Polígono cerrado con las esquinas curvadas, como una varilla doblada. */
 function roundedLoop(pts, r) {
@@ -332,11 +332,11 @@ function createSeatModel({ rods, slingPoint, roundR, defaultLeather, dimensions,
 }
 
 /**
- * Base de Mesa Flat: disco de chapa, columna y soporte de la tapa. Opciones: 'finish' (acabado), 'height' (cm) y
- * 'column' (mm), que se animan hacia el valor elegido. `setExplode(e)` levanta la columna para dejar ver la chapa.
+ * Base de Mesa Flat: apoyo circular, columna y soporte de la tapa. Opciones: 'finish' (acabado) y, si la ficha las
+ * ofrece, 'height' (cm) y 'column' (mm), que se animan hacia el valor elegido. `setExplode(e)` levanta la columna.
  */
 function createTableBaseModel({ dimensions, values, guideColor }) {
-  const DISC_R = 0.18; // diámetro estimado desde la foto (con la columna de 77 mm como regla): no se publica ni se rotula
+  const DISC_R = 0.18; // radio del apoyo, estimado desde la foto
   const TOP = 0.38; // lado del soporte de la tapa, estimado desde la foto
   const HUB_H = 0.03;
   const TOP_T = 0.006;
@@ -375,8 +375,8 @@ function createTableBaseModel({ dimensions, values, guideColor }) {
   const anchors = { height: V(gx, 0, 0), column: V(0, 0, 0), plate: V(DISC_R, plate / 2, 0) };
 
   const cur = {
-    h: (values.height?.value ?? dimensions.heights[0]) / 100,
-    r: (values.column?.value ?? dimensions.columnsMm[0]) / 2000,
+    h: (values.height?.value ?? dimensions.height) / 100,
+    r: (values.column?.value ?? dimensions.columnMm) / 2000,
     lift: 0,
   };
   const target = { h: cur.h, r: cur.r };
@@ -642,7 +642,7 @@ export function createViewer(host, opts) {
 // escala del sillón y se ajustan al tamaño de cada producto (frameScale).
 //   off: cámara relativa al punto que mira · gx: corrimiento lateral (el producto va del lado opuesto a la tarjeta)
 //   rot: giro · look: a qué altura mira (fracción del alto) · layer: cuero visible · explode: piezas separadas
-//   show: cotas visibles en ese capítulo
+//   show: cotas visibles en ese capítulo (solo si el producto las publica: tienen que tener su etiqueta en `labels`)
 const STAGE_KF = {
   'sillon-bkf-premium': [
     { p: 0, off: [0, 0.25, 3.3], gx: 0.5, rot: -0.55 }, // diseño de 1938
@@ -654,13 +654,13 @@ const STAGE_KF = {
     { p: 0, off: [0, 0.9, 3.2], gx: 0.5, rot: -0.6 },
     { p: 1 / 3, off: [0.4, 0.3, 2.6], gx: -0.45, rot: 0.8, layer: 0 },
     { p: 2 / 3, off: [0, 1.6, 2.6], gx: 0.45, rot: 2.4 },
-    { p: 1, off: [0.3, 0.9, 3.3], gx: -0.5, rot: Math.PI * 2 - 0.7, show: ['width', 'depth', 'height'] },
+    { p: 1, off: [0.3, 0.9, 3.3], gx: -0.5, rot: Math.PI * 2 - 0.7 },
   ],
   'base-de-mesa-flat': [
     { p: 0, off: [0, 0.6, 3.2], gx: 0.45, rot: -0.4 }, // la base completa
-    { p: 1 / 3, off: [0.5, 0.06, 1.9], gx: -0.35, rot: 0.6, look: 0.12, explode: 1, show: ['plate'] }, // chapa de 10 mm
-    { p: 2 / 3, off: [0, 0.3, 2.6], gx: 0.4, rot: 1.8, show: ['column'] }, // columna
-    { p: 1, off: [0.2, 0.4, 3.3], gx: -0.45, rot: Math.PI * 2 - 0.5, show: ['height'] }, // alturas
+    { p: 1 / 3, off: [0.5, 0.06, 1.9], gx: -0.35, rot: 0.6, look: 0.12, explode: 1 }, // apoyo
+    { p: 2 / 3, off: [0, 0.3, 2.6], gx: 0.4, rot: 1.8 }, // columna
+    { p: 1, off: [0.2, 0.4, 3.3], gx: -0.45, rot: Math.PI * 2 - 0.5 }, // colores
   ],
 };
 

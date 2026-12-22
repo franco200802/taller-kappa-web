@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { getProductBySlug } from '../data/products';
 import { PRODUCT_3D, selectedItems } from '../data/product3d';
 import { loadProduct3d } from '../lib/loadProduct3d';
 
@@ -9,10 +8,12 @@ import { loadProduct3d } from '../lib/loadProduct3d';
  * - Solo existe en el cliente: la galería lo monta cuando alguien toca "3D" (el estado inicial es la foto), así el
  *   HTML prerenderizado y la hidratación no cambian.
  * - three.js se descarga con `loadProduct3d()` en ese momento; la miniatura lo adelanta al pasar el mouse.
- * - El modelo se escala a las medidas publicadas del producto y puede mostrar las cotas.
+ * - Muestra las cotas solo de los productos que publican sus medidas (`labels` en data/product3d.js).
  */
 export function Product3DViewer({ slug, values, measures }) {
   const cfg = PRODUCT_3D[slug];
+  const labels = cfg.labels(values);
+  const showMeasures = measures && labels.length > 0;
   const hostRef = useRef(null);
   const viewerRef = useRef(null);
   const labelRefs = useRef({});
@@ -27,7 +28,7 @@ export function Product3DViewer({ slug, values, measures }) {
         if (cancelled || !hostRef.current) return;
         viewerRef.current = createViewer(hostRef.current, {
           model: slug,
-          dimensions: getProductBySlug(slug).dimensions,
+          dimensions: cfg.geometry,
           values: selectedItems(cfg, values),
           reducedMotion: reduced,
           // Las etiquetas de las cotas se mueven escribiendo el estilo directo (60 veces por segundo, sin re-render).
@@ -40,7 +41,7 @@ export function Product3DViewer({ slug, values, measures }) {
             }
           },
         });
-        viewerRef.current.setMeasures(measures);
+        viewerRef.current.setMeasures(showMeasures);
         // Contexto WebGL perdido (poca memoria, volver de otra app): se libera el visor y se avisa, con la salida a las
         // fotos y a WhatsApp, en vez de dejar un recuadro en blanco.
         hostRef.current.querySelector('canvas')?.addEventListener('webglcontextlost', () => {
@@ -64,7 +65,7 @@ export function Product3DViewer({ slug, values, measures }) {
     if (status !== 'ready') return;
     for (const [key, item] of Object.entries(selectedItems(cfg, values))) viewerRef.current?.setOption(key, item);
   }, [cfg, status, values]);
-  useEffect(() => { viewerRef.current?.setMeasures(measures); }, [measures, status]);
+  useEffect(() => { viewerRef.current?.setMeasures(showMeasures); }, [showMeasures, status]);
 
   return (
     <div className="bkf3d-stage" ref={hostRef}>
@@ -72,7 +73,7 @@ export function Product3DViewer({ slug, values, measures }) {
       {status === 'error' && (
         <p className="bkf3d-status">Tu navegador no puede mostrar el modelo 3D. Mirá las fotos o pedí el presupuesto por WhatsApp.</p>
       )}
-      {cfg.labels(values).map((l) => (
+      {labels.map((l) => (
         <span key={l.key} ref={(el) => { labelRefs.current[l.key] = el; }} className="bkf3d-label" style={{ visibility: 'hidden' }} aria-hidden="true">
           {l.text} {l.value} {l.unit}
         </span>
@@ -135,14 +136,22 @@ export function Product3DOptions({ slug, values, onChange }) {
   );
 }
 
+/** Casilla "Mostrar medidas" del visor. No aparece si el producto no publica las suyas (sin `labels`). */
+export function MeasuresToggle({ slug, values, measures, onMeasures }) {
+  if (PRODUCT_3D[slug].labels(values).length === 0) return null;
+  return (
+    <label className="bkf3d-check">
+      <input type="checkbox" checked={measures} onChange={(e) => onMeasures(e.target.checked)} /> Mostrar medidas
+    </label>
+  );
+}
+
 /** Debajo del visor 3D de la galería: cómo se usa y las cotas. Las opciones están en la columna de la ficha. */
-export function Product3DPanel({ measures, onMeasures }) {
+export function Product3DPanel(props) {
   return (
     <div className="bkf3d-panel">
       <p className="bkf3d-hint">Arrastrá para girarlo; con la rueda o pellizcando lo acercás.</p>
-      <label className="bkf3d-check">
-        <input type="checkbox" checked={measures} onChange={(e) => onMeasures(e.target.checked)} /> Mostrar medidas
-      </label>
+      <MeasuresToggle {...props} />
     </div>
   );
 }

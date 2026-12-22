@@ -8,12 +8,14 @@ import { testimonialsFor } from '../data/testimonials';
  * se mide solo (review_click) con `location` = `${id}_review`.
  */
 export default function Testimonials({ slug, id = 'testimonios' }) {
+  const testimonials = testimonialsFor(slug);
+  if (testimonials.length === 0) return null;
   return (
     <section className="quotes section-padding" aria-labelledby={`${id}-title`}>
       <h2 className="section-title" id={`${id}-title`}>Lo que dicen quienes nos eligen</h2>
       <p className="section-subtitle">Testimonios de clientes recibidos por WhatsApp.</p>
       <ul className="quotes-grid" role="list">
-        {testimonialsFor(slug).map((t) => (
+        {testimonials.map((t) => (
           <li key={t.id}>
             <figure className="quote">
               <blockquote><p>{t.text}</p></blockquote>

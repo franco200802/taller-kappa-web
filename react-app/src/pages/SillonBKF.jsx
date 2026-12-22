@@ -14,42 +14,42 @@ import VariantWall from '../components/VariantWall';
 import { Product3DOptions, Product3DPanel, Product3DViewer } from '../components/Product3D';
 import { loadProduct3d } from '../lib/loadProduct3d';
 import { trackEvent } from '../lib/analytics';
-import { whatsappUrlFor } from '../data/contact';
+import { FRAME_ONLY_MESSAGE, whatsappUrlFor } from '../data/contact';
 import { PRODUCT_3D, initialValues } from '../data/product3d';
 import { variantImage } from '../data/variants';
-import { SOCIAL_IMAGE_SIZE, formatPrice, getProductBySlug, priceQuestion, productHref, relatedProducts, socialImage } from '../data/products';
+import { SOCIAL_IMAGE_SIZE, factOf, formatPrice, getProductBySlug, priceQuestion, productHref, relatedProducts, socialImage } from '../data/products';
 import { BUSINESS } from '../data/business';
 import { faqNode, productId, productNode } from '../lib/schema';
-import { assetUrl, pageId } from '../lib/site';
+import { assetUrl } from '../lib/site';
 
-// Las respuestas tienen que coincidir con /envios/ y /garantia/ (misma fuente de verdad) y con la ficha
+// Las respuestas tienen que coincidir con /envios/ y /garantia/ (los cuidados) y con la ficha
 // de data/products.js (acá viven las preguntas que antes estaban en la ficha del producto).
 const FAQ_ITEMS = [
   { q: '¿Quién fabrica sillones BKF en Buenos Aires y cómo se compran?', a: 'Taller Kappa S.R.L. fabrica sillones BKF en su taller de Villa Chacabuco, San Martín, provincia de Buenos Aires, y los vende directo de fábrica. No se compran por la web: se pide el presupuesto por WhatsApp, se confirma el precio final y el plazo, y se retira en el taller (con coordinación previa) o se recibe por envío.' },
-  { q: '¿Cuánto cuesta el sillón BKF?', a: 'El sillón BKF Premium de Taller Kappa se cotiza según acabado, cantidad y destino de entrega, y el sitio no publica un precio de lista. Los precios que figuraron en versiones anteriores de este sitio pueden no estar vigentes. Escribinos por WhatsApp al ' + BUSINESS.phoneDisplay + ' con el color, la cantidad y la zona de entrega y te enviamos el presupuesto actualizado.' },
+  { q: '¿Cuánto cuesta el sillón BKF?', a: `Se cotiza por WhatsApp al ${BUSINESS.phoneDisplay}: mandanos el color, la cantidad y la zona de entrega, y te respondemos con el precio final. El sitio no publica precios de lista, y los que figuraron en versiones anteriores pueden no estar vigentes.` },
   { q: '¿Se puede pagar el sillón BKF en cuotas?', a: 'No. Por ahora Taller Kappa no ofrece pago en cuotas. El medio de pago se acuerda directamente con el taller al confirmar el presupuesto por WhatsApp.' },
-  { q: '¿Qué diferencia hay entre un sillón BKF de hierro macizo y uno de tubo?', a: 'El hierro macizo es una varilla sólida y el tubo es hueco. A igual diámetro, la varilla maciza resiste más la flexión y pesa más que un tubo de pared fina. El diseño original usa varilla maciza de alrededor de 12 mm. El sillón de Taller Kappa es de hierro redondo macizo de 12 mm, sin tubos ni rellenos.' },
-  { q: '¿Qué medidas tiene el Sillón BKF Premium?', a: 'Mide 77 cm de ancho, 87 cm de profundidad y 102 cm de alto en su versión estándar. También se fabrica a medida, sin costo adicional.' },
-  { q: '¿De qué está hecho el Sillón BKF Premium?', a: 'Tiene estructura de hierro redondo macizo de 12 mm, funda de cuero vacuno de primera selección curtido al vegetal y pintura epoxi anticorrosiva de doble capa, o cromado.' },
-  { q: '¿El sillón BKF de Taller Kappa sigue el diseño original?', a: 'Sí. Fabricamos artesanalmente en Argentina con hierro macizo de 12mm y cuero vacuno de primera selección, siguiendo el diseño creado en 1938 por Antonio Bonet, Juan Kurchan y Jorge Ferrari Hardoy.' },
+  { q: '¿Qué medidas tiene el Sillón BKF Premium?', a: 'Mide 77 cm de ancho, 87 cm de profundidad y 102 cm de alto. Si necesitás otra medida, consultanos por WhatsApp.' },
+  { q: '¿De qué está hecho el Sillón BKF Premium?', a: 'Tiene estructura de hierro y funda de cuero. La estructura se pide en negro mate, blanco crema, cromado o colores a pedido, y el cuero en negro, marrón o natural.' },
+  // «Solo la estructura»: confirmado por el dueño el 25/11/2026; las estructuras BKF, el 21/12/2026.
+  { q: '¿Venden la estructura del sillón BKF sola, sin el cuero?', a: 'Sí. Se puede pedir solo la estructura de hierro, en el acabado que elijas. Se cotiza por WhatsApp según la cantidad, el acabado y la zona de entrega. Si ya tenés una funda, mandanos una foto y sus medidas.' },
+  { q: '¿El sillón BKF de Taller Kappa sigue el diseño original?', a: 'Sí. Lo fabricamos en nuestro taller de San Martín, en hierro y cuero, siguiendo el diseño creado en 1938 por Antonio Bonet, Juan Kurchan y Jorge Ferrari Hardoy.' },
   { q: '¿Cuánto tarda en fabricarse y entregarse un sillón BKF?', a: 'El plazo de entrega depende de la disponibilidad de stock. Consultanos por WhatsApp con el color, la cantidad y la zona de entrega.' },
-  { q: '¿El BKF de cuero y el BKF Premium son el mismo sillón?', a: 'Sí. El Sillón BKF Premium de Taller Kappa es el sillón BKF de hierro y cuero: estructura de hierro redondo macizo de 12 mm y funda de cuero vacuno. Es el mismo modelo, no dos productos distintos.' },
+  { q: '¿El BKF de cuero y el BKF Premium son el mismo sillón?', a: 'Sí. El Sillón BKF Premium de Taller Kappa es el sillón BKF de hierro y cuero. Es el mismo modelo, no dos productos distintos.' },
   { q: '¿Se puede visitar el showroom para ver el sillón BKF?', a: `Sí, con turno previo. ${BUSINESS.showroom.text}` },
-  { q: '¿El sillón BKF tiene garantía?', a: 'Sí. La estructura de hierro tiene garantía de por vida contra deformaciones. La pintura epoxi tiene garantía de 2 años. El cuero vacuno tiene garantía de 1 año contra defectos de fabricación.' },
-  { q: '¿Se puede usar el sillón BKF en exterior?', a: 'Conviene usarlo en interiores o bajo techo. La garantía de 2 años de la pintura epoxi es para uso interior, conviene evitar que la estructura pintada quede expuesta mucho tiempo a la lluvia directa, el cromado no va en exteriores húmedos y el cuero no debe recibir sol directo por períodos prolongados.' },
-  { q: '¿Cómo se cuida el cuero del sillón BKF?', a: 'Se limpia con un paño seco o apenas húmedo y se le aplica crema hidratante para cuero cada 6 meses. No hay que usar alcohol ni solventes ni dejarlo al sol directo por mucho tiempo. El cuero se oscurece con el uso: es normal. La estructura pintada se limpia con paño húmedo y detergente neutro.' },
-  { q: '¿Puedo elegir el color del sillón BKF?', a: 'Sí. Ofrecemos el sillón BKF en negro mate, blanco crema, cromado y colores a pedido, como verde oliva o rojo Kappa. También podés elegir el color del cuero: negro, marrón, o cuero natural.' },
+  { q: '¿Se puede usar el sillón BKF en exterior?', a: 'Recomendamos usarlo en interiores o bajo techo: conviene que ni la estructura ni el cuero queden expuestos a la lluvia o al sol directo.' },
+  { q: '¿Cómo se cuida el cuero del sillón BKF?', a: 'Se limpia con un paño seco o apenas húmedo. Conviene no usar alcohol ni solventes y no dejarlo al sol directo por mucho tiempo. La estructura pintada se limpia con un paño húmedo y se seca después.' },
+  { q: '¿Puedo elegir el color del sillón BKF?', a: 'Sí. Ofrecemos el sillón BKF en negro mate, blanco crema, cromado y colores a pedido, como verde oliva o rojo Kappa. También podés elegir el color del cuero: negro, marrón o natural.' },
 ];
 
 // Los acabados que se escriben junto a las muestras de color (la primera es la que ve quien no ejecuta JavaScript).
-const FINISHES = ['negro mate', 'blanco crema', 'cromado', 'verde oliva', 'rojo Kappa', 'el color que necesites'];
+const FINISHES = ['negro mate', 'blanco crema', 'cromado', 'verde oliva', 'rojo Kappa'];
 
-// De qué está hecho: los mismos datos de la ficha técnica y la garantía, uno por renglón.
+// De qué está hecho: los mismos datos de la ficha técnica, uno por renglón.
 const MADE_OF = [
-  { title: 'Hierro macizo de 12 mm', text: 'Estructura de hierro redondo macizo, sin tubos ni rellenos. Tiene garantía de por vida contra deformaciones.' },
-  { title: 'Cuero vacuno curtido al vegetal', text: 'Cuero de primera selección que toma color con el uso. Garantía de 1 año contra defectos de fabricación.' },
-  { title: 'Epoxi anticorrosiva o cromado', text: 'Pintura epoxi de doble capa, con 2 años de garantía, o terminación cromada. Negro mate, blanco crema o el color que necesites.' },
-  { title: 'A medida, sin costo adicional', text: '77 x 87 x 102 cm en la versión estándar. Las medidas, los colores y los acabados se adaptan a tu espacio.' },
+  { title: 'Estructura de hierro', text: 'Hecha en nuestro taller de San Martín, siguiendo el diseño de 1938. También la vendemos sola, sin el cuero.' },
+  { title: 'Funda de cuero', text: 'En negro, marrón o natural: combinás el color del cuero con el de la estructura.' },
+  { title: 'Cinco acabados', text: 'Negro mate, blanco crema o cromado. Verde oliva y rojo Kappa, a pedido.' },
+  { title: '77 x 87 x 102 cm', text: 'Ancho, profundidad y alto. Si necesitás otra medida, consultanos por WhatsApp.' },
 ];
 
 const PRODUCT = getProductBySlug('sillon-bkf-premium');
@@ -80,7 +80,7 @@ export default function SillonBKF() {
   const actionsRef = useRef(null);
   const galleryRef = useRef(null);
   const variant = CONFIG_3D.describe(values3d);
-  const waPrice = whatsappUrlFor(priceQuestion(PRODUCT), '/sillon-bkf');
+  const waPrice = whatsappUrlFor(priceQuestion(PRODUCT, picked && variant), '/sillon-bkf');
   const location = useLocation();
 
   // Desde la grilla de combinaciones de la home se llega con la combinación en el estado de la navegación. Se aplica
@@ -119,7 +119,7 @@ export default function SillonBKF() {
     <>
       <Seo
         title="Sillón BKF de Cuero en Buenos Aires | Fábrica Taller Kappa"
-        description="Sillón BKF de hierro macizo y cuero, directo de fábrica en San Martín, Buenos Aires. A medida sin costo, garantía de por vida y envíos a todo el país."
+        description="Sillón BKF de hierro y cuero, directo de fábrica en San Martín, Buenos Aires. Cinco acabados, tres colores de cuero, showroom con turno y envíos a todo el país."
         path="/sillon-bkf"
         image={assetUrl(socialImage(PRODUCT))}
         imageWidth={SOCIAL_IMAGE_SIZE.width}
@@ -148,7 +148,7 @@ export default function SillonBKF() {
           <header className="pdp-head">
             <p className="eyebrow">Asientos · Diseño icónico</p>
             <h1 id="pdp-title">Sillón BKF de hierro y cuero, fabricado en Buenos Aires</h1>
-            <p className="bkf-tagline">Diseño argentino de 1938, fabricado con hierro macizo de 12 mm y cuero vacuno curtido al vegetal.</p>
+            <p className="bkf-tagline">Diseño argentino de 1938, fabricado en hierro y cuero en nuestro taller de San Martín.</p>
           </header>
           <div className="bkf-img-col pdp-media" ref={galleryRef}>
             <figure className="bkf-gallery-main">
@@ -159,7 +159,7 @@ export default function SillonBKF() {
               {!is3d && !isVariant && (
                 <Picture src={current.src} alt={current.alt} width={current.width} height={current.height} loading="eager" fetchPriority="high" sizes="(max-width: 860px) calc(100vw - 32px), 640px" style={current.position ? { objectPosition: current.position } : undefined} />
               )}
-              <figcaption>{is3d ? CONFIG_3D.caption(values3d) : isVariant ? `Render 3D: ${variant}` : current.caption}</figcaption>
+              <figcaption>{is3d ? CONFIG_3D.caption : isVariant ? `Render 3D: ${variant}` : current.caption}</figcaption>
             </figure>
             <div className="bkf-gallery-thumbs" role="group" aria-label="Fotos del sillón BKF">
               {SHOTS.map((s, i) => (
@@ -175,13 +175,13 @@ export default function SillonBKF() {
                 <Icon name="cube" /> <span>3D</span>
               </button>
             </div>
-            {is3d && <Product3DPanel measures={measures} onMeasures={setMeasures} />}
+            {is3d && <Product3DPanel slug={PRODUCT.slug} values={values3d} measures={measures} onMeasures={setMeasures} />}
           </div>
           <div className="bkf-info-col pdp-buy">
             <div className="bkf-price-box">
               <span className="bkf-price-name">Sillón BKF Premium</span>
               <span className="bkf-price">{formatPrice(PRODUCT) ?? 'Precio a consultar'}</span>
-              <span className="bkf-price-note">{PRODUCT.price?.note ?? 'Te lo pasamos por WhatsApp en el día, según acabado, cantidad y zona de entrega'}</span>
+              <span className="bkf-price-note">{PRODUCT.price?.note ?? 'Te lo pasamos por WhatsApp según acabado, cantidad y zona de entrega'}</span>
             </div>
             {/* Un solo selector (antes había otro en el panel 3D y estas muestras agregaban al presupuesto con un
                 toque): las opciones cambian el 3D y el botón agrega exactamente lo elegido. */}
@@ -190,37 +190,37 @@ export default function SillonBKF() {
                 Se pide en{' '}
                 {picked
                   ? <span className="typewriter-text" aria-live="polite">{variant}</span>
-                  : <TypeWriter sequences={FINISHES} srText="negro mate, blanco crema, cromado, verde oliva, rojo Kappa o el color que necesites" />}
+                  : <TypeWriter sequences={FINISHES} srText="negro mate, blanco crema, cromado, verde oliva o rojo Kappa" />}
               </p>
               <Product3DOptions slug={PRODUCT.slug} values={values3d} onChange={pickOption} />
             </div>
             <div className="bkf-actions" data-cta="sillon-bkf_actions" ref={actionsRef}>
-              <button type="button" className="btn-main" onClick={handleAdd}>
-                <Icon name="plus" /> Agregar al presupuesto
-              </button>
-              <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-main btn-wa">
                 <Icon name="whatsapp" /> Consultar precio
               </a>
+              <button type="button" className="btn-outline" onClick={handleAdd}>
+                <Icon name="plus" /> Agregar al presupuesto
+              </button>
             </div>
             <TrustList />
+            <p className="pdp-frame-only" data-cta="sillon-bkf_estructura">
+              ¿Necesitás solo la estructura, sin el cuero?{' '}
+              <a href={whatsappUrlFor(FRAME_ONLY_MESSAGE, '/sillon-bkf')} target="_blank" rel="noopener noreferrer">Cotizar la estructura BKF</a>
+            </p>
           </div>
           <div className="pdp-details">
             <p>
-              Taller Kappa fabrica y vende el sillón BKF, la clásica silla mariposa argentina, en hierro macizo de 12 mm y cuero vacuno, en su taller de San Martín, Buenos Aires.{' '}
+              Taller Kappa fabrica y vende el sillón BKF, la clásica silla mariposa argentina, en hierro y cuero, en su taller de San Martín, Buenos Aires.{' '}
               <ShimmerText>Consultá la disponibilidad y pedí el presupuesto por WhatsApp</ShimmerText>, coordiná una visita al showroom (con turno) o retirá en el taller con coordinación previa; también enviamos a Capital Federal, GBA y todo el país.
             </p>
             <ul className="bkf-specs">
-              <li><Icon name="check" /> <strong>Estructura:</strong> Hierro macizo redondo 12mm</li>
-              <li><Icon name="check" /> <strong>Tapizado:</strong> Cuero vacuno de primera selección curtido al vegetal</li>
-              <li><Icon name="check" /> <strong>Pintura:</strong> Epoxi anticorrosiva doble capa</li>
-              <li><Icon name="check" /> <strong>Colores:</strong> Negro mate, blanco crema, cromado y colores a pedido (como verde oliva o rojo Kappa)</li>
-              <li><Icon name="check" /> <strong>Medidas:</strong> 77 x 87 x 102 cm (estándar) o a medida sin cargo adicional</li>
-              <li><Icon name="check" /> <strong>Uso:</strong> Residencial e intensivo gastronómico</li>
-              <li><Icon name="check" /> <strong>Garantía:</strong> Estructura de por vida · Pintura 2 años · Cuero 1 año</li>
+              {['Tapizado', 'Colores', 'Medidas', 'Uso'].map((label) => (
+                <li key={label}><Icon name="check" /> <strong>{label}:</strong> {factOf(PRODUCT, label)}</li>
+              ))}
             </ul>
           </div>
         </div>
-        <BuyBar targetRef={actionsRef} name="Sillón BKF Premium" detail={variant} ready onAdd={handleAdd} waHref={waPrice} />
+        <BuyBar targetRef={actionsRef} name="Sillón BKF Premium" detail={variant} onAdd={handleAdd} waHref={waPrice} />
       </section>
 
       <VariantWall
@@ -241,7 +241,7 @@ export default function SillonBKF() {
             acuerda con el taller.
           </p>
           <ol className="buy-steps">
-            <li><strong>Elegí el color y las medidas</strong> (estándar o a medida) y agregá el sillón al presupuesto.</li>
+            <li><strong>Elegí el color de la estructura y del cuero</strong> y agregá el sillón al presupuesto.</li>
             <li><strong>Enviá el presupuesto por WhatsApp</strong>; podés sumar tu nombre y la zona de entrega.</li>
             <li><strong>Te respondemos con el precio final</strong> y el plazo de entrega.</li>
             <li><strong>Retirás el sillón en el taller</strong> (coordinando antes) o lo recibís por envío.</li>
@@ -266,16 +266,16 @@ export default function SillonBKF() {
           <h2>Sillón BKF de hierro y cuero hecho en San Martín</h2>
           <p>
             El <strong>sillón BKF</strong> (también llamado silla BKF, silla paleta, sillón mariposa o <em>butterfly chair</em>) es un diseño argentino de 1938:
-            una estructura de hierro y un asiento de cuero tensado. El de Taller Kappa se fabrica artesanalmente en San Martín, Buenos Aires, siguiendo ese diseño.
+            una estructura de hierro y un asiento de cuero tensado. El de Taller Kappa se fabrica en San Martín, Buenos Aires, siguiendo ese diseño.
           </p>
           <p>
-            Sirve para interiores residenciales, como un living, y para locales gastronómicos con uso intensivo. Nuestros sillones equipan locales de
-            YPF, McDonald&apos;s, Burger King y Shell: mirá el <Link to="/mobiliario-comercial/">mobiliario comercial de hierro a medida</Link> y los{' '}
+            Va en un living, en una oficina o en un local, en interiores o bajo techo. Taller Kappa también hizo trabajos para
+            YPF Full, McDonald&apos;s y Sandro: mirá el <Link to="/mobiliario-comercial/">mobiliario comercial de hierro a medida</Link> y los{' '}
             <Link to="/proyectos/">proyectos que hicimos</Link>.
           </p>
           <p>
-            Para conocer el origen del diseño y cómo elegir uno, leé <Link to="/bkf/">qué es el sillón BKF: historia y características</Link>. Los cuidados y las
-            condiciones están en <Link to="/garantia/">garantía y cuidados</Link>.
+            Para conocer el origen del diseño y cómo elegir uno, leé <Link to="/bkf/">qué es el sillón BKF: historia y características</Link>. Los
+            cuidados de cada material están en <Link to="/garantia/">cuidados de los muebles</Link>.
           </p>
 
           <div className="bkf-history-grid">
@@ -295,9 +295,9 @@ export default function SillonBKF() {
               <p>Fabricado en nuestro taller de San Martín, Bs. As.</p>
             </div>
             <div className="bkf-history-card">
-              <Icon name="shield-alt" />
-              <h3>Garantía</h3>
-              <p>Estructura con garantía de por vida contra deformaciones</p>
+              <Icon name="store" />
+              <h3>Showroom con turno</h3>
+              <p>Podés verlo antes de comprar, en el mismo taller</p>
             </div>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function SillonBKF() {
       <section className="bkf-comparison section-fade">
         <div className="bkf-about-inner">
           <h2>Ficha técnica del Sillón BKF Premium</h2>
-          <p className="section-subtitle">Materiales, medidas y condiciones con los que Taller Kappa fabrica cada unidad.</p>
+          <p className="section-subtitle">Materiales, colores y medidas del sillón que fabrica Taller Kappa.</p>
           <div className="comparison-table-wrapper">
             <table className="comparison-table">
               <caption className="visually-hidden">Ficha técnica del Sillón BKF Premium</caption>
@@ -341,9 +341,9 @@ export default function SillonBKF() {
             </details>
           ))}
           <p>
-            Ver todas las <Link to="/faq/">preguntas frecuentes de Taller Kappa</Link>, conocé nuestras{' '}
-            <Link to="/garantia/">condiciones de garantía</Link> o las{' '}
-            <Link to="/envios/">zonas y tiempos de envío</Link>.
+            Ver todas las <Link to="/faq/">preguntas frecuentes de Taller Kappa</Link>, conocé los{' '}
+            <Link to="/garantia/">cuidados de los muebles</Link> o las{' '}
+            <Link to="/envios/">zonas de envío</Link>.
           </p>
         </div>
       </section>
@@ -352,7 +352,7 @@ export default function SillonBKF() {
         <div className="bkf-about-inner">
           <h2>Más productos BKF y bases de mesa</h2>
           <p>
-            Del mismo diseño fabricamos el <Link to="/catalogo/banco-bkf/">Banco BKF</Link> (38 x 38 x 45 cm) y, para locales gastronómicos, la{' '}
+            Del mismo diseño fabricamos el <Link to="/catalogo/banco-bkf/">Banco BKF</Link> y, para locales gastronómicos, la{' '}
             <Link to="/catalogo/base-de-mesa-flat/">Base de Mesa Flat</Link>. Todo el catálogo está en{' '}
             <Link to="/catalogo/asientos/">sillones y bancos BKF</Link> y <Link to="/catalogo/mesas/">bases de mesa de hierro</Link>.
           </p>
@@ -372,7 +372,7 @@ export default function SillonBKF() {
           <h2>¿Querés un sillón BKF?</h2>
           <p>Escribinos por WhatsApp con el color, la cantidad y la zona de entrega, y te respondemos con el precio y el plazo. Directo de fábrica, envíos a todo el país.</p>
           <div className="cta-btns" data-cta="sillon-bkf_cta_final">
-            <a href={whatsappUrlFor('Hola, quiero pedir un presupuesto del Sillón BKF Premium.', '/sillon-bkf')}
+            <a href={waPrice}
               target="_blank" rel="noopener noreferrer" className="btn-main">
               <Icon name="whatsapp" /> Pedir presupuesto por WhatsApp
             </a>

@@ -3,12 +3,13 @@ import Icon from './Icon';
 
 /**
  * Lo que respalda la compra, bajo los botones de cada ficha. Son datos que el sitio ya publica: fábrica propia
- * (Nosotros), garantía de por vida en la estructura de hierro (/garantia/) y zonas de entrega (/envios/).
+ * (Nosotros), showroom y retiro (Contacto), medios de pago (Preguntas) y zonas de entrega (/envios/).
  * Si alguno cambia, cambiarlo también en esas páginas. El dueño pidió el 25/11/2026 no publicar el tipo de factura.
  */
 const TRUST = [
   { icon: 'industry', text: 'Fábrica propia en San Martín, Buenos Aires' },
-  { icon: 'shield-alt', text: 'Estructura de hierro con garantía de por vida' },
+  { icon: 'store', text: 'Showroom con turno y retiro en el taller' },
+  { icon: 'hand-holding-usd', text: 'Efectivo, transferencia, tarjetas y Mercado Pago' },
   { icon: 'truck', text: 'Envíos a CABA, GBA y todo el país' },
 ];
 
@@ -21,19 +22,6 @@ export function TrustList() {
 }
 
 /**
- * Lleva el foco al primer grupo de opciones obligatorias sin elegir (altura o columna de la base) y lo muestra.
- * Lo usa la barra cuando todavía no se puede agregar.
- */
-export function focusMissingOption(scope) {
-  const groups = [...(scope?.querySelectorAll('.bkf3d-options [role="radiogroup"]') ?? [])];
-  const group = groups.find((g) => !g.querySelector('[aria-checked="true"]')) ?? groups[0];
-  if (!group) return;
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  group.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-  group.querySelector('[role="radio"]')?.focus({ preventScroll: true });
-}
-
-/**
  * Barra de compra fija de las fichas. Aparece cuando los botones de la ficha (`targetRef`) no están en pantalla
  * —en el celular, desde la primera pantalla: ahí los botones quedan abajo de la galería— y se esconde cuando se ven
  * ellos, los del showroom 3D, el cierre de la página o el pie. Agrega exactamente la variante elegida en la ficha.
@@ -41,7 +29,7 @@ export function focusMissingOption(scope) {
  * Arranca oculta igual en el prerender y en el cliente (no cambia la hidratación). Oculta es `inert` y
  * `visibility: hidden`: ni el teclado ni los lectores de pantalla llegan a ella.
  */
-export function BuyBar({ targetRef, name, detail, ready, onAdd, onChoose, waHref }) {
+export function BuyBar({ targetRef, name, detail, onAdd, waHref }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -70,12 +58,13 @@ export function BuyBar({ targetRef, name, detail, ready, onAdd, onChoose, waHref
         <strong>{name}</strong>
         <span>{detail}</span>
       </div>
-      {/* En pantallas angostas el botón dice solo "Agregar" (el resto se oculta con CSS) para que entre el nombre. */}
-      <button type="button" className="btn-main" onClick={ready ? onAdd : onChoose}>
-        <Icon name="plus" /> {ready ? <>Agregar<span className="buy-bar-more"> al presupuesto</span></> : 'Elegir medidas'}
+      {/* La acción principal es pedir el precio (el sitio no lo publica). En pantallas angostas "Agregar" queda en el
+          ícono, con su nombre en aria-label, para que entre el producto. */}
+      <button type="button" className="btn-outline buy-bar-add" onClick={onAdd} aria-label="Agregar al presupuesto">
+        <Icon name="plus" /> <span className="buy-bar-more">Agregar al presupuesto</span>
       </button>
-      <a className="buy-bar-wa" href={waHref} target="_blank" rel="noopener noreferrer" aria-label="Consultar precio por WhatsApp">
-        <Icon name="whatsapp" />
+      <a className="btn-main btn-wa" href={waHref} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" /> Consultar precio
       </a>
     </div>
   );

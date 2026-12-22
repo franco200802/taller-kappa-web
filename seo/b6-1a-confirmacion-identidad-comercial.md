@@ -101,6 +101,8 @@ Reglas de esta fase:
 **PENDIENTE:** autorización de identidad por testimonio y decisión sobre las estrellas.
 
 ## 3. Logos de clientes
+> **Actualización 22/12/2026:** el dueño decidió mostrar los nombres y no los logos. Rige `CONTEXTO_PROYECTO.md` §5r, no lo que dice esta sección.
+
 | Marca | Aparece en | Estado |
 |---|---|---|
 | YPF / YPF Full | `Home`, `Proyectos`, `Nosotros`, `SillonBKF`, FAQ | Cliente real [PROPIETARIO]; uso del logo: autorización formal no documentada en esta fase |

@@ -67,7 +67,7 @@ export default function Categoria() {
       </section>
 
       <section className="why-section section-fade">
-        <h2 className="section-title">Medidas, materiales y uso</h2>
+        <h2 className="section-title">Materiales, medidas y uso</h2>
         <p className="section-subtitle">{category.difference}</p>
         <ProductTable products={products} showCategory={false} />
       </section>
@@ -97,9 +97,9 @@ export default function Categoria() {
             {others.map((c) => (
               <span key={c.key}>Ver también <Link to={`/catalogo/${c.slug}/`}>{lcFirst(c.heading)}</Link>. </span>
             ))}
-            {category.key === 'asientos' && <>Conocé el <Link to="/sillon-bkf/">comprar un sillón BKF en Buenos Aires</Link> y leé <Link to="/bkf/">qué es el sillón BKF y cómo elegir uno</Link>. </>}
+            {category.key === 'asientos' && <>Mirá cómo <Link to="/sillon-bkf/">comprar un sillón BKF en Buenos Aires</Link> y leé <Link to="/bkf/">qué es el sillón BKF y cómo elegir uno</Link>. </>}
             {category.key === 'mesas' && <>Si es para un local, mirá el <Link to="/mobiliario-comercial/">mobiliario comercial de hierro a medida</Link>. </>}
-            Consultá las <Link to="/envios/">zonas y tiempos de envío</Link> y las <Link to="/garantia/">condiciones de garantía</Link>.
+            Consultá las <Link to="/envios/">zonas de envío</Link> y los <Link to="/garantia/">cuidados de los muebles</Link>.
           </p>
         </div>
       </section>

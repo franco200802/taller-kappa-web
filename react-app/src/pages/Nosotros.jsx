@@ -7,31 +7,30 @@ import Picture from '../components/Picture';
 import Modal from '../components/Modal';
 import { PRODUCTS, productHref } from '../data/products';
 import { BUSINESS, addressLine } from '../data/business';
-import { CONTACT_EMAIL, whatsappUrl } from '../data/contact';
+import { CONTACT_EMAIL, GENERAL_MESSAGE, QUOTE_MESSAGE, whatsappUrlFor } from '../data/contact';
 import { ORG_ID } from '../lib/schema';
+import ClientsStrip from '../components/ClientsStrip';
 import Testimonials from '../components/Testimonials';
 
 const WHY = [
   { title: 'Directo de fábrica', desc: 'Sin intermediarios: comprás al productor, con cotización directa por WhatsApp.' },
-  { title: 'Garantía de resistencia', desc: 'Hierro macizo de primera calidad. Nuestras piezas soportan el uso gastronómico intensivo sin deformarse.' },
-  { title: 'Fabricación a medida', desc: 'Adaptamos cada pieza a tus necesidades. Medidas, colores y acabados personalizados sin costo adicional.' },
-  { title: 'Envíos a todo el país', desc: 'Entregamos en Capital Federal y GBA, y enviamos al interior por expreso con embalaje profesional.' },
+  { title: 'Colores a elección', desc: 'Estructura en negro mate, blanco crema, cromado o colores a pedido, y cuero negro, marrón o natural.' },
+  { title: 'Trabajos por encargo', desc: 'Hacemos estructuras de hierro para muebles con tu plano, un boceto o una foto con las medidas.' },
+  { title: 'Envíos a todo el país', desc: 'Entregamos en Capital Federal y GBA, y enviamos al interior. El costo se cotiza según la zona.' },
 ];
 
 const NUMBERS = [
   { target: 15, suffix: '+', label: 'Años de experiencia' },
-  { target: 12, suffix: '', label: 'mm de hierro macizo' },
+  { target: 5, suffix: '', label: 'Acabados de estructura' },
+  { target: 3, suffix: '', label: 'Colores de cuero' },
 ];
 
-
-
-// La cuarta foto repite la de la Base de Mesa Flat (hoy hay tres fotos de producto):
-// va con alt vacío porque es decorativa, y el botón ya se llama por su `label`.
+// Los tres productos y la foto sin editar del sillón en una casa (la misma de la home y la ficha).
 const GALLERY = [
   { src: PRODUCTS[0].image, alt: PRODUCTS[0].alt, label: PRODUCTS[0].name, tall: true, w: PRODUCTS[0].imageWidth, h: PRODUCTS[0].imageHeight },
   { src: PRODUCTS[1].image, alt: PRODUCTS[1].alt, label: PRODUCTS[1].name, w: PRODUCTS[1].imageWidth, h: PRODUCTS[1].imageHeight },
   { src: PRODUCTS[2].image, alt: PRODUCTS[2].alt, label: PRODUCTS[2].name, w: PRODUCTS[2].imageWidth, h: PRODUCTS[2].imageHeight },
-  { src: PRODUCTS[2].image, alt: '', label: PRODUCTS[2].name, wide: true, w: PRODUCTS[2].imageWidth, h: PRODUCTS[2].imageHeight },
+  { src: '/images/sillon-bkf-cuero-en-casa.jpg', alt: 'Sillón BKF de hierro negro y cuero marrón en el living de una casa, junto a un ventanal', label: 'Foto sin editar, en una casa', wide: true, w: 960, h: 1200 },
 ];
 
 export default function Nosotros() {
@@ -68,9 +67,9 @@ export default function Nosotros() {
         <div className="about-grid">
           <div className="about-text">
             <h2 className="section-title">Nuestra historia</h2>
-            <p>Taller Kappa nació hace más de <strong>15 años</strong> en San Martín, Buenos Aires, con el objetivo de fabricar mobiliario de hierro y cuero de calidad industrial, accesible a locales, empresas y particulares.</p>
-            <p>Desde el primer día trabajamos con hierro macizo de 12mm, cuero vacuno de primera selección y pintura epoxi de doble capa. Sin atajos, sin materiales baratos.</p>
-            <p>Entre nuestros clientes y proyectos figuran <strong>YPF, McDonald's, Burger King, Shell Select y Sandro</strong>. Conocé nuestro <Link to="/sillon-bkf/">Sillón BKF</Link> o mirá el <Link to="/catalogo/">catálogo de sillones, bancos y bases de mesa</Link>.</p>
+            <p>Taller Kappa nació hace más de <strong>15 años</strong> en San Martín, Buenos Aires, con el objetivo de fabricar mobiliario de hierro y cuero para locales, empresas y particulares.</p>
+            <p>En nuestro taller fabricamos el sillón y el banco BKF y la Base de Mesa Flat, y hacemos estructuras de hierro por encargo para mueblerías, fabricantes de muebles y estudios de arquitectura.</p>
+            <p>Hicimos trabajos para <strong>YPF Full, McDonald's, Sandro, Burger King y Shell Select</strong>. Conocé nuestro <Link to="/sillon-bkf/">Sillón BKF</Link> o mirá el <Link to="/catalogo/">catálogo de sillones, bancos y bases de mesa</Link>.</p>
             <Link to="/contacto/" className="btn-main" style={{ marginTop: 8 }}>
               Contactarnos
             </Link>
@@ -86,8 +85,8 @@ export default function Nosotros() {
           <h2 className="section-title" id="datos-empresa">Datos de la empresa</h2>
           <p>{BUSINESS.summary}</p>
           <p>
-            Fabricamos en nuestro propio taller y vendemos directo de fábrica. Los productos se cotizan por WhatsApp y se
-            pueden pedir a medida. Para pedidos de locales y franquicias, mirá el <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link> y los <Link to="/proyectos/">proyectos que hicimos</Link>.
+            Fabricamos en nuestro propio taller y vendemos directo de fábrica. Los productos se cotizan por WhatsApp, y se puede pagar con
+            efectivo, transferencia, tarjeta o Mercado Pago. Para pedidos de locales y franquicias, mirá el <Link to="/mobiliario-comercial/">mobiliario comercial a medida</Link> y los <Link to="/proyectos/">proyectos que hicimos</Link>.
           </p>
         </div>
         <dl className="facts">
@@ -107,7 +106,7 @@ export default function Nosotros() {
           <div>
             <dt>Contacto</dt>
             <dd>
-              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">WhatsApp {BUSINESS.phoneDisplay}</a>
+              <a href={whatsappUrlFor(GENERAL_MESSAGE, '/nosotros')} target="_blank" rel="noopener noreferrer">WhatsApp {BUSINESS.phoneDisplay}</a>
               {' · '}<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
             </dd>
           </div>
@@ -120,7 +119,7 @@ export default function Nosotros() {
         <div className="why-grid">
           {WHY.map((w) => (
             <div className="why-card" key={w.title}>
-                            <h3>{w.title}</h3>
+              <h3>{w.title}</h3>
               <p>{w.desc}</p>
             </div>
           ))}
@@ -138,28 +137,19 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="clients-section section-fade" aria-label="Empresas que confían en nosotros">
-        <p className="clients-label">Equipamos locales de estas marcas</p>
-        <div className="clients-logos">
-          <img src="/images/sandrologo.png" alt="Sandro Paris" width={211} height={63} loading="lazy" className="logo-wide" />
-          <img src="/images/logoypf.png" alt="YPF Full" width={213} height={60} loading="lazy" className="logo-wide" />
-          <img src="/images/mcdonaldslogo.png" alt="McDonald's" width={246} height={205} loading="lazy" />
-          <Picture src="/images/burguerlogo.png" alt="Burger King" width={215} height={234} loading="lazy" />
-          <img src="/images/shelllogo.png" alt="Shell" width={245} height={206} loading="lazy" />
-        </div>
-      </section>
+      <ClientsStrip />
 
       {/* Testimonios: el componente compartido con la home y las fichas. El enlace a la reseña sigue midiéndose como
           location "nosotros_review". */}
       <Testimonials id="nosotros" />
 
-      <section className="gallery-section section-fade" aria-label="Galería de trabajos">
-        <h2 className="section-title">Nuestros trabajos</h2>
-        <p className="section-subtitle">Cada pieza sale de nuestras manos directo a tu espacio.</p>
+      <section className="gallery-section section-fade" aria-label="Galería de productos">
+        <h2 className="section-title">Lo que fabricamos</h2>
+        <p className="section-subtitle">Tocá una foto para verla más grande.</p>
         <div className="gallery-grid">
           {GALLERY.map((g, i) => (
             <div className={`gallery-item ${g.tall ? 'gallery-tall' : ''} ${g.wide ? 'gallery-wide' : ''}`}
-              key={g.wide ? `${g.src}-wide` : g.src} role="button" tabIndex={0} aria-label={`Ampliar: ${g.label}`}
+              key={g.src} role="button" tabIndex={0} aria-label={`Ampliar: ${g.label}`}
               onClick={() => setLightbox(i)}
               onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLightbox(i); } }}>
               <Picture src={g.src} alt={g.alt} width={g.w} height={g.h} loading="lazy" sizes="(max-width: 760px) 50vw, 400px" />
@@ -169,18 +159,31 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <Modal className="lightbox" label="Galería de trabajos" open={lightbox !== null}
+      <Modal className="lightbox" label="Galería de productos" open={lightbox !== null}
         onClose={() => setLightbox(null)} onKeyDown={onLightboxKey}>
         {lightbox !== null && (
           <>
             <button className="lightbox-close" onClick={() => setLightbox(null)} aria-label="Cerrar">×</button>
             <button className="lightbox-prev" onClick={() => shiftLightbox(-1)} aria-label="Anterior"><Icon name="chevron-left" /></button>
-            <img className="lightbox-img" src={GALLERY[lightbox].src} alt={GALLERY[lightbox].alt || GALLERY[lightbox].label} />
+            <img className="lightbox-img" src={GALLERY[lightbox].src} alt={GALLERY[lightbox].alt} />
             <button className="lightbox-next" onClick={() => shiftLightbox(1)} aria-label="Siguiente"><Icon name="chevron-right" /></button>
             <p className="lightbox-caption">{GALLERY[lightbox].label}</p>
           </>
         )}
       </Modal>
+
+      <section className="cta-section section-fade">
+        <div className="cta-box">
+          <h2>¿Querés conocer el taller o pedir un presupuesto?</h2>
+          <p>El showroom atiende con turno. Escribinos por WhatsApp con lo que necesitás, la cantidad y la zona de entrega.</p>
+          <div className="cta-btns" data-cta="nosotros_cta_final">
+            <a href={whatsappUrlFor(QUOTE_MESSAGE, '/nosotros')} target="_blank" rel="noopener noreferrer" className="btn-main">
+              <Icon name="whatsapp" /> Pedir presupuesto por WhatsApp
+            </a>
+            <Link to="/catalogo/" className="btn-outline">Ver catálogo completo</Link>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

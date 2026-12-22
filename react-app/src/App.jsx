@@ -5,12 +5,13 @@ import { CartProvider } from './context/CartContext';
 import { LangProvider } from './i18n/LangContext';
 import AppRoutes from './AppRoutes';
 import { PAGE_LOADERS } from './routes';
+import { loadPage } from './lib/loadPage';
 
 // Code-splitting: cada página sigue siendo un chunk aparte en el cliente.
 // Los loaders vienen de routes.js para no duplicar la lista de páginas.
 // El <Suspense> que las espera está en Layout.jsx (ver el comentario ahí).
 const lazyComponents = Object.fromEntries(
-  Object.entries(PAGE_LOADERS).map(([name, loader]) => [name, lazy(loader)])
+  Object.entries(PAGE_LOADERS).map(([name, loader]) => [name, lazy(loadPage(loader))])
 );
 
 /**

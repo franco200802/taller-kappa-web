@@ -48,13 +48,13 @@ Elegir, en este orden, las que existan en cada directorio:
 ## Descripción corta (hasta ~160 caracteres)
 
 ```
-Fábrica de muebles de hierro y cuero en San Martín, Buenos Aires. Sillones BKF, bancos BKF y bases de mesa a medida. Envíos a todo el país.
+Fábrica de muebles de hierro y cuero en San Martín, Buenos Aires. Sillones BKF, bancos BKF, bases de mesa y estructuras por encargo. Envíos a todo el país.
 ```
 
 ## Descripción larga (~420 caracteres)
 
 ```
-Taller Kappa S.R.L. es una fábrica de muebles de hierro y cuero en San Martín, provincia de Buenos Aires. Fabricamos sillones BKF, bancos BKF y bases de mesa para particulares, empresas y locales gastronómicos, con medidas y colores a pedido. Vendemos directo de fábrica y enviamos a todo el país. Showroom y retiro en el taller con turno previo, de lunes a viernes de 9 a 18 hs. Cotización por WhatsApp.
+Taller Kappa S.R.L. es una fábrica de muebles de hierro y cuero en San Martín, provincia de Buenos Aires. Fabricamos sillones BKF, bancos BKF y bases de mesa para particulares, empresas y locales gastronómicos, y estructuras de hierro por encargo. Vendemos directo de fábrica y enviamos a todo el país. Showroom y retiro en el taller con turno previo, de lunes a viernes de 9 a 18 hs. Cotización por WhatsApp.
 ```
 
 ## Productos / servicios (si el directorio tiene lista)

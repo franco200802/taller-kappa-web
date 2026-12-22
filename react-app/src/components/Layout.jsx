@@ -6,8 +6,9 @@ import { initGA, trackAiReferral, trackClicks, trackPageview } from '../lib/anal
 import Navbar from './Navbar';
 import Footer from './Footer';
 import CartDrawer from './CartDrawer';
+import PageErrorBoundary from './PageErrorBoundary';
 import Toast from './Toast';
-import { whatsappUrlFor } from '../data/contact';
+import { GENERAL_MESSAGE, whatsappUrlFor } from '../data/contact';
 import { priceQuestion, productByPath } from '../data/products';
 import { siteNodes } from '../lib/schema';
 import { rememberOrigin } from '../lib/origin';
@@ -21,7 +22,7 @@ const productNameForPath = (pathname) => productByPath(pathname)?.name ?? null;
  */
 const floatWaUrl = (pathname) => {
   const product = productByPath(pathname);
-  return whatsappUrlFor(product ? priceQuestion(product) : 'Hola, quiero hacer una consulta.', pathname);
+  return whatsappUrlFor(product ? priceQuestion(product) : GENERAL_MESSAGE, pathname);
 };
 
 // Empresa + marca + sitio como un solo grafo enlazado por @id (ver lib/schema.js).
@@ -90,18 +91,21 @@ export default function Layout() {
             marcadores <!--$--> del HTML estático coinciden al hidratar.
             Con el boundary solo en el cliente, React descartaba todo el
             HTML prerenderizado (errores #418/#423) en cada página. */}
-        <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
-          <Outlet />
-          <FloatWaSentinel onChange={setWaHidden} />
-        </Suspense>
+        <PageErrorBoundary path={pathname}>
+          <Suspense fallback={<div style={{ minHeight: '60vh' }} />}>
+            <Outlet />
+            <FloatWaSentinel onChange={setWaHidden} />
+          </Suspense>
+        </PageErrorBoundary>
+        {/* Dentro de <main>: los lectores de pantalla llegan a él navegando por zonas. */}
+        <a href={floatWaUrl(pathname)} className={`float-wa${waHidden ? ' is-hidden' : ''}`} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"
+          data-cta="float_button">
+          <Icon name="whatsapp" />
+        </a>
       </main>
       <Footer />
       <CartDrawer />
       <Toast />
-      <a href={floatWaUrl(pathname)} className={`float-wa${waHidden ? ' is-hidden' : ''}`} target="_blank" rel="noopener noreferrer" aria-label="Consultar por WhatsApp"
-        data-cta="float_button">
-        <Icon name="whatsapp" />
-      </a>
     </div>
   );
 }

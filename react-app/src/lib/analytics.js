@@ -126,12 +126,14 @@ export function trackAiReferral() {
  * eventos del historial del navegador" (medición mejorada): si no, cada navegación interna cuenta dos page_view
  * (verificado el 25/11/2026). Se mantiene el manual porque gtag.js se descarga tarde (loadGtagLater) y la primera
  * navegación, si ocurre antes de que cargue, la medición automática no la ve; este queda en la cola.
+ * `page_location` lleva los parámetros de la URL (utm_*, gclid…): GA4 saca de ahí la campaña de la sesión, y este es
+ * el primer evento que recibe. Hasta el 22/12/2026 salían recortados.
  */
 export function trackPageview(path) {
   if (typeof window === 'undefined' || !window.gtag) return;
   window.gtag('event', 'page_view', {
     page_path: path,
-    page_location: `${window.location.origin}${path}`,
+    page_location: `${window.location.origin}${path}${window.location.search}`,
     page_title: document.title,
   });
 }
@@ -185,13 +187,19 @@ export function trackClicks(productNameForPath) {
     const href = a.getAttribute('href');
     const page_path = window.location.pathname;
     const location = ctaLocation(a);
+    const repeated = e.detail > 1; // segundo clic de un doble clic: abre lo mismo, no es otra acción
     if (href.startsWith('https://wa.me/')) {
       // El mensaje sale con la línea «Llegué desde: …» (lib/origin.js): se completa recién al hacer clic, así el
       // HTML prerenderizado no cambia.
       const withSource = withOrigin(href);
       if (withSource !== href) a.setAttribute('href', withSource);
+      if (repeated) return;
+      // Mismo mensaje que ya se contó al enviar el formulario (la persona usa el enlace porque WhatsApp no se abrió).
+      if (a.dataset.retry !== undefined) { trackEvent('whatsapp_retry', { location, page_path }); return; }
       const item_name = a.closest('[data-item]')?.dataset.item ?? productNameForPath(page_path) ?? undefined;
       trackEvent('whatsapp_click', { location, page_path, item_name });
+    } else if (repeated) {
+      // Ídem para email, teléfono, reseñas y fichas.
     } else if (href.startsWith('https://search.google.com/local/writereview')) {
       // Reseñas de Google: pesan en el ranking local, así que se mide quién va a dejar una desde el sitio.
       trackEvent('review_click', { location, page_path });

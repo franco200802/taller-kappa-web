@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, useCallback, us
 import { QUOTE_KINDS } from '../data/contact';
 import { trackEvent } from '../lib/analytics';
 import { isFirebaseConfigured, loadFireDB } from '../lib/firebaseConfig';
+import { MAX_QTY, itemKey, restoreCart } from '../lib/cart';
 import { LIMITS, presupuestoDoc, presupuestoKey, quoteMessage as buildQuoteMessage } from '../lib/leads';
 
 const CartContext = createContext(null);
@@ -28,8 +29,8 @@ export function CartProvider({ children }) {
 
   useEffect(() => {
     try {
-      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
-      if (Array.isArray(saved) && saved.length) setCart(saved);
+      const saved = restoreCart(JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]'));
+      if (saved.length) setCart(saved);
       const savedQuote = JSON.parse(sessionStorage.getItem(QUOTE_KEY) || 'null');
       if (savedQuote && typeof savedQuote === 'object') {
         setQuote({
@@ -68,12 +69,11 @@ export function CartProvider({ children }) {
   const openQuote = useCallback(() => { hideToast(); setIsOpen(true); }, [hideToast]);
 
   const addToCart = useCallback((product, color = 'Negro Mate') => {
-    const pid = product.id || product._id;
-    const key = `${pid}-${color}`;
+    const key = itemKey(product, color);
     setCart((prev) => {
       const existing = prev.find((i) => i.key === key);
       if (existing) {
-        return prev.map((i) => (i.key === key ? { ...i, qty: i.qty + 1 } : i));
+        return prev.map((i) => (i.key === key ? { ...i, qty: Math.min(MAX_QTY, i.qty + 1) } : i));
       }
       return [...prev, { key, product, color, qty: 1 }];
     });
@@ -84,9 +84,10 @@ export function CartProvider({ children }) {
     trackEvent('add_to_cart', { item_name: product.name, color, page_path: window.location.pathname });
   }, [showToast, openQuote]);
 
-  const changeQty = useCallback((key, delta) => {
+  // Con 0 el producto sale de la lista.
+  const setQty = useCallback((key, qty) => {
     setCart((prev) => prev
-      .map((i) => (i.key === key ? { ...i, qty: i.qty + delta } : i))
+      .map((i) => (i.key === key ? { ...i, qty: Math.min(MAX_QTY, qty) } : i))
       .filter((i) => i.qty > 0));
   }, []);
 
@@ -120,8 +121,8 @@ export function CartProvider({ children }) {
   const value = useMemo(() => ({
     cart, totalItems, isOpen, toast, addedCount,
     quote, setQuote,
-    setIsOpen, addToCart, changeQty, removeItem, showToast, hideToast, quoteMessage, saveQuote,
-  }), [cart, totalItems, isOpen, toast, addedCount, quote, addToCart, changeQty, removeItem, showToast, hideToast, quoteMessage, saveQuote]);
+    setIsOpen, addToCart, setQty, removeItem, showToast, hideToast, quoteMessage, saveQuote,
+  }), [cart, totalItems, isOpen, toast, addedCount, quote, addToCart, setQty, removeItem, showToast, hideToast, quoteMessage, saveQuote]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Icon from '../components/Icon';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
@@ -7,7 +7,7 @@ import PageHero from '../components/PageHero';
 import { trackEvent } from '../lib/analytics';
 import { withOrigin } from '../lib/origin';
 import { isFirebaseConfigured, loadFireDB } from '../lib/firebaseConfig';
-import { whatsappUrl, WHATSAPP_DISPLAY, CONTACT_EMAIL } from '../data/contact';
+import { CONTACT_EMAIL, GENERAL_MESSAGE, WHATSAPP_DISPLAY, whatsappUrlFor } from '../data/contact';
 import { BUSINESS, addressLine, googleProfileUrl, googleReviewUrl } from '../data/business';
 import { ORG_ID } from '../lib/schema';
 
@@ -15,6 +15,7 @@ export default function Contacto() {
   const { showToast } = useCart();
   const [form, setForm] = useState({ name: '', interest: '', zone: '', message: '' });
   const [retryLink, setRetryLink] = useState('');
+  const lastSubmit = useRef(-Infinity);
 
   const updateField = (field, value) => {
     setForm((previous) => ({ ...previous, [field]: value }));
@@ -27,14 +28,17 @@ export default function Contacto() {
       showToast('Por favor completá nombre y mensaje.');
       return;
     }
+    // Un doble clic en el botón es una sola consulta: ni se abre ni se cuenta dos veces.
+    if (e.timeStamp - lastSubmit.current < 1000) return;
+    lastSubmit.current = e.timeStamp;
     // WhatsApp se abre ANTES de cualquier await: Safari/iOS bloquea
     // window.open si no ocurre dentro del mismo gesto del usuario, y con
     // Firestore sin configurar (o sin red) el await podía colgarse y el
     // botón "no hacía nada".
-    trackEvent('whatsapp_click', { location: 'contacto_form', interest: form.interest || '(sin especificar)' });
+    trackEvent('whatsapp_click', { location: 'contacto_form', page_path: window.location.pathname, interest: form.interest || '(sin especificar)' });
     const interestLine = form.interest ? `\nMe interesa: ${form.interest}` : '';
     const zoneLine = form.zone.trim() ? `\nZona de entrega: ${form.zone.trim()}` : '';
-    const link = withOrigin(whatsappUrl(`Hola, soy ${form.name.trim()}.${interestLine}${zoneLine}\n\n${form.message.trim()}`));
+    const link = withOrigin(whatsappUrlFor(`Hola, soy ${form.name.trim()}.${interestLine}${zoneLine}\n\n${form.message.trim()}\n`, '/contacto'));
     setRetryLink(link);
     window.open(link, '_blank', 'noopener,noreferrer');
 
@@ -69,7 +73,7 @@ export default function Contacto() {
         {/* Atajos arriba: en el celular el formulario terminaba abajo de la primera pantalla y los datos de contacto,
             después del formulario. */}
         <div className="page-hero-actions" data-cta="contacto_hero">
-          <a href={whatsappUrl('Hola, quiero hacer una consulta.')} target="_blank" rel="noopener noreferrer" className="btn-main btn-wa">
+          <a href={whatsappUrlFor(GENERAL_MESSAGE, '/contacto')} target="_blank" rel="noopener noreferrer" className="btn-main btn-wa">
             <Icon name="whatsapp" /> Escribir por WhatsApp
           </a>
           <a href={`tel:${BUSINESS.phone}`} className="btn-outline">Llamar al {WHATSAPP_DISPLAY}</a>
@@ -105,7 +109,7 @@ export default function Contacto() {
           <div className="form-submit">
             <button type="submit" className="btn-main" aria-describedby="contact-whatsapp-next"><Icon name="whatsapp" /> Abrir WhatsApp</button>
             {retryLink && (
-              <a className="btn-outline" href={retryLink} target="_blank" rel="noopener noreferrer" data-cta="contacto_form_enlace">
+              <a className="btn-outline" href={retryLink} target="_blank" rel="noopener noreferrer" data-cta="contacto_form_enlace" data-retry>
                 Usar el enlace directo de WhatsApp
               </a>
             )}
@@ -117,7 +121,7 @@ export default function Contacto() {
           <h2 className="contact-aside-title">Cómo contactar a {BUSINESS.name}</h2>
           <address className="contact-info">
             <p><Icon name="map-marker-alt" /> {addressLine()}</p>
-            <p><Icon name="whatsapp" /> <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></p>
+            <p><Icon name="whatsapp" /> <a href={whatsappUrlFor(GENERAL_MESSAGE, '/contacto')} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></p>
             <p><Icon name="envelope" /> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
             <p><Icon name="clock" /> Atención: {BUSINESS.hours.label}.</p>
             <p><Icon name="map-marker-alt" /> <a href={BUSINESS.mapUrl} target="_blank" rel="noopener noreferrer">Cómo llegar en Google Maps</a></p>
@@ -127,7 +131,7 @@ export default function Contacto() {
           <h3>Showroom y retiro</h3>
           <p>{BUSINESS.showroom.text}</p>
           <p>
-            <a href={whatsappUrl('Hola, quiero pedir un turno para visitar el showroom.')} target="_blank" rel="noopener noreferrer">
+            <a href={whatsappUrlFor('Hola, quiero pedir un turno para visitar el showroom.\nQué quiero ver: \nDía y horario que me quedan bien: ', '/contacto')} target="_blank" rel="noopener noreferrer" data-cta="contacto_turno">
               Pedir turno por WhatsApp
             </a>{' '}
             o por teléfono al <a href={`tel:${BUSINESS.phone}`}>{WHATSAPP_DISPLAY}</a>.
@@ -135,7 +139,7 @@ export default function Contacto() {
           <p>{BUSINESS.pickup.text}</p>
           <p>
             Taller Kappa vende por cotización: indicá el producto, la cantidad, el color y la zona de entrega. Antes de escribir,
-            podés ver las <Link to="/envios/">zonas y tiempos de envío</Link> y la <Link to="/garantia/">garantía</Link>, o conocer a la empresa en <Link to="/nosotros/">quiénes somos</Link>.
+            podés ver las <Link to="/envios/">zonas de envío</Link> y los <Link to="/garantia/">cuidados de los muebles</Link>, o conocer a la empresa en <Link to="/nosotros/">quiénes somos</Link>.
           </p>
           <p>
             ¿Buscás un producto en particular? Mirá el <Link to="/catalogo/">catálogo de sillones, bancos y bases de mesa</Link> o

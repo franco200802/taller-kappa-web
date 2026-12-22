@@ -10,24 +10,21 @@
  * el MutationObserver lo vuelve a traducir; al volver a español se restauran los originales.
  */
 
-const ATTRS = ['alt', 'aria-label', 'title', 'placeholder'];
+const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-label'];
 const META_SELECTOR = 'meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]';
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
 
-// Los modelos 3D agregan al presupuesto el producto con sus opciones, separadas por coma: "Negro Mate, cuero marrón"
-// (sillón y banco) o "Negro Mate, Mesa (73 cm), columna de 77 mm" (base). Son decenas de combinaciones: cada parte se
-// traduce por separado (las fijas, como "Negro Mate" o "Mesa (73 cm)", están en en.js).
+// Los modelos 3D del sillón y del banco agregan al presupuesto el producto con sus opciones, separadas por coma: "Negro
+// Mate, cuero marrón". Son quince combinaciones: cada parte se traduce por separado (los acabados están en en.js).
 const LEATHER_EN = { 'marrón': 'brown', natural: 'natural', negro: 'black' };
 const trColorPart = (tr, part) => {
   const leather = part.match(/^cuero (marrón|natural|negro)$/);
   if (leather) return `${LEATHER_EN[leather[1]]} leather`;
-  const column = part.match(/^columna de (\d+) mm$/);
-  if (column) return `${column[1]} mm column`;
   return tr(part);
 };
 const trColor = (tr, c) => c.split(', ').map((part) => trColorPart(tr, part)).join(', ');
-// El color solo (como sale en el presupuesto): acabado + cuero, o acabado + altura + columna.
-const COLOR_WITH_OPTIONS = /^([^,]+, (?:cuero (?:marrón|natural|negro)|(?:Mesa|Barra) \(\d+ cm\), columna de \d+ mm))$/;
+// El color solo (como sale en el presupuesto): acabado + cuero.
+const COLOR_WITH_OPTIONS = /^([^,]+, cuero (?:marrón|natural|negro))$/;
 
 /** Reglas para textos con datos variables (nombre de producto, color…) que no pueden ir en el diccionario. */
 const RULES = [
@@ -36,13 +33,15 @@ const RULES = [
   [/^(.+): (.+) \(render 3D\)$/, (tr, n, v) => `${tr(n)}: ${trColor(tr, v)} (3D render)`],
   [/^"(.+)" \((.+)\) agregado al presupuesto$/, (tr, n, c) => `"${tr(n)}" (${trColor(tr, c)}) added to your quote`],
   [COLOR_WITH_OPTIONS, (tr, text) => trColor(tr, text)],
-  [/^(.+) · Altura y diámetro de columna a definir$/, (tr, finish) => `${tr(finish)} · Height and column diameter to be confirmed`],
+  [/^(.+) · Altura y tapa a definir$/, (tr, finish) => `${tr(finish)} · Height and tabletop to be confirmed`],
+  [/^Cantidad: (.+)$/, (tr, n) => `Quantity: ${tr(n)}`],
+  [/^Cantidad de (.+)$/, (tr, n) => `Quantity of ${tr(n)}`],
   [/^Quitar una unidad de (.+)$/, (tr, n) => `Remove one unit of ${tr(n)}`],
   [/^Agregar una unidad de (.+)$/, (tr, n) => `Add one unit of ${tr(n)}`],
   [/^Eliminar (.+)$/, (tr, n) => `Remove ${tr(n)}`],
   [/^Ficha de (.+)$/, (tr, n) => `${tr(n)} data sheet`],
-  [/^Vista rápida: (.+)$/, (tr, n) => `Quick view: ${tr(n)}`],
-  [/^Ver ficha de (.+)$/, (tr, n) => `See data sheet for ${tr(n)}`],
+  [/^(Vista rápida(?: en 3D)?): (.+)$/, (tr, label, n) => `${tr(label)}: ${tr(n)}`],
+  [/^Ver ficha de (.+)$/, (tr, n) => `View details for ${tr(n)}`],
   [/^Agregar en (.+)$/, (tr, n) => `Add in ${tr(n)}`],
   // Contador del presupuesto ("3 unidades").
   [/^(\d+) unidad(es)?$/, (tr, n) => `${n} ${n === '1' ? 'unit' : 'units'}`],
