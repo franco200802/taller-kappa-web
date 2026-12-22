@@ -22,3 +22,9 @@ const UNCONFIRMED = {
 for (const [claim, re] of Object.entries(UNCONFIRMED)) {
   test(`sin confirmar, no se publica: ${claim}`, () => assert.deepEqual(filesWith(re), []));
 }
+
+test('no se publican logos de clientes', () => {
+  const logo = /(ypf|mcdonald|bur(ger|guer)|shell|sandro)[\w-]*\.(png|jpe?g|webp|avif|svg)/i;
+  assert.deepEqual(filesWith(logo), []);
+  assert.deepEqual(readdirSync(new URL('../../public/', import.meta.url), { recursive: true }).filter((f) => logo.test(f)), []);
+});

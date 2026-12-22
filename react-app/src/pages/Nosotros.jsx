@@ -9,6 +9,7 @@ import { PRODUCTS, productHref } from '../data/products';
 import { BUSINESS, addressLine } from '../data/business';
 import { CONTACT_EMAIL, whatsappUrl } from '../data/contact';
 import { ORG_ID } from '../lib/schema';
+import ClientsStrip from '../components/ClientsStrip';
 import Testimonials from '../components/Testimonials';
 
 const WHY = [
@@ -138,16 +139,7 @@ export default function Nosotros() {
         </div>
       </section>
 
-      <section className="clients-section section-fade" aria-label="Empresas que confían en nosotros">
-        <p className="clients-label">Equipamos locales de estas marcas</p>
-        <div className="clients-logos">
-          <img src="/images/sandrologo.png" alt="Sandro Paris" width={211} height={63} loading="lazy" className="logo-wide" />
-          <img src="/images/logoypf.png" alt="YPF Full" width={213} height={60} loading="lazy" className="logo-wide" />
-          <img src="/images/mcdonaldslogo.png" alt="McDonald's" width={246} height={205} loading="lazy" />
-          <Picture src="/images/burguerlogo.png" alt="Burger King" width={215} height={234} loading="lazy" />
-          <img src="/images/shelllogo.png" alt="Shell" width={245} height={206} loading="lazy" />
-        </div>
-      </section>
+      <ClientsStrip />
 
       {/* Testimonios: el componente compartido con la home y las fichas. El enlace a la reseña sigue midiéndose como
           location "nosotros_review". */}

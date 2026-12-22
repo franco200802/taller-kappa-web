@@ -433,7 +433,7 @@ html.menu-open { overflow: hidden; }
     .home-hero h1 { font-size: clamp(3rem, 6vw, 5.25rem); }
 }
 
-/* Franja de clientes: logos en gris, alineados a la columna, entre dos trazos finos. */
+/* Franja de clientes: los nombres en la serif, alineados a la columna, entre dos trazos finos (sin logos: ver ClientsStrip.jsx). */
 .clients-strip {
     border-block: 1px solid var(--linea);
     padding: 26px var(--pad-x);
@@ -443,7 +443,10 @@ html.menu-open { overflow: hidden; }
     display: flex; align-items: center; gap: 20px 48px; flex-wrap: wrap;
 }
 .clients-strip p { color: var(--grafito); font-size: var(--t-sm); margin-right: auto; max-width: 24ch; }
-.clients-strip-logos { flex: 1 1 520px; justify-content: space-between; }
+.clients-strip-names {
+    flex: 1 1 520px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 28px;
+    list-style: none; font-family: var(--serif); font-size: clamp(1.4rem, 2vw, 1.75rem); line-height: 1.15;
+}
 
 /* Productos destacados en la home: lámina (foto sobre lino), rótulo, nombre en la serif y para qué sirve. */
 .home-products { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 28px; list-style: none; }
@@ -991,18 +994,6 @@ footer a:hover { color: var(--blanco); }
 .number-label { color: var(--grafito); font-size: var(--t-sm); margin-top: 6px; }
 @media (max-width: 760px) { .numbers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-.clients-section { padding: 48px var(--pad-x); }
-.clients-label { max-width: var(--max); margin: 0 auto 20px; color: var(--grafito); }
-.clients-logos, .clients-strip-logos {
-    max-width: var(--max); margin: 0 auto;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 24px 48px;
-}
-/* En color: en gris el amarillo de McDonald's quedaba casi invisible y el Burger King y Shell, lavados. Los PNG tienen
-   fondo blanco: multiply lo funde con el papel. */
-.clients-logos img, .clients-strip-logos img { height: 40px; width: auto; object-fit: contain; mix-blend-mode: multiply; }
-/* Logos tipo palabra (YPF, Sandro): más bajos para igualar el peso visual de los logos cuadrados */
-.clients-logos img.logo-wide, .clients-strip-logos img.logo-wide { height: 24px; }
-
 /* Testimonios: sección 25 (componente Testimonials.jsx, compartido con la home y las fichas). */
 
 .gallery-section { padding: var(--sec) var(--pad-x); }
@@ -1041,12 +1032,11 @@ footer a:hover { color: var(--blanco); }
 /* ---------- 15. Proyectos ---------- */
 .projects-grid { display: grid; gap: 0; margin-top: 16px; }
 .project-card {
-    display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px;
+    display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px;
     padding: 32px 0; border-top: 1px solid var(--linea);
 }
 .project-card:last-child { border-bottom: 1px solid var(--linea); }
-.project-card-img { background: var(--blanco); border-radius: var(--r); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
-.project-card-img img { max-height: 80px; width: auto; object-fit: contain; }
+.project-card h3 { font-family: var(--serif); font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
 .project-card-body { display: flex; flex-direction: column; gap: 10px; }
 .project-tag { color: var(--grafito); font-size: var(--t-sm); }
 .project-tag i { margin-right: 4px; }
@@ -1055,9 +1045,7 @@ footer a:hover { color: var(--blanco); }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 8px; }
 .project-actions a:not(.btn-outline) { font-size: var(--t-sm); }
 @media (max-width: 640px) {
-    .project-card { grid-template-columns: 1fr; gap: 16px; }
-    .project-card-img { aspect-ratio: auto; justify-content: flex-start; background: none; padding: 0; }
-    .project-card-img img { max-height: 48px; }
+    .project-card { grid-template-columns: 1fr; gap: 12px; }
 }
 
 /* ---------- 16. Envíos ---------- */

@@ -716,7 +716,9 @@ Punto de partida: el 6 % de los usuarios escribe y la mayoría de las consultas 
 - **Cotizador** en `/mobiliario-comercial/` (`B2BQuote.jsx`): cantidades, rubro, zona y pedido a medida; el mensaje lo arma
   `b2bQuoteMessage()` (`data/contact.js`). Sin datos, lleva la plantilla `B2B_QUOTE_MESSAGE`. No guarda nada. Se mide con
   `whatsapp_click` y `location: mc_cotizador`.
-- **`ClientsStrip.jsx`**: la franja de logos, compartida por la home y mobiliario comercial.
+- **`ClientsStrip.jsx`**: la franja de clientes, compartida por la home, mobiliario comercial y Nosotros. **Muestra los nombres, no los
+  logos** (decisión del dueño, 22/12/2026), igual que `/proyectos/`. Los archivos quedaron en `react-app/assets-src/logos-clientes/`, que no
+  se publica. No volver a mostrarlos sin su OK.
 - **Fichas**: «Consultar precio» (WhatsApp, verde) es la acción principal y «Agregar al presupuesto», la secundaria, también
   en la barra fija. `priceQuestion(p, variant)` nombra la combinación si la persona la eligió y pide cantidad y zona.
 - **Home**: la salida para empresas es una tarjeta tocable, en el celular justo después de los botones.
@@ -728,6 +730,9 @@ Punto de partida: el 6 % de los usuarios escribe y la mayoría de las consultas 
   6 (redirecciones abiertas y SSR con datos externos) que piden pasar a la 7: el sitio solo usa rutas fijas, va aparte.
 - **Sin promesas de plazo ni de exterior** (decisión del dueño, 22/12/2026): no decir «en el día» ni «resistente a intemperie».
   Tampoco publicar medida o peso máximo de tapa de la Base Flat: no están confirmados (en vez de «admite tapas grandes»: «Consultanos por la medida y el peso de tu tapa»).
+- **Sin afirmar resistencia al uso intensivo** (decisión del dueño, 22/12/2026), tampoco con otras palabras: «soportan el uso…», «indeformable
+  ante…», «24/7», «resiste rayos UV». Sí se puede decir para qué se usa (residencial, gastronómico) y de qué está hecho. Lo controla
+  `tests/unit/claims.test.mjs`, junto con los plazos, la intemperie, las tapas grandes y los logos.
 - **Revisión pre-release, rollback y riesgos**: `docs/pre-release-ventas-dic-2026.md`.
 - **Qué comparar**: `whatsapp_click` por `location` (`mc_hero`, `mc_cotizador`, `ficha_barra`, `sillon-bkf_actions`) contra los
   15 clics de 13 personas del 18/11 al 15/12. Con ~250 sesiones por mes, mirar al menos 4 semanas.
@@ -778,7 +783,8 @@ la IA cita tal cual: los testimonios de `Nosotros.jsx` (no se marcan como
 McDonald's, Burger King, Shell Select, Sandro Paris), "más de 15 años",
 "1938/MoMA", los plazos de fabricación (5 a 10 días hábiles) y que el Banco BKF
 lleva asiento de cuero. Si alguna deja de ser cierta, hay que corregirla en
-todas las páginas que la repiten.
+todas las páginas que la repiten. **Cambió el 22/12/2026:** la resistencia al uso
+intensivo que decían los proyectos y los logos salieron del sitio (§5r).
 
 Sigue abierto: si se venden tapas de mesa (hoy el catálogo solo tiene la base y
 `CATEGORIES.mesas.difference` lo dice así) y los datos que el sitio no publica

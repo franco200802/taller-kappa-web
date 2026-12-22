@@ -5,8 +5,7 @@ import { B2B_QUOTE_MESSAGE, whatsappUrlFor } from '../data/contact';
 
 /**
  * Bloque para empresas: qué se fabricó para cada cliente (data/projects.js) y la salida para cotizar. Es la versión
- * corta de /proyectos/ (allá está el detalle). Los logos ya están en la franja de arriba de la home: acá va el texto,
- * para no repetirlos.
+ * corta de /proyectos/ (allá está el detalle).
  */
 export default function ClientCases({ path, id = 'empresas' }) {
   return (

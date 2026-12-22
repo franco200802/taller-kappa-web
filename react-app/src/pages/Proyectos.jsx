@@ -45,11 +45,8 @@ export default function Proyectos() {
         <div className="projects-grid">
           {PROJECTS.map((p) => (
             <article className="project-card" key={p.brand}>
-              <div className="project-card-img">
-                <img src={p.logo} alt={p.alt} width={p.w} height={p.h} loading="lazy" />
-              </div>
+              <h3>{p.brand}</h3>
               <div className="project-card-body">
-                <h3>{p.brand}</h3>
                 <p className="project-tag"><Icon name="map-marker-alt" /> {p.where}</p>
                 <p>{p.desc}</p>
                 <ul className="project-specs">

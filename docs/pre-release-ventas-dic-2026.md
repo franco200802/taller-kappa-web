@@ -18,11 +18,15 @@
 |---|---|---|
 | Home, primera pantalla | Cotizamos por WhatsApp en el día. | Cotizamos por WhatsApp. |
 | Fichas, debajo de «Precio a consultar» | Te lo pasamos por WhatsApp en el día, según acabado, cantidad y zona de entrega | Te lo pasamos por WhatsApp según acabado, cantidad y zona de entrega |
-| Proyectos, Shell Select | Resistente a intemperie | Resistente al uso intensivo (ya lo decía la descripción del caso) |
+| Proyectos, Shell Select | Resistente a intemperie | Se saca |
 | Base de Mesa Flat: ficha, catálogo, categoría mesas, preguntas y 3D (7 textos y su traducción al inglés) | Admite tapas grandes / Apta tapas grandes | Consultanos por la medida y el peso de tu tapa |
+| Proyectos, home, Nosotros, catálogo, mobiliario comercial y fichas | «Resistente al uso intensivo» y equivalentes: «soportan el uso gastronómico intensivo sin deformarse», «indeformable ante el uso intensivo», «24/7» | Se saca. Quedan el uso (residencial, gastronómico) y los materiales |
+| Catálogo, pintura epoxi | Resiste humedad, rayones y rayos UV | Para interiores o bajo techo |
+| Ficha del sillón | Nuestros sillones equipan locales de YPF, McDonald's… | Nuestros muebles equipan locales de YPF, McDonald's… |
+| Home, Nosotros, Proyectos y mobiliario comercial | Logos de clientes | Los nombres. Los archivos pasan a `react-app/assets-src/logos-clientes/`, que no se publica |
 
-Los cuatro textos venían de antes y **siguen publicados** hasta que se mergee. No volver a prometer un plazo de respuesta ni
-resistencia exterior sin confirmación. La recomendación de uso bajo techo de la ficha del sillón y `/garantia/` no cambió.
+Todo venía de antes y **sigue publicado** hasta que se mergee (salvo los logos en mobiliario comercial, que eran nuevos de esta rama).
+No volver a prometer un plazo de respuesta ni resistencia sin confirmación: lo controla `tests/unit/claims.test.mjs`. La recomendación de uso bajo techo de la ficha del sillón y `/garantia/` no cambió.
 
 ## 3. React Router: se planifica, no bloquea
 
@@ -63,7 +67,7 @@ jobs». Vuelve a publicar `27c8d11`, que tiene el mismo código del sitio que `3
 permite repetirla hasta 30 días después: vence cerca del 17/1/2027. Después hacer igual el revert: si no, el próximo deploy
 vuelve a publicar los cambios.
 
-- No hay datos que restaurar: el cambio no toca base de datos, dominio, Cloudflare ni imágenes.
+- No hay datos que restaurar: el cambio no toca base de datos, dominio ni Cloudflare. Los logos cambian de carpeta y el revert los devuelve.
 - Para volver a publicar después de un revert hay que revertir el revert; mergear la misma rama de nuevo no trae los cambios.
 - **Cuándo usarlo:** un botón de WhatsApp que no abre, una página en blanco o errores de consola. Una baja de consultas de pocos
   días no alcanza: son unos 15 clics por mes.
@@ -72,11 +76,11 @@ vuelve a publicar los cambios.
 
 | Riesgo | Nivel | Qué hacer |
 |---|---|---|
-| «Admite tapas grandes», que ya no está en esta rama, sigue en los guiones y textos de Instagram V2 y R05 | Medio | Revisarlos antes de publicar esos Reels |
+| Los Reels originales R05 y V2 no siguen estos criterios; R05, V2, R06 y E2 muestran logos de clientes | Medio | No publicarlos así. De R05 y V2 hay versiones corregidas, sin publicar, fuera del repositorio |
 | «Entrega en plazos ajustados» (McDonald's) y «Reposición rápida» (Burger King) en Proyectos | Bajo | Confirmados en general el 1/10/2026; revisar si se quieren mantener |
 | El envío real de WhatsApp no se puede probar desde el navegador automático | Medio | Paso 3 de «Cómo publicar». El número es el mismo que en producción |
 | Las pruebas no corren solas en GitHub y `main` no está protegida: un merge con errores se publica igual | Medio | Sumar las pruebas al workflow en un PR aparte |
-| `/mobiliario-comercial/` tarda medio segundo más en mostrar el contenido principal en el celular (LCP de laboratorio: 2,5 s en `main`, 3,0 s en la rama; tres corridas intercaladas de cada una; rendimiento 90-97 contra 81-92). Son los logos y las fotos del cotizador (52 KiB). Se probó `content-visibility` y no cambió nada, así que no se dejó | Bajo | No bloquea. Si molesta, cargar esas fotos recién al acercarse, como hace `VariantWall` |
+| `/mobiliario-comercial/` muestra el contenido principal en 2,6 s en el celular (LCP de laboratorio, tres corridas, rendimiento 95-96). Con los logos eran 3,0 s; en `main`, medido en otra tanda, 2,5 s | Bajo | Nada: la diferencia que queda son las fotos del cotizador. Si molesta, cargarlas recién al acercarse, como hace `VariantWall` |
 | 24 de los 73 enlaces de WhatsApp (pie, contacto, envíos, garantía, guía BKF) no llevan la página de origen en el mensaje, y 17 de ellos tampoco un texto escrito. Abren bien y están igual en producción | Bajo | Mejora de medición, PR aparte |
 | Avisos de accesibilidad que ya están en producción: la tarjeta del catálogo no incluye su texto visible en la etiqueta, y el WhatsApp flotante está fuera de las regiones de la página | Bajo | PR aparte |
 | El efecto en ventas no está medido | — | Comparar `whatsapp_click` por `location` a las 4 semanas |
