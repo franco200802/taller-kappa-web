@@ -61,22 +61,20 @@ El panel del perfil dice que **605 personas lo vieron el mes pasado**.
 
 ### 3. Textos para los servicios personalizados
 
-Solo datos que el sitio ya publica (descripciones de hasta 300 caracteres):
+Solo datos que el sitio publica (hasta 300 caracteres). **Textos nuevos del 22/12/2026**, para que el perfil diga lo mismo
+que el sitio: hay que reemplazar los cargados el 25/11/2026. Requiere el OK del dueño.
 
-- **Bases de mesa para bares y restaurantes:** Base de Mesa Flat de chapa de
-  10 mm con columna de 77 o 101 mm, en altura de mesa (73 cm) o de barra (105 cm).
-  Se cotiza por cantidad. *(Sin "con factura A o B" desde el 25/11/2026. Cargado sin la frase "Las entregamos
-  para las tiendas YPF Full" hasta que confirmes que se puede nombrar al cliente.)*
+- **Bases de mesa para bares y restaurantes:** Base de Mesa Flat, de hierro, con
+  apoyo circular y columna central, en cinco acabados. Se vende la base, sin la tapa, y se cotiza por cantidad.
 - **Estructuras de hierro por encargo:** Hacemos la parte de hierro de sillas,
   sillones, bancos y mesas con las medidas y el acabado del proyecto, para
   mueblerías, fabricantes de muebles y estudios de arquitectura. Se puede pedir
   solo la estructura.
 - **Mobiliario comercial a medida:** Mobiliario de hierro y cuero para locales
-  gastronómicos, estaciones de servicio, comercios y oficinas. Medidas y colores a
-  pedido sin costo adicional. *(Sin "Factura A y B" desde el 25/11/2026.)*
-- **Sillón BKF de cuero:** Estructura de hierro macizo de 12 mm y cuero vacuno
-  curtido al vegetal, 77 x 87 x 102 cm. Estructura con garantía de por vida.
-  Showroom con turno en San Martín.
+  gastronómicos, estaciones de servicio, comercios y oficinas. Por encargo,
+  con las medidas y el acabado de cada proyecto.
+- **Sillón BKF de cuero:** Estructura de hierro y funda de cuero, 77 x 87 x 102 cm. Cinco
+  acabados y tres colores de cuero. Showroom con turno en San Martín.
 
 ## 4. Cambios que necesitan un dato tuyo antes
 

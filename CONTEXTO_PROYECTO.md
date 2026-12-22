@@ -231,7 +231,7 @@ tablas y al JSON-LD. Para una categoría nueva se agrega a `CATEGORIES`.
   asistentes siguen permitidos. Lighthouse da SEO 92 solo por esa línea.
 - **Textos que deben coincidir entre sí** (cambiar uno obliga a revisar los
   otros): plazos de entrega (`/envios/` ↔ FAQ del Sillón BKF ↔ FAQ general),
-  garantía (`/garantia/` ↔ fichas), dirección/horario (`business.js` ↔ footer ↔
+  cuidados (`/garantia/` ↔ FAQ y guía BKF), dirección/horario (`business.js` ↔ footer ↔
   contacto ↔ FAQ).
 
 ## 5c. SEO + GEO fase 2 (1/10/2026) — qué cambió y por qué
@@ -454,10 +454,9 @@ Diagnóstico, matriz priorizada, mediciones antes/después y pendientes en
 
 ## 5k. Productos en 3D (19/11/2026)
 
-Los tres productos están modelados por código y escalados a las medidas de `data/products.js`:
-sillón (77 x 87 x 102 cm), banco (38 x 38 x 45 cm) y Base de Mesa Flat (73/105 cm de alto, columna de
-77/101 mm, chapa de 10 mm). El diámetro del disco de la base **no está publicado**: se estimó desde la
-foto (con la columna de 77 mm como regla) y no se rotula en ningún lado. Se ven en dos lugares: la
+Los tres productos están modelados por código. El sillón usa las medidas publicadas (77 x 87 x 102 cm) y
+muestra sus cotas. El banco y la base son **ilustrativos** (22/12/2026): su `geometry` sirve solo para dibujar, no lleva
+cotas (`labels: () => []`), no va en ningún texto y la leyenda dice «Modelo 3D ilustrativo». Se ven en dos lugares: la
 miniatura "3D" de la galería de cada ficha (`/sillon-bkf/`, `/catalogo/banco-bkf/`,
 `/catalogo/base-de-mesa-flat/`) y el showroom con scroll (§5l).
 
@@ -481,13 +480,12 @@ miniatura "3D" de la galería de cada ficha (`/sillon-bkf/`, `/catalogo/banco-bk
   - banco: acabado (la FAQ de asientos los publica para "sillones y bancos") y cuero negro, marrón o
     natural (confirmado por el dueño el 19/11/2026; publicado en la fila "Tapizado" de su ficha);
   - base: acabado (los mismos 5, a pedido del dueño el 19/11/2026; publicados en la fila "Colores" de su
-    ficha), altura y columna.
+    ficha). La altura y la tapa las dice la persona: el presupuesto agrega «Altura y tapa a definir» (`quoteItemOption`).
 - **Vista rápida del catálogo (`/catalogo/`):** al tocar la foto de un producto se abre el modal en 3D (con
   selector Foto / 3D) y las opciones de `PRODUCT_3D` cambian el modelo en el momento; el visor solo existe con el
   modal abierto (al cerrarlo se libera WebGL). `view_3d` con `location: 'catalogo_modal'`.
 - **Cómo llega al presupuesto:** `addToCart(producto, describe(valores))`, por ejemplo `"Negro Mate, cuero marrón"`
-  o `"Barra (105 cm), columna de 101 mm"`. En inglés, el del cuero se traduce con una regla de
-  `translate.js` (`COLOR_WITH_LEATHER`) y los de la base, con entradas de `en.js`.
+  o `"Cromado"`. En inglés se traduce con reglas de `translate.js`.
 - **Peso cero en la carga:** three.js (~145 kB gzip) es la única dependencia nueva y vive en su propio
   chunk (`product3d-*.js`). Lo descarga `loadProduct3d()` al tocar la miniatura (se adelanta al pasar el
   mouse o enfocarla) o al acercarse al showroom. `chunkSizeWarningLimit` está en 600 kB solo por ese
@@ -516,7 +514,7 @@ Medido en producción con el navegador (porcentaje visible de cada foto y posici
     quedaba un hueco de 120 a 160 px debajo de la foto (1440 a 1536 px); ahora lo que sobra se reparte parejo,
     unos 58 px arriba y abajo en 1440 x 900.
 - **Showroom oscuro:** entra y sale con un degradé (`.bkf-stage-fade--in` y `--out`), puesto afuera de la sección
-  para no cambiar la cuenta del scroll. `fadeTo` es el fondo de lo que sigue (en la home, `var(--blanco)`). El brillo
+  para no cambiar la cuenta del scroll. `fadeFrom` es el fondo de lo que viene antes (en la home, `var(--blanco)`). El brillo
   rojo de abajo termina antes del borde, para que el degradé no lo corte.
 - **Tarjetas de "Lo que fabricamos":** son cuadradas, como las fotos del sillón y el banco; en 4:5 se cortaban las
   puntas. La base (foto vertical) queda justa: entra entera, con poco margen arriba y abajo.
@@ -634,8 +632,7 @@ al tocar el código:
   semanas después del deploy antes de cambiar títulos.
 - **Sin tipo de factura ni envío bonificado** (pedido del dueño, 25/11/2026): el sitio no
   publica "factura A y B" en ningún lado, y el envío dentro de GBA se cotiza siempre según
-  la zona (antes decía bonificado para 3 o más unidades y primera compra). El embalaje
-  bonificado para el interior sigue. No volver a agregarlos sin confirmación del dueño.
+  la zona. Tampoco se habla del embalaje (22/12/2026). No volver a agregarlos sin confirmación del dueño.
 - **Confirmado por el dueño el 25/11/2026**: encargos de mueblerías, fabricantes y estudios
   a partir de plano, boceto o foto; nombrar a YPF Full, McDonald's y Sandro en la ficha de
   la base y en mobiliario comercial.
@@ -670,7 +667,8 @@ saber al tocar el código:
 - **Componentes nuevos**: `LogoMark` (isotipo SVG en barra y pie), `ProductSwatches`
   (puntos de color en tarjetas), `VariantWall` (grilla de 15 combinaciones), `Testimonials`
   y `ClientCases`. Testimonios y proyectos tienen una sola fuente: `data/testimonials.js` y
-  `data/projects.js`. Testimonios **sin estrellas**: nadie calificó con puntaje.
+  `data/projects.js`. Testimonios: se publican solo con la autorización escrita de quien firma; con la lista vacía, la
+  sección no se muestra (§5s). **Sin estrellas**: nadie calificó con puntaje.
 - **Rendimiento de la grilla**: `VariantWall` no pone el `src` de sus imágenes hasta que la
   grilla está a 600 px de la pantalla (IntersectionObserver). Con `loading="lazy"` solo,
   Chrome las bajaba junto con la foto principal y la ficha del sillón caía de 94 a 83-86 en
@@ -729,13 +727,35 @@ Punto de partida: el 6 % de los usuarios escribe y la mayoría de las consultas 
 - **Dependencias**: `websocket-driver` actualizado (`npm audit fix`; no llega al navegador). Quedan avisos de react-router
   6 (redirecciones abiertas y SSR con datos externos) que piden pasar a la 7: el sitio solo usa rutas fijas, va aparte.
 - **Sin promesas de plazo ni de exterior** (decisión del dueño, 22/12/2026): no decir «en el día» ni «resistente a intemperie».
-  Tampoco publicar medida o peso máximo de tapa de la Base Flat: no están confirmados (en vez de «admite tapas grandes»: «Consultanos por la medida y el peso de tu tapa»).
+  De la tapa de la Base Flat se dice: «Consultanos por la medida y el peso de tu tapa».
 - **Sin afirmar resistencia al uso intensivo** (decisión del dueño, 22/12/2026), tampoco con otras palabras: «soportan el uso…», «indeformable
   ante…», «24/7», «resiste rayos UV». Sí se puede decir para qué se usa (residencial, gastronómico) y de qué está hecho. Lo controla
-  `tests/unit/claims.test.mjs`, junto con los plazos, la intemperie, las tapas grandes y los logos.
+  `tests/content-rules.mjs`, junto con el resto de la política de contenido (§5s).
 - **Revisión pre-release, rollback y riesgos**: `docs/pre-release-ventas-dic-2026.md`.
 - **Qué comparar**: `whatsapp_click` por `location` (`mc_hero`, `mc_cotizador`, `ficha_barra`, `sillon-bkf_actions`) contra los
   15 clics de 13 personas del 18/11 al 15/12. Con ~250 sesiones por mes, mirar al menos 4 semanas.
+
+## 5s. Política de contenido y revisión integral (22/12/2026)
+
+- **Qué puede decir el sitio** (decisión del dueño): solo datos vigentes de esta lista. Quién es (Taller Kappa S.R.L., taller propio en
+  San Martín, más de 15 años, showroom con turno, retiro con coordinación, lunes a viernes de 9 a 18); qué hace (sillón y banco
+  BKF y Base de Mesa Flat en hierro, con asiento de cuero en los BKF; estructuras por encargo con plano, boceto o foto; la estructura del BKF
+  sola); medidas del sillón (77 x 87 x 102 cm); cinco acabados y tres cueros; medios de pago; envío cotizado por zona; uso en
+  interiores o bajo techo; y los trabajos para clientes, contados como hechos («fabricó y entregó»), sin decir cómo se usan hoy.
+- **Qué temas no toca**: `tests/content-rules.mjs`, en español y en inglés. Lo revisan `test:unit` (código) y `test:dist` (lo que se
+  publica: HTML, JavaScript, datos estructurados y `llms.txt`). Para volver a publicar uno hace falta la confirmación del
+  dueño y sacarlo de esa lista en el mismo cambio. Un texto nuevo no se deduce de documentos viejos del repo.
+- **`/garantia/`** conserva la URL (enlazada e indexada) y hoy es la guía de cuidados.
+- **`en.js` se sirve al público** aunque nadie abra el inglés: al sacar un texto en español hay que borrar su clave.
+- **Presupuesto** (`lib/cart.js`): de lo guardado en la sesión se toman producto (slug), color y cantidad; el resto sale del
+  catálogo. Cantidad editable, de 1 a 999.
+- **Deploy con visitas adentro** (`lib/loadPage.js`, `PageErrorBoundary.jsx`): cada deploy borra los archivos anteriores. Si una página
+  no baja, se recarga la URL una vez; si sigue sin bajar, queda el HTML prerenderizado o un aviso con WhatsApp. Antes la
+  pantalla quedaba en blanco. Toda página nueva se importa con `loadPage` en `App.jsx`.
+- **WhatsApp**: usar siempre `whatsappUrlFor(texto, ruta)`, para que el mensaje diga qué necesita la persona y desde dónde
+  escribe. `whatsappUrl` solo en `presupuesto_chat` (chat vacío a propósito) y en el presupuesto, que arma su texto.
+- **Home**: los trabajos para locales van antes que el 3D, porque de ahí sale la mayoría de las consultas.
+- **Pruebas**: hoy se corren a mano antes del merge (§7). `docs/propuestas/tests.yml` las haría correr solas en cada PR; falta activarlo.
 
 ## 6. Problemas conocidos / pendientes (a la fecha de este archivo)
 
@@ -776,15 +796,9 @@ Conviene reemplazarlas por fotos reales del taller (mismo nombre de archivo en
 Windows sin ImageMagick se regeneraron con Pillow, mismos parámetros).
 Si se purga Cloudflare, las fotos nuevas se ven al instante.
 
-### 🟢 Confirmado por el dueño (1/10/2026) — afirmaciones del sitio
-El dueño confirmó que son ciertas las afirmaciones que el sitio publica y que
-la IA cita tal cual: los testimonios de `Nosotros.jsx` (no se marcan como
-`Review` en el schema), los clientes y el detalle de `Proyectos.jsx` (YPF,
-McDonald's, Burger King, Shell Select, Sandro Paris), "más de 15 años",
-"1938/MoMA", los plazos de fabricación (5 a 10 días hábiles) y que el Banco BKF
-lleva asiento de cuero. Si alguna deja de ser cierta, hay que corregirla en
-todas las páginas que la repiten. **Cambió el 22/12/2026:** la resistencia al uso
-intensivo que decían los proyectos y los logos salieron del sitio (§5r).
+### 🟢 Afirmaciones del sitio
+Lo vigente es la lista de §5s (22/12/2026), que reemplaza la confirmación general del 1/10/2026. Si algo deja de ser
+cierto, hay que corregirlo en todas las páginas que lo repiten y en `en.js`.
 
 Sigue abierto: si se venden tapas de mesa (hoy el catálogo solo tiene la base y
 `CATEGORIES.mesas.difference` lo dice así) y los datos que el sitio no publica
@@ -842,6 +856,11 @@ npm run dev           # servidor de desarrollo (Vite, hot reload)
 npm run build         # build completo: cliente + SSR + prerender
                        #   -> genera react-app/dist/ listo para deployar
 npm run preview       # sirve dist/ localmente para probar el build de producción
+
+npm run test:unit            # lógica, traducciones y política de contenido
+npm run test:dist            # después del build: contenido, enlaces, metadatos y datos estructurados de dist/
+npm run test:e2e:conversion  # después del build, con CHROME_PATH: presupuesto, WhatsApp, contacto y GA4 en un navegador
+npm run test:e2e:mock        # panel de administración con un backend simulado
 ```
 
 Después de `npm run build`, el contenido de `dist/` es lo que se publica

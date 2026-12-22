@@ -23,10 +23,10 @@ BKF se trabaja con confianza (reseñas, fotos, precio "desde"), no con más pág
 
 | Segmento | Qué ofrecer | Prueba que ya existe | Mensaje central | Canal | [falta] |
 |---|---|---|---|---|---|
-| Bares, restaurantes, cafeterías y franquicias | Base de Mesa Flat (73 o 105 cm), Banco BKF, Sillón BKF para el salón | Bases Flat entregadas a las tiendas YPF Full; bases y sillas para Shell Select; mobiliario para McDonald's y Burger King | Bases pesadas que no se balancean, por cantidad, con garantía de por vida en el hierro | Búsqueda (bases), Perfil de Empresa, contacto directo a locales que abren o renuevan | Precio por cantidad (10, 20, 50 bases) y plazo para cada volumen |
-| Mueblerías y tiendas de decoración (reventa) | Sillón BKF y Banco BKF | Fábrica propia, garantía, diseño reconocido | Producto de diseño con fábrica detrás: reposición directa y a medida | Visita o WhatsApp del dueño, Instagram | Precio mayorista, mínimo de compra, si se deja en exhibición |
+| Bares, restaurantes, cafeterías y franquicias | Base de Mesa Flat, Banco BKF, Sillón BKF para el salón | Bases Flat entregadas a las tiendas YPF Full; mobiliario de hierro para McDonald's, Burger King y Shell Select | Bases por cantidad, directo de fábrica, en el acabado que elija el local | Búsqueda (bases), Perfil de Empresa, contacto directo a locales que abren o renuevan | Precio por cantidad (10, 20, 50 bases) y plazo para cada volumen |
+| Mueblerías y tiendas de decoración (reventa) | Sillón BKF y Banco BKF | Fábrica propia, showroom, diseño reconocido | Producto de diseño con fábrica detrás: trato directo y cinco acabados | Visita o WhatsApp del dueño, Instagram | Precio mayorista, mínimo de compra, si se deja en exhibición |
 | Fabricantes de muebles y carpinterías | Bases de mesa sueltas y estructuras de hierro por encargo | Estructuras para el mobiliario de McDonald's | La parte de hierro la hace el taller, con sus medidas; ellos ponen la madera o el tapizado | Búsqueda ("base de hierro para mesa de madera" es una sugerencia de Google), contacto directo | Plazos y mínimos (la estructura sola sí se vende: confirmado el 25/11/2026) |
-| Estudios de arquitectura e interioristas | BKF (diseño de 1938 de tres arquitectos) y mobiliario a medida para locales | Proyectos corporativos; 3D con medidas reales en el sitio | Especificar un BKF con fábrica y garantía, o hacer a medida la parte de hierro de un proyecto | Contacto directo, Instagram, ficha técnica en PDF (cuando haya fotos) | Fotos reales; si hay descuento para profesionales |
+| Estudios de arquitectura e interioristas | BKF (diseño de 1938 de tres arquitectos) y mobiliario a medida para locales | Proyectos corporativos; 3D con medidas reales en el sitio | Especificar un BKF con la fábrica cerca, o hacer a medida la parte de hierro de un proyecto | Contacto directo, Instagram, ficha técnica en PDF (cuando haya fotos) | Fotos reales; si hay descuento para profesionales |
 | Comercios e indumentaria | Mobiliario exhibidor de hierro (percheros, mesas de exhibición) | Locales de Sandro (acabado cromado) | Exhibidores a medida del local | Contacto directo | Fotos de los exhibidores de Sandro, con permiso |
 
 En el sitio, cada segmento ya tiene su salida: la ficha de la base (cotizar por
@@ -75,13 +75,13 @@ saber cuántos entran):
 Para un local gastronómico:
 
 ```
-Hola, ¿cómo estás? Soy [nombre], de Taller Kappa, una fábrica de muebles de hierro en San Martín. Vi que tienen [local] en [zona]. Fabricamos bases de mesa de hierro para bares y restaurantes (las hicimos para las tiendas YPF Full), en 73 o 105 cm, por cantidad. Si en algún momento necesitan bases o renovar el salón, te paso el detalle: https://tallerkappa.com.ar/catalogo/base-de-mesa-flat/?utm_source=whatsapp&utm_medium=contacto-directo&utm_campaign=b2b-gastronomia
+Hola, ¿cómo estás? Soy [nombre], de Taller Kappa, una fábrica de muebles de hierro en San Martín. Vi que tienen [local] en [zona]. Fabricamos bases de mesa de hierro para bares y restaurantes (las hicimos para las tiendas YPF Full), por cantidad y en cinco acabados. Si en algún momento necesitan bases o renovar el salón, te paso el detalle: https://tallerkappa.com.ar/catalogo/base-de-mesa-flat/?utm_source=whatsapp&utm_medium=contacto-directo&utm_campaign=b2b-gastronomia
 ```
 
 Para una mueblería:
 
 ```
-Hola, ¿cómo estás? Soy [nombre], de Taller Kappa. Fabricamos el sillón BKF y el banco BKF en nuestro taller de San Martín, con hierro macizo de 12 mm y garantía de por vida en la estructura. Estamos buscando mueblerías que quieran tenerlos. ¿Te puedo pasar condiciones para revendedores? https://tallerkappa.com.ar/sillon-bkf/?utm_source=whatsapp&utm_medium=contacto-directo&utm_campaign=b2b-mueblerias
+Hola, ¿cómo estás? Soy [nombre], de Taller Kappa. Fabricamos el sillón BKF y el banco BKF en nuestro taller de San Martín, en hierro y cuero, con cinco acabados y tres colores de cuero. Estamos buscando mueblerías que quieran tenerlos. ¿Te puedo pasar condiciones para revendedores? https://tallerkappa.com.ar/sillon-bkf/?utm_source=whatsapp&utm_medium=contacto-directo&utm_campaign=b2b-mueblerias
 ```
 [falta: condiciones para revendedores antes de mandar este]
 
@@ -92,7 +92,7 @@ Hola, soy [nombre], de Taller Kappa (San Martín). Hacemos por encargo la parte 
 ```
 
 **Seguimiento:** si no hay respuesta, un solo recordatorio a los 7 días. Si
-piden presupuesto, responder en el día con precio, plazo, forma de pago y
+piden presupuesto, responder cuanto antes con precio, plazo, forma de pago y
 enlace a la ficha.
 
 ## 5. Perfil de Empresa de Google
@@ -110,23 +110,23 @@ la cuenta que administra el perfil.
 
 | Dato | Estado en el sitio |
 |---|---|
-| Materiales | Publicado: hierro macizo de 12 mm, cuero vacuno curtido al vegetal, epoxi o cromado |
-| Medidas | Publicado: 77 x 87 x 102 cm; a medida sin costo |
+| Materiales | Publicado: estructura de hierro y funda de cuero |
+| Medidas | Publicado: 77 x 87 x 102 cm; otras medidas, a consultar |
 | Acabados | Publicado: 5 colores de estructura; cuero negro, marrón o natural |
 | Fotos | **Pendiente:** dos con fondo editado y una real |
 | Precio | **Pendiente:** decisión del dueño |
 | Disponibilidad | **Pendiente:** el sitio no dice si hay stock |
-| Plazo de entrega | **Pendiente de unificar:** el sitio dice "depende del stock"; la documentación vieja, 5 a 10 días hábiles |
-| Medios de pago | **Pendiente:** la FAQ dice que no hay cuotas; falta decir qué se acepta (efectivo, transferencia, tarjeta) y si hay descuento |
-| Diferencia frente a otros | Publicado: garantía de por vida en la estructura, fábrica con showroom, a medida (desde el 25/11/2026 no se menciona el tipo de factura) |
+| Plazo de entrega | Publicado: depende del stock, se consulta por WhatsApp |
+| Medios de pago | Publicado: efectivo, transferencia, tarjetas y Mercado Pago, sin cuotas |
+| Diferencia frente a otros | Publicado: fábrica propia con showroom, cinco acabados y tres cueros, estructura sola |
 
 ### 5.2 Posicionamiento
 
 Comprarle el BKF a la fábrica: se ve en el showroom, se elige el cuero y el
-acabado, se puede pedir a medida y la estructura tiene garantía de por vida.
+acabado, y se habla directo con quien lo hace.
 Eso se sostiene sin bajar el precio; lo que falta es que quien compara vea un
 número. Recomendación: publicar un **"desde $X"** con fecha de vigencia (el
-sitio y el JSON-LD lo toman solos), junto a la garantía.
+sitio y el JSON-LD lo toman solos).
 
 ### 5.3 Acciones
 
@@ -141,7 +141,7 @@ sitio y el JSON-LD lo toman solos), junto a la garantía.
 ## 7. Material descargable
 
 Una ficha técnica en PDF por producto (foto, medidas, materiales, acabados,
-garantía, contacto) para estudios y mueblerías. El sitio ya genera un PDF del
+contacto) para estudios y mueblerías. El sitio ya genera un PDF del
 presupuesto con la tipografía de la marca, así que es poco trabajo. **Se hace
 cuando haya fotos reales y precio aprobados**: con fotos de fondo editado no
 conviene mandarla a profesionales.

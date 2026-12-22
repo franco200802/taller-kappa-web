@@ -168,7 +168,7 @@ Usar **exactamente** los datos de `src/data/business.js`:
 - **Publicaciones:** novedades de producto, trabajos entregados (con permiso del
   cliente) y plazos; con enlace a la ficha.
 - **Preguntas y respuestas:** cargar las 5 más frecuentes (qué fabrican, dónde,
-  medidas, envíos, garantía) con las respuestas de la FAQ del sitio.
+  medidas, envíos, medios de pago) con las respuestas de la FAQ del sitio.
 - **Reseñas:** solo reales. Pedirlas a clientes reales con el enlace directo, sin
   incentivos ni filtrar cuáles se piden, y responder todas. **Nunca** comprar ni
   generar reseñas.
