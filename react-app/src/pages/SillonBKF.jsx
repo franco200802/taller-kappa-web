@@ -221,7 +221,7 @@ export default function SillonBKF() {
               <li><Icon name="check" /> <strong>Pintura:</strong> Epoxi anticorrosiva doble capa</li>
               <li><Icon name="check" /> <strong>Colores:</strong> Negro mate, blanco crema, cromado y colores a pedido (como verde oliva o rojo Kappa)</li>
               <li><Icon name="check" /> <strong>Medidas:</strong> 77 x 87 x 102 cm (estándar) o a medida sin cargo adicional</li>
-              <li><Icon name="check" /> <strong>Uso:</strong> Residencial e intensivo gastronómico</li>
+              <li><Icon name="check" /> <strong>Uso:</strong> Residencial y gastronómico</li>
               <li><Icon name="check" /> <strong>Garantía:</strong> Estructura de por vida · Pintura 2 años · Cuero 1 año</li>
             </ul>
           </div>
@@ -275,7 +275,7 @@ export default function SillonBKF() {
             una estructura de hierro y un asiento de cuero tensado. El de Taller Kappa se fabrica artesanalmente en San Martín, Buenos Aires, siguiendo ese diseño.
           </p>
           <p>
-            Sirve para interiores residenciales, como un living, y para locales gastronómicos con uso intensivo. Nuestros sillones equipan locales de
+            Sirve para interiores residenciales, como un living, y para locales gastronómicos. Nuestros muebles equipan locales de
             YPF, McDonald&apos;s, Burger King y Shell: mirá el <Link to="/mobiliario-comercial/">mobiliario comercial de hierro a medida</Link> y los{' '}
             <Link to="/proyectos/">proyectos que hicimos</Link>.
           </p>

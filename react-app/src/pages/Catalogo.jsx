@@ -16,9 +16,9 @@ import { trackEvent } from '../lib/analytics';
 import { loadProduct3d } from '../lib/loadProduct3d';
 
 const MATERIALS = [
-  { color: '#1a1a1a', title: 'Hierro macizo', desc: 'Varilla redonda de 12 mm, sin costuras ni rellenos. Indeformable ante el uso intensivo.' },
+  { color: '#1a1a1a', title: 'Hierro macizo', desc: 'Varilla redonda de 12 mm, sin costuras ni rellenos.' },
   { color: '#9a5a2c', title: 'Cuero vacuno', desc: 'Cuero de primera selección, curtido al vegetal. Toma color con el uso.' },
-  { color: '#b71c1c', title: 'Pintura epoxi', desc: 'Tratamiento anticorrosivo de doble capa. Resiste humedad, rayones y rayos UV.' },
+  { color: '#b71c1c', title: 'Pintura epoxi', desc: 'Tratamiento anticorrosivo de doble capa, para interiores o bajo techo.' },
   { color: 'linear-gradient(135deg,#ccc,#fff,#aaa)', title: 'Cromado', desc: 'Acabado espejado de nivel industrial. Resistente a la corrosión y fácil de limpiar.' },
 ];
 

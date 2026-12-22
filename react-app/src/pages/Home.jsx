@@ -18,7 +18,7 @@ import { ORG_ID } from '../lib/schema';
 
 const REASONS = [
   { title: 'Directo de fábrica', text: 'Sin intermediarios: comprás al productor, con cotización directa por WhatsApp.' },
-  { title: 'Hecho para uso intensivo', text: 'Hierro macizo de 12 mm. Nuestras piezas soportan el uso gastronómico diario sin deformarse.' },
+  { title: 'Hierro macizo de 12 mm', text: 'Así es la estructura de los sillones y bancos BKF, con pintura epoxi o cromado.' },
   { title: 'A medida, sin recargo', text: 'Adaptamos medidas, colores y acabados a lo que necesites, sin costo adicional.' },
   { title: 'Garantía de por vida', text: 'La estructura de hierro tiene garantía de por vida; la pintura, 2 años.' },
 ];

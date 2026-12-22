@@ -28,7 +28,7 @@ import { ORG_ID, faqNode, serviceNode } from '../lib/schema';
 const PATH = '/mobiliario-comercial';
 
 const FAQ = [
-  { q: '¿Qué es el mobiliario comercial?', a: 'Es el mobiliario de locales abiertos al público —gastronomía, estaciones de servicio, comercios, hoteles u oficinas— que tiene que resistir el uso diario intensivo.' },
+  { q: '¿Qué es el mobiliario comercial?', a: 'Es el mobiliario de locales abiertos al público: gastronomía, estaciones de servicio, comercios, hoteles u oficinas.' },
   { q: '¿Taller Kappa fabrica mobiliario comercial?', a: 'Sí. Fabrica en su taller de San Martín, Buenos Aires, mobiliario de hierro a medida para locales gastronómicos, estaciones de servicio y comercios: bases de mesa, bancos y sillones BKF, y mobiliario exhibidor.' },
   { q: '¿Se pueden pedir medidas, colores y acabados a medida?', a: 'Sí. Se adaptan medidas, colores y terminaciones al local, sin costo adicional.' },
   { q: '¿Fabrican estructuras de hierro para mueblerías o estudios de arquitectura?', a: "Sí. Además de los productos del catálogo, Taller Kappa fabrica por encargo estructuras de hierro para muebles, como las del mobiliario de salón de McDonald's, y bases de mesa, con las medidas y el acabado de cada proyecto. Se puede pedir solo la estructura." },
@@ -38,7 +38,7 @@ const FAQ = [
 ];
 
 const SECTORS = [
-  ['Locales gastronómicos y franquicias', 'Bases de mesa, bancos y sillones para salones de restaurantes, bares y cadenas, con uso diario intensivo.'],
+  ['Locales gastronómicos y franquicias', 'Bases de mesa, bancos y sillones para salones de restaurantes, bares y cadenas.'],
   ['Estaciones de servicio y tiendas', 'Bases de mesa, bancos y sillas para el sector gastronómico de las tiendas de estaciones de servicio.'],
   ['Comercios y locales de indumentaria', 'Mobiliario exhibidor en hierro, como percheros y mesas de exhibición, con acabado cromado, por ejemplo.'],
   ['Hoteles y oficinas', 'Asientos y mesas de hierro y cuero en medidas y colores a pedido.'],
@@ -101,7 +101,7 @@ export default function MobiliarioComercial() {
           <h2 className="section-title" id="que-es-mc">Qué es el mobiliario comercial</h2>
           <p>
             Mobiliario comercial es el que se usa en locales abiertos al público: restaurantes, bares, tiendas, estaciones de servicio, hoteles u
-            oficinas. A diferencia del mobiliario de un hogar, tiene que resistir el uso diario intensivo y mantener su aspecto con el tiempo.
+            oficinas. A diferencia del mobiliario de un hogar, lo usan muchas personas todos los días.
           </p>
           <p>
             Por eso {BUSINESS.legalName} fabrica con hierro macizo de 12 mm y pintura epoxi anticorrosiva, y adapta las medidas y los acabados a cada local.
@@ -120,7 +120,7 @@ export default function MobiliarioComercial() {
       <section className="why-section section-fade">
         <h2 className="section-title">Qué fabricamos para locales y empresas</h2>
         <p className="section-subtitle">
-          Tres productos de catálogo pensados para uso intensivo, que se pueden pedir a medida del local.
+          Tres productos de catálogo que se pueden pedir a medida del local.
         </p>
         <ProductTable products={PRODUCTS} />
         <p style={{ marginTop: 24 }}>

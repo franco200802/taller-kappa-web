@@ -13,7 +13,7 @@ import Testimonials from '../components/Testimonials';
 
 const WHY = [
   { title: 'Directo de fábrica', desc: 'Sin intermediarios: comprás al productor, con cotización directa por WhatsApp.' },
-  { title: 'Garantía de resistencia', desc: 'Hierro macizo de primera calidad. Nuestras piezas soportan el uso gastronómico intensivo sin deformarse.' },
+  { title: 'Hierro macizo de 12 mm', desc: 'Así es la estructura de los sillones y bancos BKF, con pintura epoxi o cromado.' },
   { title: 'Fabricación a medida', desc: 'Adaptamos cada pieza a tus necesidades. Medidas, colores y acabados personalizados sin costo adicional.' },
   { title: 'Envíos a todo el país', desc: 'Entregamos en Capital Federal y GBA, y enviamos al interior por expreso con embalaje profesional.' },
 ];
