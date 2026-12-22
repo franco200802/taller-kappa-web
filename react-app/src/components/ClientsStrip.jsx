@@ -8,9 +8,9 @@ import { PROJECTS } from '../data/projects';
  */
 export default function ClientsStrip() {
   return (
-    <section className="clients-strip" aria-label="Empresas que equipamos">
+    <section className="clients-strip" aria-label="Clientes de Taller Kappa">
       <div className="clients-strip-inner">
-        <p>Equipamos locales de estas marcas</p>
+        <p>Hicimos trabajos para estas marcas</p>
         <ul className="clients-strip-names" role="list">
           {PROJECTS.map((p) => <li key={p.slug}>{p.brand}</li>)}
         </ul>

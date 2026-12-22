@@ -31,7 +31,7 @@
       // Igual que la ficha: nombres elegidos (los que no están en la combinación, los iniciales) → ítems completos.
       const names = { ...initialValues(cfg), ...Object.fromEntries(Object.entries(picks).map(([k, v]) => [k, v.name])) };
       const values = selectedItems(cfg, names);
-      viewer = createViewer(host, { model: slug, dimensions: getProductBySlug(slug).dimensions, values, reducedMotion: true });
+      viewer = createViewer(host, { model: slug, dimensions: PRODUCT_3D[slug].geometry, values, reducedMotion: true });
       return variantImage(slug, values, 0).replace(/-0\.webp$/, '');
     };
     window.comboCount = (slug) => variantCombos(slug).length;

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import Icon from './Icon';
 import LogoMark from './LogoMark';
-import { whatsappUrl, WHATSAPP_DISPLAY, CONTACT_EMAIL } from '../data/contact';
+import { CONTACT_EMAIL, GENERAL_MESSAGE, WHATSAPP_DISPLAY, whatsappUrlFor } from '../data/contact';
 import { BUSINESS, addressLine } from '../data/business';
 
 // Enlaces del pie, agrupados como en los sitios de referencia (antes era una sola lista de 13): las mismas páginas.
@@ -19,7 +19,7 @@ const FOOTER_GROUPS = [
   ] },
   { title: 'Ayuda', links: [
     { to: '/envios/', label: 'Envíos' },
-    { to: '/garantia/', label: 'Garantía' },
+    { to: '/garantia/', label: 'Cuidados de los muebles' },
     { to: '/faq/', label: 'Preguntas frecuentes' },
     { to: '/bkf/', label: 'Qué es el sillón BKF' },
   ] },
@@ -70,6 +70,7 @@ function LazyMap() {
 }
 
 export default function Footer() {
+  const { pathname } = useLocation();
   return (
     <footer id="contacto" aria-label="Información de contacto">
       <div className="footer-content">
@@ -79,8 +80,8 @@ export default function Footer() {
             <p><strong>Fábrica &amp; Showroom</strong></p>
             <p><Icon name="map-marker-alt" /> {addressLine()}</p>
             <p><Icon name="clock" /> <span>{BUSINESS.hours.label}. Showroom: {BUSINESS.showroom.short}. {BUSINESS.pickup.short}.</span></p>
-            <p><Icon name="truck" /> <span>Entregas en San Martín, Capital Federal, Gran Buenos Aires y todo el país. <Link to="/envios/">Zonas y tiempos</Link></span></p>
-            <p><Icon name="whatsapp" /> <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></p>
+            <p><Icon name="truck" /> <span>Entregas en San Martín, Capital Federal, Gran Buenos Aires y todo el país. <Link to="/envios/">Zonas de envío</Link></span></p>
+            <p><Icon name="whatsapp" /> <a href={whatsappUrlFor(GENERAL_MESSAGE, pathname)} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY}</a></p>
             <p><Icon name="envelope" /> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
             <p><Icon name="instagram" /> <a href={BUSINESS.instagram.url} target="_blank" rel="me noopener noreferrer" aria-label={`Instagram de Taller Kappa: ${BUSINESS.instagram.handle}`}>{BUSINESS.instagram.handle}</a></p>
           </address>

@@ -8,7 +8,7 @@ import { pageGraph } from '../lib/schema';
 const DEFAULT_IMAGE = assetUrl('/images/sillon-bkf-hierro-cuero-16x9.jpg');
 const DEFAULT_IMAGE_W = 1200;
 const DEFAULT_IMAGE_H = 675;
-const DEFAULT_IMAGE_ALT = 'Sillón BKF de hierro negro y cuero suela, fabricado por Taller Kappa';
+const DEFAULT_IMAGE_ALT = 'Sillón BKF de hierro negro y cuero, fabricado por Taller Kappa';
 
 /**
  * Seo — meta tags y JSON-LD por ruta (título, descripción, canonical, Open

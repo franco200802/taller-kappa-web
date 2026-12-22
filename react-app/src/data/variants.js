@@ -1,7 +1,7 @@
 /**
  * Imágenes de cada combinación de color (acabado de la estructura x color del cuero) de los productos con modelo 3D.
  * No son fotos: las genera `scripts/render-variants.mjs` con el mismo motor del visor 3D (lib/product3d.js), con el
- * modelo a escala, la misma cámara y los mismos materiales, y se rotulan siempre como "render 3D".
+ * mismo modelo, la misma cámara y los mismos materiales, y se rotulan siempre como "render 3D".
  *
  * Sirven para ver un color sin descargar three.js (la ficha muestra la imagen al elegir una opción y el 3D queda a un
  * toque) y para la grilla de combinaciones. Si cambia un color en data/products.js o el modelo, hay que volver a
@@ -9,7 +9,7 @@
  */
 import { PRODUCT_3D } from './product3d';
 
-/** Productos con imágenes por combinación. La base de mesa no: sus opciones son medidas, no colores. */
+/** Productos con imágenes por combinación. La base de mesa no: al elegir un acabado, su ficha lo muestra en el 3D. */
 export const VARIANT_PRODUCTS = ['sillon-bkf-premium', 'banco-bkf'];
 
 /** Lados de las imágenes generadas (px, cuadradas): la chica para la grilla y las miniaturas, la grande para la galería. */

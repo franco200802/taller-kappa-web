@@ -7,7 +7,7 @@
  * escriben documentos armados con estas funciones para detectar el desfase).
  */
 
-import { BASE_FLAT_COLUMNS, BASE_FLAT_HEIGHTS, BASE_FLAT_SLUG, FINISH_COLORS, describeBaseFlat } from '../data/products.js';
+import { BASE_FLAT_SLUG } from '../data/products.js';
 import { QUOTE_KINDS } from '../data/contact.js';
 
 /** Colecciones de Firestore que usa el sitio. */
@@ -23,7 +23,7 @@ export const ESTADOS = [
 export const ESTADO_KEYS = ESTADOS.map((e) => e.key);
 export const estadoLabel = (key) => ESTADOS.find((e) => e.key === key)?.label ?? 'Nueva';
 
-// `comment`: el campo opcional "Comentarios o medidas a medida" del presupuesto. No es un campo propio en
+// `comment`: el campo opcional "Comentarios o medidas" del presupuesto. No es un campo propio en
 // Firestore: viaja dentro de `detalle` (ver presupuestoDoc), así las reglas publicadas no cambian.
 export const LIMITS = { name: 100, interest: 100, zone: 100, message: 2000, detalle: 2000, nota: 1000, totalQty: 9999, comment: 400 };
 export const KINDS = ['', 'particular', 'empresa'];
@@ -40,24 +40,18 @@ export function contactoDoc({ name, interest, zone, message }) {
   };
 }
 
-const baseFlatVariants = new Set([undefined, ...FINISH_COLORS.map(({ name }) => name)].flatMap((finish) =>
-  BASE_FLAT_HEIGHTS.flatMap(({ name: height }) =>
-    BASE_FLAT_COLUMNS.map(({ name: column }) => describeBaseFlat({ finish, height, column })))));
-
-/** Una base agregada por el flujo anterior conserva su acabado y deja explícitas las medidas pendientes. */
+/**
+ * La base de mesa se elige por color y se cotiza con la altura y la tapa que diga la persona: el renglón lo recuerda.
+ * Un presupuesto guardado con las opciones anteriores ("Negro Mate, Mesa…") conserva solo el acabado.
+ */
 export function quoteItemOption(product, color) {
-  if (product.slug === BASE_FLAT_SLUG && !baseFlatVariants.has(color)) {
-    return `${color} · Altura y diámetro de columna a definir`;
-  }
-  return color;
+  return product.slug === BASE_FLAT_SLUG ? `${color.split(',')[0]} · Altura y tapa a definir` : color;
 }
 
 /** Renglones del presupuesto, igual que en el mensaje de WhatsApp. */
 export function quoteLines(cart) {
-  return cart.map(({ product, color, qty }, i) => {
-    const optionLabel = product.slug === BASE_FLAT_SLUG ? 'Variante' : 'Acabado';
-    return `${i + 1}. ${product.name} - ${qty} ${qty === 1 ? 'unidad' : 'unidades'} - ${optionLabel}: ${quoteItemOption(product, color)}`;
-  }).join('\n');
+  return cart.map(({ product, color, qty }, i) =>
+    `${i + 1}. ${product.name} - ${qty} ${qty === 1 ? 'unidad' : 'unidades'} - Acabado: ${quoteItemOption(product, color)}`).join('\n');
 }
 
 /** Renglón de comentarios del presupuesto ("Comentarios o medidas: …"), o '' si no hay. */
@@ -69,7 +63,7 @@ export function commentLine(quote = {}) {
 /**
  * Mensaje de WhatsApp del presupuesto: el mismo texto que copia "Copiar mensaje". Va ordenado para que el
  * taller pueda responder con precio y plazo sin repreguntar: productos con su variante, total, datos
- * opcionales (nombre, para quién es, zona) y comentarios o medidas a medida. No se cobra nada en el sitio.
+ * opcionales (nombre, para quién es, zona) y comentarios o medidas. No se cobra nada en el sitio.
  */
 export function quoteMessage(cart, quote = {}) {
   if (!cart.length) return '';

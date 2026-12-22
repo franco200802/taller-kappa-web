@@ -5,12 +5,12 @@ import { useCart } from '../context/CartContext';
 import Seo from '../components/Seo';
 import { Breadcrumb } from '../components/PageHero';
 import Picture from '../components/Picture';
-import { BuyBar, TrustList, focusMissingOption } from '../components/ProductBuy';
+import { BuyBar, TrustList } from '../components/ProductBuy';
 import { Product3DOptions, Product3DPanel, Product3DViewer } from '../components/Product3D';
 import Showroom3D from '../components/Showroom3D';
 import VariantWall from '../components/VariantWall';
 import { SOCIAL_IMAGE_SIZE, formatPrice, getCategory, getProductBySlug, ofName, priceQuestion, productHref, relatedProducts, socialImage, theName } from '../data/products';
-import { PRODUCT_3D, canQuote, initialValues } from '../data/product3d';
+import { PRODUCT_3D, initialValues } from '../data/product3d';
 import { hasVariantImages, variantImage } from '../data/variants';
 import { whatsappUrlFor } from '../data/contact';
 import { assetUrl } from '../lib/site';
@@ -42,7 +42,7 @@ function FichaGallery({ product, cfg, view, values, measures, onView, onMeasures
     <>
       <figure className="bkf-gallery-main">
         {main}
-        {is3d && <figcaption>{cfg.caption(values)}</figcaption>}
+        {is3d && <figcaption>{cfg.caption}</figcaption>}
         {isVariant && <figcaption>{`Render 3D: ${variant}`}</figcaption>}
       </figure>
       <div className="bkf-gallery-thumbs" role="group" aria-label="Foto y modelo 3D">
@@ -59,7 +59,7 @@ function FichaGallery({ product, cfg, view, values, measures, onView, onMeasures
           <Icon name="cube" /> <span>3D</span>
         </button>
       </div>
-      {is3d && <Product3DPanel measures={measures} onMeasures={onMeasures} />}
+      {is3d && <Product3DPanel slug={product.slug} values={values} measures={measures} onMeasures={onMeasures} />}
     </>
   );
 }
@@ -77,24 +77,22 @@ function FichaGallery({ product, cfg, view, values, measures, onView, onMeasures
 function FichaMain({ product, path, category }) {
   const { addToCart } = useCart();
   const cfg = PRODUCT_3D[product.slug];
-  const sectionRef = useRef(null);
   const actionsRef = useRef(null);
   const [view, setView] = useState('photo');
   const [values, setValues] = useState(() => (cfg ? initialValues(cfg) : {}));
   const [measures, setMeasures] = useState(true);
   const [picked, setPicked] = useState(false); // eligió una opción: el WhatsApp la nombra
   const galleryRef = useRef(null);
-  const quoteReady = !cfg || canQuote(cfg, values);
   const variant = cfg ? cfg.describe(values) : 'Negro Mate';
   const renders = hasVariantImages(product.slug);
   const add = () => addToCart(product, variant);
-  const waPrice = whatsappUrlFor(priceQuestion(product, picked && quoteReady && variant), path);
+  const waPrice = whatsappUrlFor(priceQuestion(product, picked && variant), path);
   const onView = (to) => {
     if (to === '3d' && view !== '3d') trackEvent('view_3d', { item_name: product.name, location: 'ficha_galeria', page_path: `${path}/` });
     setView(to);
   };
-  // Elegir una opción la muestra: con imágenes por combinación, el render (al instante, sin three.js); si no (la base,
-  // cuyas opciones son medidas), el 3D. Si el 3D ya está abierto, el modelo cambia ahí mismo.
+  // Elegir una opción la muestra: con imágenes por combinación, el render (al instante, sin three.js); si no (la
+  // base), el 3D. Si el 3D ya está abierto, el modelo cambia ahí mismo.
   const pickOption = (update) => {
     setValues(update);
     setPicked(true);
@@ -108,7 +106,7 @@ function FichaMain({ product, path, category }) {
   };
   return (
     <>
-    <section ref={sectionRef} className="bkf-product-section section-padding pdp" aria-labelledby="pdp-title">
+    <section className="bkf-product-section section-padding pdp" aria-labelledby="pdp-title">
       <Breadcrumb current={product.name} trail={[{ to: '/catalogo/', label: 'Catálogo' }, { to: `/catalogo/${category.slug}/`, label: category.name }]} />
       <div className="bkf-product-grid pdp-grid">
         <header className="pdp-head">
@@ -130,8 +128,8 @@ function FichaMain({ product, path, category }) {
             <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-main btn-wa">
               <Icon name="whatsapp" /> Consultar precio
             </a>
-            <button type="button" className="btn-outline" disabled={!quoteReady} onClick={add}>
-              <Icon name="plus" /> {quoteReady ? 'Agregar al presupuesto' : 'Elegí la altura y el diámetro'}
+            <button type="button" className="btn-outline" onClick={add}>
+              <Icon name="plus" /> Agregar al presupuesto
             </button>
           </div>
           <TrustList />
@@ -147,8 +145,7 @@ function FichaMain({ product, path, category }) {
           )}
         </div>
       </div>
-      <BuyBar targetRef={actionsRef} name={product.name} detail={quoteReady ? variant : 'Elegí la altura y la columna'} ready={quoteReady}
-        onAdd={add} onChoose={() => focusMissingOption(sectionRef.current)} waHref={waPrice} />
+      <BuyBar targetRef={actionsRef} name={product.name} detail={variant} onAdd={add} waHref={waPrice} />
     </section>
     {renders && (
       <VariantWall
@@ -320,7 +317,7 @@ export default function Producto() {
               <Icon name="whatsapp" /> Consultar precio
             </a>
             <Link to="/envios/" className="btn-outline">
-              <Icon name="truck" /> Zonas y tiempos de envío
+              <Icon name="truck" /> Zonas de envío
             </Link>
           </div>
         </div>

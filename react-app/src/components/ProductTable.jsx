@@ -3,7 +3,7 @@ import { CATEGORIES, factOf, productHref } from '../data/products';
 
 /**
  * Tabla HTML real de productos comparables (no una imagen): producto,
- * categoría, estructura, medidas y uso, leídos de `facts` en data/products.js.
+ * categoría, materiales, medidas y uso, leídos de data/products.js.
  * Con `showCategory={false}` se oculta la columna de categoría (en la página
  * de una categoría sería redundante).
  */
@@ -17,7 +17,7 @@ export default function ProductTable({ products, showCategory = true, caption })
           <tr>
             <th scope="col">Producto</th>
             {showCategory && <th scope="col">Categoría</th>}
-            <th scope="col">Estructura</th>
+            <th scope="col">Materiales</th>
             <th scope="col">Medidas</th>
             <th scope="col">Uso</th>
           </tr>
@@ -27,7 +27,7 @@ export default function ProductTable({ products, showCategory = true, caption })
             <tr key={p.slug}>
               <th scope="row"><Link to={productHref(p)}>{p.name}</Link></th>
               {showCategory && <td data-label="Categoría">{categoryName(p.category)}</td>}
-              <td data-label="Estructura">{factOf(p, 'Estructura')}</td>
+              <td data-label="Materiales">{p.material}</td>
               <td data-label="Medidas">{factOf(p, 'Medidas')}</td>
               <td data-label="Uso">{factOf(p, 'Uso')}</td>
             </tr>

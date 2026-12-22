@@ -15,14 +15,14 @@ export default function Proyectos() {
     <>
       <Seo
         title="Proyectos y Clientes: Mobiliario de Hierro para Locales | Taller Kappa"
-        description="Proyectos de Taller Kappa: mobiliario de hierro fabricado para locales de YPF Full, McDonald's, Burger King, Shell Select y Sandro. Qué se entregó a cada cliente."
+        description="Trabajos de Taller Kappa para YPF Full, McDonald's, Sandro, Burger King y Shell Select: bases de mesa, estructuras y mobiliario de hierro. Cotizá el tuyo."
         path="/proyectos"
         about={[ORG_ID]}
         breadcrumb={[{ name: 'Inicio', path: '/' }, { name: 'Proyectos', path: '/proyectos' }]}
       />
       <PageHero
         title="Proyectos y clientes de Taller Kappa"
-        lead="Mobiliario de hierro fabricado a medida para locales y franquicias de YPF Full, McDonald's, Burger King, Shell Select y Sandro."
+        lead="Bases de mesa, estructuras y mobiliario de hierro que fabricamos para YPF Full, McDonald's, Sandro, Burger King y Shell Select."
         current="Proyectos"
       >
         {/* Antes el único botón para cotizar estaba al final de la página. Como en /mobiliario-comercial/, la salida va arriba
@@ -47,13 +47,9 @@ export default function Proyectos() {
             <article className="project-card" key={p.brand}>
               <h3>{p.brand}</h3>
               <div className="project-card-body">
-                <p className="project-tag"><Icon name="map-marker-alt" /> {p.where}</p>
+                <p className="project-tag"><Icon name="store" /> {p.kind}</p>
                 <p>{p.desc}</p>
-                <ul className="project-specs">
-                  {p.specs.map((s) => (
-                    <li key={s}><Icon name="check" /> {s}</li>
-                  ))}
-                </ul>
+                <p className="project-offer"><strong>Para tu proyecto:</strong> {p.offer}</p>
                 <div className="project-actions" data-cta={`proyecto_${p.slug}`}>
                   <a href={whatsappUrlFor(projectQuoteMessage(p.brand), PATH)} target="_blank" rel="noopener noreferrer" className="btn-outline">
                     <Icon name="whatsapp" /> Cotizar algo similar
@@ -69,7 +65,7 @@ export default function Proyectos() {
       <section className="cta-section section-fade">
         <div className="cta-box">
           <h2>¿Querés equipar tu local o empresa?</h2>
-          <p>Trabajamos con franquicias, restaurantes, bares, hoteles y oficinas. Pedí tu cotización sin compromiso.</p>
+          <p>Contanos el rubro, qué necesitás y la cantidad. Pedí tu cotización sin compromiso.</p>
           <div className="cta-btns" data-cta="proyectos_cta_final">
             <a href={whatsappUrlFor(B2B_QUOTE_MESSAGE, PATH)}
               target="_blank" rel="noopener noreferrer" className="btn-main">
