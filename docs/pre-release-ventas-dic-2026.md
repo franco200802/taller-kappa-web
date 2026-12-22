@@ -19,8 +19,9 @@
 | Home, primera pantalla | Cotizamos por WhatsApp en el día. | Cotizamos por WhatsApp. |
 | Fichas, debajo de «Precio a consultar» | Te lo pasamos por WhatsApp en el día, según acabado, cantidad y zona de entrega | Te lo pasamos por WhatsApp según acabado, cantidad y zona de entrega |
 | Proyectos, Shell Select | Resistente a intemperie | Resistente al uso intensivo (ya lo decía la descripción del caso) |
+| Base de Mesa Flat: ficha, catálogo, categoría mesas, preguntas y 3D (7 textos y su traducción al inglés) | Admite tapas grandes / Apta tapas grandes | Consultanos por la medida y el peso de tu tapa |
 
-Los tres textos venían de antes y **siguen publicados** hasta que se mergee. No volver a prometer un plazo de respuesta ni
+Los cuatro textos venían de antes y **siguen publicados** hasta que se mergee. No volver a prometer un plazo de respuesta ni
 resistencia exterior sin confirmación. La recomendación de uso bajo techo de la ficha del sillón y `/garantia/` no cambió.
 
 ## 3. React Router: se planifica, no bloquea
@@ -71,11 +72,11 @@ vuelve a publicar los cambios.
 
 | Riesgo | Nivel | Qué hacer |
 |---|---|---|
-| «Admite tapas grandes» / «Apta tapas grandes» en la Base Flat (ficha, 3D, preguntas, inglés). Ya está publicado, no da números, pero es una capacidad sin especificación. No se tocó: es dato comercial | Medio | Decisión del dueño. Propuesta: «Consultanos por la medida y el peso de tu tapa» |
-| La misma frase en los guiones y textos de Instagram V2 y R05 | Medio | Revisarlos antes de publicar esos Reels |
+| «Admite tapas grandes», que ya no está en esta rama, sigue en los guiones y textos de Instagram V2 y R05 | Medio | Revisarlos antes de publicar esos Reels |
 | «Entrega en plazos ajustados» (McDonald's) y «Reposición rápida» (Burger King) en Proyectos | Bajo | Confirmados en general el 1/10/2026; revisar si se quieren mantener |
 | El envío real de WhatsApp no se puede probar desde el navegador automático | Medio | Paso 3 de «Cómo publicar». El número es el mismo que en producción |
 | Las pruebas no corren solas en GitHub y `main` no está protegida: un merge con errores se publica igual | Medio | Sumar las pruebas al workflow en un PR aparte |
 | `/mobiliario-comercial/` tarda medio segundo más en mostrar el contenido principal en el celular (LCP de laboratorio: 2,5 s en `main`, 3,0 s en la rama; tres corridas intercaladas de cada una; rendimiento 90-97 contra 81-92). Son los logos y las fotos del cotizador (52 KiB). Se probó `content-visibility` y no cambió nada, así que no se dejó | Bajo | No bloquea. Si molesta, cargar esas fotos recién al acercarse, como hace `VariantWall` |
+| 24 de los 73 enlaces de WhatsApp (pie, contacto, envíos, garantía, guía BKF) no llevan la página de origen en el mensaje, y 17 de ellos tampoco un texto escrito. Abren bien y están igual en producción | Bajo | Mejora de medición, PR aparte |
 | Avisos de accesibilidad que ya están en producción: la tarjeta del catálogo no incluye su texto visible en la etiqueta, y el WhatsApp flotante está fuera de las regiones de la página | Bajo | PR aparte |
 | El efecto en ventas no está medido | — | Comparar `whatsapp_click` por `location` a las 4 semanas |

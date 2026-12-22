@@ -727,7 +727,7 @@ Punto de partida: el 6 % de los usuarios escribe y la mayoría de las consultas 
 - **Dependencias**: `websocket-driver` actualizado (`npm audit fix`; no llega al navegador). Quedan avisos de react-router
   6 (redirecciones abiertas y SSR con datos externos) que piden pasar a la 7: el sitio solo usa rutas fijas, va aparte.
 - **Sin promesas de plazo ni de exterior** (decisión del dueño, 22/12/2026): no decir «en el día» ni «resistente a intemperie».
-  Tampoco publicar medida o peso máximo de tapa de la Base Flat: no están confirmados.
+  Tampoco publicar medida o peso máximo de tapa de la Base Flat: no están confirmados (en vez de «admite tapas grandes»: «Consultanos por la medida y el peso de tu tapa»).
 - **Revisión pre-release, rollback y riesgos**: `docs/pre-release-ventas-dic-2026.md`.
 - **Qué comparar**: `whatsapp_click` por `location` (`mc_hero`, `mc_cotizador`, `ficha_barra`, `sillon-bkf_actions`) contra los
   15 clics de 13 personas del 18/11 al 15/12. Con ~250 sesiones por mes, mirar al menos 4 semanas.

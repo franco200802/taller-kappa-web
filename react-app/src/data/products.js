@@ -65,7 +65,7 @@ export const CATEGORIES = [
     definition: 'En mesas, Taller Kappa fabrica la Base de Mesa Flat: una base de chapa torneada de 10 mm con columna central, en altura de mesa (73 cm) y de barra (105 cm), pensada para uso gastronómico intenso, como en bares y restaurantes.',
     faq: [
       { q: '¿Existe una mesa BKF?', a: 'BKF es el nombre de un diseño de sillón, formado por las iniciales de Bonet, Kurchan y Ferrari Hardoy. Taller Kappa no vende una "mesa BKF": en mesas fabrica la Base de Mesa Flat, y del diseño BKF fabrica el sillón y el banco.' },
-      { q: '¿La Base de Mesa Flat incluye la tapa de la mesa?', a: 'El catálogo del sitio ofrece la base, que admite tapas grandes. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
+      { q: '¿La Base de Mesa Flat incluye la tapa de la mesa?', a: 'El catálogo del sitio ofrece la base. Consultanos por la medida y el peso de tu tapa. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
       // 12 de las 17 consultas por WhatsApp del sitio salieron de páginas para locales (GA4, 28/10 al 24/11/2026).
       // Prueba ya publicada en /proyectos/ (YPF Full). Desde el 25/11/2026 el envío se cotiza siempre según la zona
       // y no se publica el tipo de factura (pedido del dueño).
@@ -175,9 +175,9 @@ export const PRODUCTS = [
     badge: 'Uso gastronómico',
     stock: true,
     desc: 'Base de chapa torneada pesada que evita el balanceo, pensada para uso gastronómico intenso.',
-    definition: 'La Base de Mesa Flat es una base de mesa de chapa torneada de 10 mm con columna central de 77 o 101 mm, que Taller Kappa fabrica en San Martín, Buenos Aires, para uso gastronómico, como mesas de bares y restaurantes. Se ofrece en altura de mesa (73 cm) y de barra (105 cm), admite tapas grandes y su base pesada evita el balanceo.',
+    definition: 'La Base de Mesa Flat es una base de mesa de chapa torneada de 10 mm con columna central de 77 o 101 mm, que Taller Kappa fabrica en San Martín, Buenos Aires, para uso gastronómico, como mesas de bares y restaurantes. Se ofrece en altura de mesa (73 cm) y de barra (105 cm), y su base pesada evita el balanceo. Consultanos por la medida y el peso de tu tapa.',
     material: 'Chapa torneada de 10 mm con columna central de 77 o 101 mm',
-    specs: ['Base chapa torneada 10mm', 'Columna central 77/101mm', 'Alturas: 73cm (Mesa) / 105cm (Barra)', 'Apta tapas grandes'],
+    specs: ['Base chapa torneada 10mm', 'Columna central 77/101mm', 'Alturas: 73cm (Mesa) / 105cm (Barra)', 'Consultanos por la medida y el peso de tu tapa'],
     // Datos de la ficha que usa el modelo 3D: alturas en cm (mesa, barra), columnas y chapa en mm. El diámetro del
     // disco de la base no se publica: el 3D lo estima desde la foto y no lo rotula.
     dimensions: { heights: [73, 105], columnsMm: [77, 101], plateMm: 10 },
@@ -187,15 +187,15 @@ export const PRODUCTS = [
       ['Medidas', 'Altura de mesa 73 cm; altura de barra 105 cm'],
       // Los mismos acabados que el sillón (confirmado por el dueño el 19/11/2026); el 3D los deja elegir.
       ['Colores', 'Negro mate, blanco crema, cromado y colores a pedido (como verde oliva o rojo Kappa)'],
-      ['Uso', 'Gastronómico intenso; admite tapas grandes'],
+      ['Uso', 'Gastronómico intenso. Consultanos por la medida y el peso de tu tapa'],
       ['Garantía', GARANTIA_HIERRO],
       ['Precio', 'Cotización por WhatsApp'],
     ],
     faq: [
       { q: '¿Qué alturas tiene la Base de Mesa Flat?', a: 'Se ofrece en dos alturas: 73 cm para mesa y 105 cm para barra.' },
-      { q: '¿La Base de Mesa Flat sirve para uso gastronómico?', a: 'Sí, está pensada para eso: es una base de chapa torneada pesada de 10 mm que evita el balanceo y admite tapas grandes.' },
+      { q: '¿La Base de Mesa Flat sirve para uso gastronómico?', a: 'Sí, está pensada para eso: es una base de chapa torneada pesada de 10 mm que evita el balanceo. Consultanos por la medida y el peso de tu tapa.' },
       { q: '¿Sirve para una mesa alta o una barra?', a: 'Sí. La versión de barra mide 105 cm de alto; para una mesa común está la versión de 73 cm.' },
-      { q: '¿La base incluye la tapa?', a: 'No: se vende la base, que admite tapas grandes. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
+      { q: '¿La base incluye la tapa?', a: 'No: se vende la base. Consultanos por la medida y el peso de tu tapa. Para consultar por tapas u otras medidas de mesa, escribinos por WhatsApp.' },
     ],
     /**
      * Bloque "para locales" de la ficha (Producto.jsx → ProductBusiness). La prueba es la de /proyectos/ (YPF Full,

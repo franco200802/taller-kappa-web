@@ -91,7 +91,7 @@ export const PRODUCT_3D = {
       word: 'FLAT',
       eyebrow: 'Base de Mesa Flat en 3D',
       chapters: [
-        { title: 'La Base de Mesa Flat, pieza por pieza', text: 'Una base de hierro pensada para uso gastronómico intenso, como en bares y restaurantes. Admite tapas grandes.' },
+        { title: 'La Base de Mesa Flat, pieza por pieza', text: 'Una base de hierro pensada para uso gastronómico intenso, como en bares y restaurantes. Consultanos por la medida y el peso de tu tapa.' },
         { eyebrow: 'Base', title: `Chapa torneada de ${BASE.dimensions.plateMm} mm`, text: 'Es una base pesada: evita que la mesa se balancee.' },
         { eyebrow: 'Columna', title: `Columna central de ${COLUMN_ITEMS[0].value} o ${COLUMN_ITEMS[1].value} mm`, text: 'Une la base con el soporte de la tapa y se ofrece en dos diámetros.' },
         { eyebrow: 'Alturas', title: `${MESA} cm para mesa o ${BARRA} cm para barra`, text: 'Las dos alturas de la ficha. Para otras medidas de mesa, consultanos por WhatsApp.' },
