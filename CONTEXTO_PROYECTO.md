@@ -721,6 +721,11 @@ Punto de partida: el 6 % de los usuarios escribe y la mayoría de las consultas 
   en la barra fija. `priceQuestion(p, variant)` nombra la combinación si la persona la eligió y pide cantidad y zona.
 - **Home**: la salida para empresas es una tarjeta tocable, en el celular justo después de los botones.
 - **`ProductTable` en el celular**: una ficha por producto (`data-label` en cada celda, traducido por `translate.js`).
+- **Solo la estructura BKF** (Google sugiere «estructura bkf»): enlace propio en la ficha del sillón (`sillon-bkf_estructura`,
+  `FRAME_ONLY_MESSAGE`) y pregunta en la ficha y en `/faq/`. No promete compatibilidad con fundas de terceros. Sin página
+  aparte: es la misma intención que `/sillon-bkf/` (§5e).
+- **Dependencias**: `websocket-driver` actualizado (`npm audit fix`; no llega al navegador). Quedan avisos de react-router
+  6 (redirecciones abiertas y SSR con datos externos) que piden pasar a la 7: el sitio solo usa rutas fijas, va aparte.
 - **Qué comparar**: `whatsapp_click` por `location` (`mc_hero`, `mc_cotizador`, `ficha_barra`, `sillon-bkf_actions`) contra los
   15 clics de 13 personas del 18/11 al 15/12. Con ~250 sesiones por mes, mirar al menos 4 semanas.
 

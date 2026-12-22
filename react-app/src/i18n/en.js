@@ -1065,4 +1065,10 @@ export default {
   "Hotel u oficina": "Hotel or office",
   "Otro": "Other",
   "Enviar pedido por WhatsApp": "Send request on WhatsApp",
+  "¿Venden la estructura del sillón BKF sola, sin el cuero?": "Do you sell the BKF frame on its own, without the leather?",
+  "Sí. Se puede pedir solo la estructura de hierro redondo macizo de 12 mm, en el acabado que elijas. Se cotiza por WhatsApp según la cantidad, el acabado y la zona de entrega. Si ya tenés una funda, mandanos una foto y sus medidas.": "Yes. You can order just the 12 mm solid round iron frame, in the finish you choose. We quote it on WhatsApp based on quantity, finish and delivery area. If you already have a cover, send us a photo and its measurements.",
+  "¿Venden solo la estructura de hierro, sin tapizado?": "Do you sell just the iron frame, without upholstery?",
+  "Sí. Se puede pedir solo la estructura de hierro macizo de 12 mm del sillón BKF, sin la funda de cuero, y también estructuras por encargo para sillas, bancos y mesas. Se cotizan por WhatsApp según la cantidad, el acabado y la zona de entrega.": "Yes. You can order just the 12 mm solid iron frame of the BKF armchair, without the leather cover, as well as made-to-order frames for chairs, benches and tables. We quote them on WhatsApp based on quantity, finish and delivery area.",
+  "¿Necesitás solo la estructura, sin el cuero?": "Need just the frame, without the leather?",
+  "Cotizar la estructura BKF": "Get a quote for the BKF frame",
 };

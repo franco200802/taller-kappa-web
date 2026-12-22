@@ -72,6 +72,15 @@ export const STRUCTURES_QUOTE_MESSAGE = [
   'Zona de entrega: ',
 ].join('\n');
 
+/** Pedido de la estructura del sillón BKF sin la funda de cuero (ficha del sillón). */
+export const FRAME_ONLY_MESSAGE = [
+  'Hola, quiero cotizar solo la estructura del sillón BKF, sin el cuero.',
+  '',
+  'Cantidad: ',
+  'Acabado o color: ',
+  'Zona de entrega: ',
+].join('\n');
+
 /**
  * Primer mensaje desde un caso de /proyectos/: dice qué trabajo vio la persona (el taller sabe qué le interesa) y
  * deja escritos los mismos datos que el mensaje de empresas.

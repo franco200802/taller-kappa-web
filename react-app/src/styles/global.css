@@ -1737,6 +1737,10 @@ details.bkf-faq-item:last-of-type { border-bottom: 1px solid var(--linea); margi
     .b2b-fields { grid-template-columns: 1fr; gap: 14px; }
 }
 
+/* Ficha del sillón: salida para quien busca solo la estructura. */
+.pdp-frame-only { margin-top: 16px; font-size: var(--t-sm); color: var(--grafito); }
+.pdp-frame-only a { display: inline-block; padding-block: 6px; font-weight: 600; color: var(--hierro); }
+
 /* Tabla de productos en el celular: una ficha por producto. Con cinco columnas, "Medidas" se cortaba y "Uso" no se veía. */
 @media (max-width: 640px) {
     .product-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

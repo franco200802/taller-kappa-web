@@ -14,7 +14,7 @@ import VariantWall from '../components/VariantWall';
 import { Product3DOptions, Product3DPanel, Product3DViewer } from '../components/Product3D';
 import { loadProduct3d } from '../lib/loadProduct3d';
 import { trackEvent } from '../lib/analytics';
-import { whatsappUrlFor } from '../data/contact';
+import { FRAME_ONLY_MESSAGE, whatsappUrlFor } from '../data/contact';
 import { PRODUCT_3D, initialValues } from '../data/product3d';
 import { variantImage } from '../data/variants';
 import { SOCIAL_IMAGE_SIZE, formatPrice, getProductBySlug, priceQuestion, productHref, relatedProducts, socialImage } from '../data/products';
@@ -31,6 +31,8 @@ const FAQ_ITEMS = [
   { q: '¿Qué diferencia hay entre un sillón BKF de hierro macizo y uno de tubo?', a: 'El hierro macizo es una varilla sólida y el tubo es hueco. A igual diámetro, la varilla maciza resiste más la flexión y pesa más que un tubo de pared fina. El diseño original usa varilla maciza de alrededor de 12 mm. El sillón de Taller Kappa es de hierro redondo macizo de 12 mm, sin tubos ni rellenos.' },
   { q: '¿Qué medidas tiene el Sillón BKF Premium?', a: 'Mide 77 cm de ancho, 87 cm de profundidad y 102 cm de alto en su versión estándar. También se fabrica a medida, sin costo adicional.' },
   { q: '¿De qué está hecho el Sillón BKF Premium?', a: 'Tiene estructura de hierro redondo macizo de 12 mm, funda de cuero vacuno de primera selección curtido al vegetal y pintura epoxi anticorrosiva de doble capa, o cromado.' },
+  // «Solo la estructura»: confirmado por el dueño el 25/11/2026; las estructuras BKF, el 21/12/2026.
+  { q: '¿Venden la estructura del sillón BKF sola, sin el cuero?', a: 'Sí. Se puede pedir solo la estructura de hierro redondo macizo de 12 mm, en el acabado que elijas. Se cotiza por WhatsApp según la cantidad, el acabado y la zona de entrega. Si ya tenés una funda, mandanos una foto y sus medidas.' },
   { q: '¿El sillón BKF de Taller Kappa sigue el diseño original?', a: 'Sí. Fabricamos artesanalmente en Argentina con hierro macizo de 12mm y cuero vacuno de primera selección, siguiendo el diseño creado en 1938 por Antonio Bonet, Juan Kurchan y Jorge Ferrari Hardoy.' },
   { q: '¿Cuánto tarda en fabricarse y entregarse un sillón BKF?', a: 'El plazo de entrega depende de la disponibilidad de stock. Consultanos por WhatsApp con el color, la cantidad y la zona de entrega.' },
   { q: '¿El BKF de cuero y el BKF Premium son el mismo sillón?', a: 'Sí. El Sillón BKF Premium de Taller Kappa es el sillón BKF de hierro y cuero: estructura de hierro redondo macizo de 12 mm y funda de cuero vacuno. Es el mismo modelo, no dos productos distintos.' },
@@ -203,6 +205,10 @@ export default function SillonBKF() {
               </button>
             </div>
             <TrustList />
+            <p className="pdp-frame-only" data-cta="sillon-bkf_estructura">
+              ¿Necesitás solo la estructura, sin el cuero?{' '}
+              <a href={whatsappUrlFor(FRAME_ONLY_MESSAGE, '/sillon-bkf')} target="_blank" rel="noopener noreferrer">Cotizar la estructura BKF</a>
+            </p>
           </div>
           <div className="pdp-details">
             <p>

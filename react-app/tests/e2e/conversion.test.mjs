@@ -233,6 +233,13 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.setViewport({ width: 360, height: 740, isMobile: true, hasTouch: true });
   });
 
+  await t.test('la ficha del sillón deja cotizar solo la estructura', async () => {
+    await go('/sillon-bkf/');
+    const message = messageIn(await page.$eval('[data-cta="sillon-bkf_estructura"] a', (link) => link.href));
+    assert.match(message, /^Hola, quiero cotizar solo la estructura del sillón BKF, sin el cuero\.\n\nCantidad: \nAcabado o color: \nZona de entrega: \nhttps:/);
+    assert.match(await page.$eval('body', (body) => body.textContent), /¿Venden la estructura del sillón BKF sola, sin el cuero\?/);
+  });
+
   await t.test('mobiliario comercial ofrece la cotización arriba, con los datos para cotizar escritos', async () => {
     await go('/mobiliario-comercial/');
     const cta = '[data-cta="mc_hero"] a[href^="https://wa.me/"]';
