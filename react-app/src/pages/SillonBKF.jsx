@@ -80,7 +80,7 @@ export default function SillonBKF() {
   const actionsRef = useRef(null);
   const galleryRef = useRef(null);
   const variant = CONFIG_3D.describe(values3d);
-  const waPrice = whatsappUrlFor(priceQuestion(PRODUCT), '/sillon-bkf');
+  const waPrice = whatsappUrlFor(priceQuestion(PRODUCT, picked && variant), '/sillon-bkf');
   const location = useLocation();
 
   // Desde la grilla de combinaciones de la home se llega con la combinación en el estado de la navegación. Se aplica
@@ -195,12 +195,12 @@ export default function SillonBKF() {
               <Product3DOptions slug={PRODUCT.slug} values={values3d} onChange={pickOption} />
             </div>
             <div className="bkf-actions" data-cta="sillon-bkf_actions" ref={actionsRef}>
-              <button type="button" className="btn-main" onClick={handleAdd}>
-                <Icon name="plus" /> Agregar al presupuesto
-              </button>
-              <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-outline">
+              <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-main btn-wa">
                 <Icon name="whatsapp" /> Consultar precio
               </a>
+              <button type="button" className="btn-outline" onClick={handleAdd}>
+                <Icon name="plus" /> Agregar al presupuesto
+              </button>
             </div>
             <TrustList />
           </div>

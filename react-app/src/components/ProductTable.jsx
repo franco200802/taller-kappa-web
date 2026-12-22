@@ -26,10 +26,10 @@ export default function ProductTable({ products, showCategory = true, caption })
           {products.map((p) => (
             <tr key={p.slug}>
               <th scope="row"><Link to={productHref(p)}>{p.name}</Link></th>
-              {showCategory && <td>{categoryName(p.category)}</td>}
-              <td>{factOf(p, 'Estructura')}</td>
-              <td>{factOf(p, 'Medidas')}</td>
-              <td>{factOf(p, 'Uso')}</td>
+              {showCategory && <td data-label="Categoría">{categoryName(p.category)}</td>}
+              <td data-label="Estructura">{factOf(p, 'Estructura')}</td>
+              <td data-label="Medidas">{factOf(p, 'Medidas')}</td>
+              <td data-label="Uso">{factOf(p, 'Uso')}</td>
             </tr>
           ))}
         </tbody>

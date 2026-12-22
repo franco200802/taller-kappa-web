@@ -70,12 +70,13 @@ export function BuyBar({ targetRef, name, detail, ready, onAdd, onChoose, waHref
         <strong>{name}</strong>
         <span>{detail}</span>
       </div>
-      {/* En pantallas angostas el botón dice solo "Agregar" (el resto se oculta con CSS) para que entre el nombre. */}
-      <button type="button" className="btn-main" onClick={ready ? onAdd : onChoose}>
-        <Icon name="plus" /> {ready ? <>Agregar<span className="buy-bar-more"> al presupuesto</span></> : 'Elegir medidas'}
+      {/* La acción principal es pedir el precio (el sitio no lo publica). En pantallas angostas "Agregar" queda en el
+          ícono, con su nombre en aria-label, para que entre el producto. */}
+      <button type="button" className="btn-outline buy-bar-add" onClick={ready ? onAdd : onChoose} aria-label={ready ? 'Agregar al presupuesto' : 'Elegir medidas'}>
+        <Icon name="plus" /> <span className="buy-bar-more">{ready ? 'Agregar al presupuesto' : 'Elegir medidas'}</span>
       </button>
-      <a className="buy-bar-wa" href={waHref} target="_blank" rel="noopener noreferrer" aria-label="Consultar precio por WhatsApp">
-        <Icon name="whatsapp" />
+      <a className="btn-main btn-wa" href={waHref} target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" /> Consultar precio
       </a>
     </div>
   );

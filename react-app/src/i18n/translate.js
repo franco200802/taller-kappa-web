@@ -10,7 +10,7 @@
  * el MutationObserver lo vuelve a traducir; al volver a español se restauran los originales.
  */
 
-const ATTRS = ['alt', 'aria-label', 'title', 'placeholder'];
+const ATTRS = ['alt', 'aria-label', 'title', 'placeholder', 'data-label'];
 const META_SELECTOR = 'meta[name="description"], meta[property="og:title"], meta[property="og:description"], meta[name="twitter:title"], meta[name="twitter:description"]';
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'NOSCRIPT', 'TEXTAREA', 'CODE', 'PRE']);
 
@@ -37,6 +37,7 @@ const RULES = [
   [/^"(.+)" \((.+)\) agregado al presupuesto$/, (tr, n, c) => `"${tr(n)}" (${trColor(tr, c)}) added to your quote`],
   [COLOR_WITH_OPTIONS, (tr, text) => trColor(tr, text)],
   [/^(.+) · Altura y diámetro de columna a definir$/, (tr, finish) => `${tr(finish)} · Height and column diameter to be confirmed`],
+  [/^Cantidad: (.+)$/, (tr, n) => `Quantity: ${tr(n)}`],
   [/^Quitar una unidad de (.+)$/, (tr, n) => `Remove one unit of ${tr(n)}`],
   [/^Agregar una unidad de (.+)$/, (tr, n) => `Add one unit of ${tr(n)}`],
   [/^Eliminar (.+)$/, (tr, n) => `Remove ${tr(n)}`],

@@ -222,6 +222,7 @@ p a:hover, li a:hover, dd a:hover { color: var(--kappa); text-decoration-color: 
 }
 .btn-main { background: var(--hierro); color: var(--blanco); }
 .btn-main:hover { background: #000; box-shadow: 0 10px 24px -14px rgba(25, 24, 23, 0.8); }
+.btn-outline:disabled { opacity: .6; cursor: not-allowed; }
 .btn-main:disabled { background: var(--grafito); border-color: var(--grafito); box-shadow: none; opacity: .75; cursor: not-allowed; }
 .btn-main:active, .btn-outline:active, .btn-add-cart:active,
 .filter-btn:active, .qty-btn:active, .btn-whatsapp-checkout:active { transform: translateY(1px); }
@@ -368,8 +369,10 @@ html.menu-open { overflow: hidden; }
 .home-hero-lead { font-size: var(--t-md); line-height: 1.55; color: var(--grafito); max-width: 38ch; }
 .home-hero-lead .shimmer-text { font-weight: 500; }
 .home-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
-.home-hero-b2b { font-size: var(--t-sm); color: var(--grafito); }
-.home-hero-b2b a { font-weight: 600; color: var(--hierro); }
+/* Salida para empresas (de ahí viene la mayoría de las consultas): una tarjeta entera tocable, no un renglón. */
+.home-hero-b2b { position: relative; display: grid; gap: 2px; padding: 14px 18px; max-width: 460px; font-size: var(--t-sm); color: var(--grafito); background: var(--blanco); border: 1px solid var(--linea); border-left: 3px solid var(--kappa); border-radius: var(--r); }
+.home-hero-b2b a { font-size: var(--t-base); font-weight: 600; color: var(--hierro); }
+.home-hero-b2b a::after { content: ''; position: absolute; inset: 0; }
 @media (max-width: 560px) { .home-hero-actions > *, .bkf-actions > *, .cta-btns > * { flex: 1 1 100%; } }
 /* La foto del hero es cuadrada y el sillón ocupa casi todo el ancho. En una caja más alta que ancha, `cover` le
    cortaba las puntas, el ala y las patas (se veía "con zoom": 82 % del ancho a 1440 px). La caja es cuadrada como la
@@ -413,9 +416,9 @@ html.menu-open { overflow: hidden; }
     /* Con la foto entera, los botones quedaban fuera de la primera pantalla (de 82 a 165 px abajo según el celular):
        van justo después del título, antes del párrafo. El orden del HTML no cambia. */
     .home-hero-actions { order: 3; }
-    .home-hero-lead { order: 4; }
-    .hero-facts { order: 5; }
-    .home-hero-b2b { order: 6; }
+    .home-hero-b2b { order: 4; }
+    .home-hero-lead { order: 5; }
+    .hero-facts { order: 6; }
 }
 @media (min-width: 861px) {
     .home-hero h1 { font-size: clamp(3rem, 6.4vw, 6rem); }
@@ -885,7 +888,7 @@ footer a:hover { color: var(--blanco); }
 .bkf-price { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.15; }
 .bkf-price-note { color: var(--grafito); font-size: var(--t-sm); }
 .bkf-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.bkf-actions .btn-main { flex: 1 1 220px; }
+.bkf-actions > * { flex: 1 1 220px; }
 .pdp-details { display: grid; gap: 18px; }
 .pdp-details > p { color: var(--grafito); }
 .pdp-details .bkf-specs { padding-top: 18px; border-top: 1px solid var(--linea); }
@@ -920,11 +923,9 @@ footer a:hover { color: var(--blanco); }
 .buy-bar-text { flex: 1; min-width: 0; line-height: 1.3; }
 .buy-bar-text strong { display: block; font-size: var(--t-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .buy-bar-text span { display: block; font-size: var(--t-xs); color: var(--grafito); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.buy-bar .btn-main { min-height: 46px; padding: 0 20px; font-size: var(--t-sm); white-space: nowrap; }
-.buy-bar-wa { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--wa); color: #fff; font-size: 1.3rem; text-decoration: none; }
-.buy-bar-wa:hover { background: var(--wa-osc); }
+.buy-bar .btn-main, .buy-bar-add { min-height: 46px; padding: 0 20px; font-size: var(--t-sm); white-space: nowrap; }
 @media (min-width: 861px) { .buy-bar { padding-block: 12px; } }
-@media (max-width: 520px) { .buy-bar-more { display: none; } .buy-bar .btn-main { padding: 0 16px; } }
+@media (max-width: 520px) { .buy-bar-more { display: none; } .buy-bar .btn-main { padding: 0 16px; } .buy-bar-add { width: 46px; padding: 0; flex-shrink: 0; } }
 
 .bkf-about, .bkf-comparison { padding: var(--sec) var(--pad-x); }
 .bkf-about { background: var(--blanco); }
@@ -1712,3 +1713,36 @@ details.bkf-faq-item:last-of-type { border-bottom: 1px solid var(--linea); margi
 .footer-logo .logo-mark-fill { fill: var(--blanco); }
 .footer-logo .logo-mark-line { stroke: var(--blanco); }
 .footer-logo .logo-mark-red { stroke: var(--kappa-claro); }
+
+/* ---------- 26. Ventas (diciembre 2026) ---------- */
+/* Cotizador para locales (B2BQuote.jsx): foto, nombre y cantidad por producto. */
+.b2b-quote { background: var(--blanco); }
+.b2b-items { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 28px 0; }
+.b2b-item { display: grid; grid-template-columns: minmax(0, 1fr) 92px; gap: 14px; align-items: end; padding: 14px; border: 1px solid var(--linea); border-radius: var(--r); }
+.b2b-item.is-on { border-color: var(--hierro); box-shadow: inset 0 0 0 1px var(--hierro); }
+.b2b-item picture { grid-column: 1 / -1; }
+.b2b-item img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--r-img); }
+.b2b-item-text { align-self: start; }
+.b2b-item h3 { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; line-height: 1.1; }
+.b2b-item p { color: var(--grafito); font-size: var(--t-sm); margin-top: 4px; }
+.b2b-item-qty input { text-align: center; font-weight: 600; padding-inline: 6px; }
+.b2b-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+@media (max-width: 760px) {
+    .b2b-items { grid-template-columns: 1fr; gap: 12px; }
+    .b2b-item { grid-template-columns: 76px minmax(0, 1fr) 76px; align-items: center; padding: 10px; }
+    .b2b-item picture { grid-column: auto; }
+
+    .b2b-item-text { align-self: center; }
+    .b2b-item h3 { font-size: 1.25rem; }
+    .b2b-fields { grid-template-columns: 1fr; gap: 14px; }
+}
+
+/* Tabla de productos en el celular: una ficha por producto. Con cinco columnas, "Medidas" se cortaba y "Uso" no se veía. */
+@media (max-width: 640px) {
+    .product-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .product-table, .product-table tbody, .product-table tr, .product-table tbody th, .product-table td { display: block; width: auto; }
+    .product-table tr { padding: 16px 0; border-bottom: 1px solid var(--hierro); }
+    .product-table tbody th { padding: 0 0 6px; border: 0; font-size: var(--t-md); }
+    .product-table tbody td { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 5px 0; border: 0; color: var(--hierro); }
+    .product-table td::before { content: attr(data-label); color: var(--grafito); font-size: var(--t-sm); }
+}

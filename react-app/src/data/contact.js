@@ -35,6 +35,28 @@ export const B2B_QUOTE_MESSAGE = [
   'Zona de entrega: ',
 ].join('\n');
 
+/** Rubros del cotizador de /mobiliario-comercial/ (los mismos que detalla "Para qué tipo de negocio"). */
+export const B2B_SECTORS = ['Bar, café o restaurante', 'Franquicia', 'Estación de servicio', 'Comercio o indumentaria', 'Hotel u oficina', 'Otro'];
+
+/**
+ * Mensaje del cotizador para locales (B2BQuote.jsx). Lo que la persona no completó queda como renglón vacío solo si
+ * hace falta para cotizar (rubro y zona). Sin ningún dato, la plantilla de siempre.
+ */
+export function b2bQuoteMessage({ items = [], custom = '', sector = '', zone = '' } = {}) {
+  const extra = custom.trim();
+  if (!items.length && !extra && !sector && !zone.trim()) return B2B_QUOTE_MESSAGE;
+  const lines = items.map(({ name, qty }) => `- ${name}: ${qty} ${qty === 1 ? 'unidad' : 'unidades'}`);
+  if (extra) lines.push(`- A medida: ${extra}`);
+  return [
+    'Hola, quiero cotizar mobiliario para mi local.',
+    '',
+    ...(lines.length ? lines : ['Productos y cantidades: ']),
+    '',
+    `Rubro del local: ${sector}`,
+    `Zona de entrega: ${zone.trim()}`,
+  ].join('\n');
+}
+
 /**
  * Primer mensaje para pedir estructuras de hierro por encargo (mueblerías, fabricantes de muebles, estudios de
  * arquitectura e interioristas). Pide lo mismo que la sección de /mobiliario-comercial/: la pieza, las medidas o el

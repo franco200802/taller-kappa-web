@@ -288,8 +288,11 @@ export const theName = (p) => `${p.article ?? 'el'} ${p.name}`;
 /** "del Banco BKF" / "de la Base de Mesa Flat". */
 export const ofName = (p) => (p.article === 'la' ? `de la ${p.name}` : `del ${p.name}`);
 
-/** Primer mensaje de WhatsApp para pedir el precio de un producto. */
-export const priceQuestion = (p) => `Hola, quiero consultar el precio ${ofName(p)}.`;
+/**
+ * Primer mensaje de WhatsApp para pedir el precio de un producto, con la variante si la persona ya la eligió. Deja
+ * escritos los dos datos que la ficha dice que definen el precio (cantidad y zona), así se cotiza sin repreguntar.
+ */
+export const priceQuestion = (p, variant) => `Hola, quiero consultar el precio ${ofName(p)}${variant ? ` (${variant})` : ''}.\nCantidad: \nZona de entrega: `;
 
 export function getProductBySlug(slug) {
   return PRODUCTS.find((p) => p.slug === slug) ?? null;

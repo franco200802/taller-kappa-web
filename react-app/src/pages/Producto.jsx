@@ -82,12 +82,13 @@ function FichaMain({ product, path, category }) {
   const [view, setView] = useState('photo');
   const [values, setValues] = useState(() => (cfg ? initialValues(cfg) : {}));
   const [measures, setMeasures] = useState(true);
+  const [picked, setPicked] = useState(false); // eligió una opción: el WhatsApp la nombra
   const galleryRef = useRef(null);
   const quoteReady = !cfg || canQuote(cfg, values);
   const variant = cfg ? cfg.describe(values) : 'Negro Mate';
   const renders = hasVariantImages(product.slug);
   const add = () => addToCart(product, variant);
-  const waPrice = whatsappUrlFor(priceQuestion(product), path);
+  const waPrice = whatsappUrlFor(priceQuestion(product, picked && quoteReady && variant), path);
   const onView = (to) => {
     if (to === '3d' && view !== '3d') trackEvent('view_3d', { item_name: product.name, location: 'ficha_galeria', page_path: `${path}/` });
     setView(to);
@@ -96,6 +97,7 @@ function FichaMain({ product, path, category }) {
   // cuyas opciones son medidas), el 3D. Si el 3D ya está abierto, el modelo cambia ahí mismo.
   const pickOption = (update) => {
     setValues(update);
+    setPicked(true);
     if (view !== '3d') onView(renders ? 'variant' : '3d');
   };
   const pickFromWall = (names) => {
@@ -125,12 +127,12 @@ function FichaMain({ product, path, category }) {
           </div>
           {cfg && <Product3DOptions slug={product.slug} values={values} onChange={pickOption} />}
           <div className="bkf-actions" data-cta="ficha_actions" ref={actionsRef}>
-            <button type="button" className="btn-main" disabled={!quoteReady} onClick={add}>
-              <Icon name="plus" /> {quoteReady ? 'Agregar al presupuesto' : 'Elegí la altura y el diámetro'}
-            </button>
-            <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-outline">
+            <a href={waPrice} target="_blank" rel="noopener noreferrer" className="btn-main btn-wa">
               <Icon name="whatsapp" /> Consultar precio
             </a>
+            <button type="button" className="btn-outline" disabled={!quoteReady} onClick={add}>
+              <Icon name="plus" /> {quoteReady ? 'Agregar al presupuesto' : 'Elegí la altura y el diámetro'}
+            </button>
           </div>
           <TrustList />
         </div>

@@ -99,7 +99,7 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart')).length === 1);
 
     await go('/catalogo/base-de-mesa-flat/');
-    const fichaAdd = `${ficha} .bkf-actions .btn-main`;
+    const fichaAdd = `${ficha} .bkf-actions button`;
     assert.equal(await isDisabled(fichaAdd), true);
     await choose(ficha, 'Diámetro de la columna', ':first-child');
     assert.equal(await isDisabled(fichaAdd), true);
@@ -201,8 +201,10 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     await page.click(tile);
     await page.waitForFunction(() => /Render 3D: Verde Oliva, cuero negro/.test(document.querySelector('.bkf-product-section figcaption')?.textContent ?? ''));
     assert.equal(await page.$eval(tile, (el) => el.getAttribute('aria-pressed')), 'true');
-    await page.$eval(`${ficha} .bkf-actions .btn-main`, (el) => el.scrollIntoView({ block: 'center' }));
-    await page.click(`${ficha} .bkf-actions .btn-main`);
+    // El WhatsApp de la ficha nombra la combinación elegida y deja los datos para cotizar.
+    assert.match(messageIn(await page.$eval(`${ficha} .bkf-actions a`, (link) => link.href)), /precio del Sillón BKF Premium \(Verde Oliva, cuero negro\)\.\nCantidad: \nZona de entrega: /);
+    await page.$eval(`${ficha} .bkf-actions button`, (el) => el.scrollIntoView({ block: 'center' }));
+    await page.click(`${ficha} .bkf-actions button`);
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart') || '[]')
       .some((line) => line.color === 'Verde Oliva, cuero negro'));
   });
@@ -220,13 +222,13 @@ test('contacto y presupuesto en el build de producción', async (t) => {
       const el = document.querySelector(sel);
       return el && el.getAnimations().length === 0 && el.getBoundingClientRect().bottom <= innerHeight;
     }, {}, bar);
-    await page.click(`${bar} .btn-main`);
+    await page.click(`${bar} button`);
     await page.waitForFunction(() => JSON.parse(sessionStorage.getItem('kappa-cart') || '[]')
       .some((line) => line.color === 'Negro Mate, cuero negro'));
 
     await page.setViewport({ width: 1440, height: 900 });
     await go('/sillon-bkf/');
-    const bottom = await page.$eval(`${ficha} .bkf-actions .btn-main`, (button) => button.getBoundingClientRect().bottom);
+    const bottom = await page.$eval(`${ficha} .bkf-actions button`, (button) => button.getBoundingClientRect().bottom);
     assert.ok(bottom <= 900, `"Agregar al presupuesto" termina en y = ${bottom}, fuera de la primera pantalla`);
     await page.setViewport({ width: 360, height: 740, isMobile: true, hasTouch: true });
   });
@@ -238,6 +240,17 @@ test('contacto y presupuesto en el build de producción', async (t) => {
     assert.ok(top < 740, `el botón empieza en y = ${top}`);
     assert.match(messageIn(await page.$eval(cta, (link) => link.href)), /Rubro del local: \nProductos y cantidades: /);
     assert.match(messageIn(await page.$eval(cta, (link) => link.href)), /https:\/\/tallerkappa\.com\.ar\/mobiliario-comercial\/$/);
+
+    // Cotizador: sin datos lleva la plantilla; con datos, el pedido escrito.
+    const quote = '[data-cta="mc_cotizador"] a[href^="https://wa.me/"]';
+    assert.match(messageIn(await page.$eval(quote, (link) => link.href)), /Productos y cantidades: /);
+    await page.type('#b2b-base-de-mesa-flat', '12');
+    await page.type('#b2b-banco-bkf', '1');
+    await page.select('#b2b-sector', 'Bar, café o restaurante');
+    await page.type('#b2b-zone', 'Villa Ballester');
+    assert.equal(messageIn(await page.$eval(quote, (link) => link.href)),
+      'Hola, quiero cotizar mobiliario para mi local.\n\n- Base de Mesa Flat: 12 unidades\n- Banco BKF: 1 unidad\n\nRubro del local: Bar, café o restaurante\nZona de entrega: Villa Ballester\nhttps://tallerkappa.com.ar/mobiliario-comercial/');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'la página desborda a 360 px');
 
     // Mueblerías, fabricantes y estudios: su propio mensaje, con la URL de la página para saber de dónde vino.
     const structures = '[data-cta="mc_estructuras"] a[href^="https://wa.me/"]';

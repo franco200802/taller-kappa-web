@@ -9,6 +9,7 @@ import Showroom3D from '../components/Showroom3D';
 import ProductSwatches from '../components/ProductSwatches';
 import VariantWall from '../components/VariantWall';
 import Testimonials from '../components/Testimonials';
+import ClientsStrip from '../components/ClientsStrip';
 import ClientCases from '../components/ClientCases';
 import { PRODUCTS, factOf, productHref } from '../data/products';
 import { whatsappUrlFor } from '../data/contact';
@@ -43,14 +44,6 @@ const REAL_PHOTO = {
 const BKF = PRODUCTS[0];
 // Filas de la ficha del sillón que se repiten junto a la foto (misma fuente: data/products.js).
 const BKF_FACTS = ['Estructura', 'Tapizado', 'Medidas', 'Garantía'];
-
-const CLIENTS = [
-  { src: '/images/logoypf.png', alt: 'YPF', w: 213, h: 60, wide: true },
-  { src: '/images/mcdonaldslogo.png', alt: "McDonald's", w: 246, h: 205 },
-  { src: '/images/burguerlogo.png', alt: 'Burger King', w: 215, h: 234 },
-  { src: '/images/shelllogo.png', alt: 'Shell', w: 245, h: 206 },
-  { src: '/images/sandrologo.png', alt: 'Sandro Paris', w: 211, h: 63, wide: true },
-];
 
 export default function Home() {
   return (
@@ -107,17 +100,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <section className="clients-strip" aria-label="Empresas que equipamos">
-        <div className="clients-strip-inner">
-          <p>Equipamos locales de estas marcas</p>
-          <div className="clients-strip-logos">
-            {CLIENTS.map((c) => (
-              <Picture key={c.src} src={c.src} alt={c.alt} width={c.w} height={c.h} loading="lazy" className={c.wide ? 'logo-wide' : undefined} />
-            ))}
-          </div>
-          <Link to="/proyectos/" className="clients-strip-link">Ver proyectos <Icon name="chevron-right" /></Link>
-        </div>
-      </section>
+      <ClientsStrip />
 
       <section className="section-padding" aria-labelledby="lo-que-fabricamos">
         <div className="section-head">

@@ -709,6 +709,21 @@ saber al tocar el código:
   TallerKappa). Informes → colección «Search Console»: consultas y páginas de destino de Google
   con su interacción y eventos clave.
 
+## 5r. Más consultas por WhatsApp (21/12/2026)
+
+Punto de partida: el 6 % de los usuarios escribe y la mayoría de las consultas sale de páginas para locales.
+
+- **Cotizador** en `/mobiliario-comercial/` (`B2BQuote.jsx`): cantidades, rubro, zona y pedido a medida; el mensaje lo arma
+  `b2bQuoteMessage()` (`data/contact.js`). Sin datos, lleva la plantilla `B2B_QUOTE_MESSAGE`. No guarda nada. Se mide con
+  `whatsapp_click` y `location: mc_cotizador`.
+- **`ClientsStrip.jsx`**: la franja de logos, compartida por la home y mobiliario comercial.
+- **Fichas**: «Consultar precio» (WhatsApp, verde) es la acción principal y «Agregar al presupuesto», la secundaria, también
+  en la barra fija. `priceQuestion(p, variant)` nombra la combinación si la persona la eligió y pide cantidad y zona.
+- **Home**: la salida para empresas es una tarjeta tocable, en el celular justo después de los botones.
+- **`ProductTable` en el celular**: una ficha por producto (`data-label` en cada celda, traducido por `translate.js`).
+- **Qué comparar**: `whatsapp_click` por `location` (`mc_hero`, `mc_cotizador`, `ficha_barra`, `sillon-bkf_actions`) contra los
+  15 clics de 13 personas del 18/11 al 15/12. Con ~250 sesiones por mes, mirar al menos 4 semanas.
+
 ## 6. Problemas conocidos / pendientes (a la fecha de este archivo)
 
 ### 🔴 Crítico — Firebase con credenciales placeholder

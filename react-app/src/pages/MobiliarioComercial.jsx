@@ -5,6 +5,8 @@ import PageHero from '../components/PageHero';
 import ScrollText from '../components/ScrollText';
 import ShimmerText from '../components/ShimmerText';
 import TypeWriter from '../components/TypeWriter';
+import B2BQuote from '../components/B2BQuote';
+import ClientsStrip from '../components/ClientsStrip';
 import ProductTable from '../components/ProductTable';
 import { PRODUCTS } from '../data/products';
 import { B2B_QUOTE_MESSAGE, STRUCTURES_QUOTE_MESSAGE, whatsappUrlFor } from '../data/contact';
@@ -90,6 +92,9 @@ export default function MobiliarioComercial() {
           <Link to="/proyectos/" className="btn-outline">Ver proyectos y clientes</Link>
         </div>
       </PageHero>
+
+      <ClientsStrip />
+      <B2BQuote path={PATH} />
 
       <section className="section-padding about-facts section-fade" aria-labelledby="que-es-mc">
         <div>
