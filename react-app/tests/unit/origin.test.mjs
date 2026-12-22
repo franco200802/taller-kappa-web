@@ -45,8 +45,7 @@ test('withOrigin agrega una sola línea al mensaje y respeta los enlaces que no 
   assert.equal(text, 'Hola, quiero cotizar bases.\nhttps://tallerkappa.com.ar/catalogo/base-de-mesa-flat/\n\nLlegué desde: Instagram (r05)');
   assert.ok(!out.includes('+'), 'los espacios van como %20 (WhatsApp muestra + literales en algunos clientes)');
   assert.equal(withOrigin(out, o), out, 'no se duplica en un segundo clic');
-  assert.equal(new URL(withOrigin('https://wa.me/541161242498', o)).searchParams.get('text'),
-    'Hola, quiero hacer una consulta.\n\nLlegué desde: Instagram (r05)');
+  assert.equal(withOrigin('https://wa.me/541161242498', o), 'https://wa.me/541161242498', 'el chat vacío queda vacío: la persona va a pegar su mensaje');
   assert.equal(withOrigin(url, null), url);
   assert.equal(withOrigin('mailto:x@y.z', o), 'mailto:x@y.z');
 });

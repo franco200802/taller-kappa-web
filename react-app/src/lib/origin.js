@@ -86,15 +86,15 @@ function storedOrigin() {
 
 /**
  * Agrega la línea de origen al texto de un enlace de wa.me (si hay origen y todavía no la tiene). Devuelve el mismo
- * enlace si no hay nada que agregar o si no es de WhatsApp.
+ * enlace si no hay nada que agregar, si no es de WhatsApp o si abre el chat vacío (la persona va a pegar un mensaje).
  */
 export function withOrigin(url, origin = (typeof window !== 'undefined' ? storedOrigin() : null)) {
   const note = originNote(origin);
   if (!note || !url?.startsWith('https://wa.me/')) return url;
   const [base, query = ''] = url.split('?');
   const params = new URLSearchParams(query);
-  const text = params.get('text') || 'Hola, quiero hacer una consulta.';
-  if (text.includes(NOTE_PREFIX)) return url;
+  const text = params.get('text');
+  if (!text || text.includes(NOTE_PREFIX)) return url;
   params.set('text', `${text}\n\n${note}`);
   return `${base}?${params.toString().replace(/\+/g, '%20')}`;
 }

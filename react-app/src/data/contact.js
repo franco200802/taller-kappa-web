@@ -12,7 +12,11 @@ export const WHATSAPP_NUMBER = '541161242498';
 export const WHATSAPP_DISPLAY = '11 6124-2498';
 export const CONTACT_EMAIL = 'ing.franciscomarotta@gmail.com';
 
-/** Link de WhatsApp; `text` es opcional y se codifica acá (no pre-codificar). */
+/**
+ * Link de WhatsApp; `text` es opcional y se codifica acá (no pre-codificar). En las páginas usar siempre
+ * `whatsappUrlFor`, que agrega de dónde salió la consulta. Sin texto, solo el chat donde la persona pega un mensaje ya
+ * copiado (CartDrawer): lo controla tests/e2e/conversion.test.mjs.
+ */
 export function whatsappUrl(text) {
   const base = `https://wa.me/${WHATSAPP_NUMBER}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
@@ -70,6 +74,26 @@ export const STRUCTURES_QUOTE_MESSAGE = [
   'Cantidad: ',
   'Acabado o color: ',
   'Zona de entrega: ',
+].join('\n');
+
+/** Consulta general: el primer mensaje de los enlaces que no son de un producto. */
+export const GENERAL_MESSAGE = 'Hola, quiero hacer una consulta.';
+
+/** Pedido de presupuesto sin un producto elegido (home y /nosotros/). */
+export const QUOTE_MESSAGE = [
+  'Hola, quiero pedir un presupuesto.',
+  '',
+  'Qué necesito: ',
+  'Cantidad: ',
+  'Zona de entrega: ',
+].join('\n');
+
+/** Costo de envío (/envios/): lo que el taller necesita para calcularlo sin repreguntar. */
+export const SHIPPING_QUOTE_MESSAGE = [
+  'Hola, quiero saber el costo de envío.',
+  '',
+  'Producto y cantidad: ',
+  'Barrio o localidad: ',
 ].join('\n');
 
 /** Pedido de la estructura del sillón BKF sin la funda de cuero (ficha del sillón). */

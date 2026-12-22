@@ -89,4 +89,64 @@ test('GA4 solo se carga en el dominio publicado', async (t) => {
     assert.match(title, /Mobiliario Comercial/);
     assert.equal(views[1].title, title, 'el page_view lleva el título de la página nueva, no el de la anterior');
   });
+
+  // Todo lo que el sitio le pide a GA4, con los enlaces a WhatsApp frenados (no se abre ningún chat).
+  async function openPage(path) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1280, height: 900 });
+    await page.setRequestInterception(true);
+    page.on('request', (request) => (request.url().startsWith('http://tallerkappa.com.ar/') ? request.continue() : request.abort()));
+    await page.evaluateOnNewDocument(() => {
+      window.open = () => null;
+      document.addEventListener('click', (event) => { if (event.target.closest?.('a[href^="https://wa.me/"]')) event.preventDefault(); });
+    });
+    await page.goto(`http://tallerkappa.com.ar${path}`, { waitUntil: 'load' });
+    await page.waitForFunction(() => (window.dataLayer || []).some((call) => call[0] === 'event' && call[1] === 'page_view'));
+    const events = (name) => page.evaluate((wanted) => (window.dataLayer || [])
+      .filter((call) => call[0] === 'event' && call[1] === wanted).map((call) => ({ ...call[2] })), name);
+    return { page, events };
+  }
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 400));
+
+  await t.test('la visita conserva la campaña y no cuenta como conversión', async () => {
+    const query = '?utm_source=instagram&utm_medium=social&utm_campaign=reels&utm_content=r03';
+    const { page, events } = await openPage(`/sillon-bkf/${query}`);
+    await settle();
+    const views = await events('page_view');
+    assert.equal(views.length, 1);
+    assert.equal(new URL(views[0].page_location).search, query);
+    assert.equal(views[0].page_path, '/sillon-bkf/');
+    for (const name of ['whatsapp_click', 'email_click', 'phone_click', 'contact_form_submit']) assert.deepEqual(await events(name), [], name);
+    await page.close();
+  });
+
+  await t.test('un clic a WhatsApp cuenta una vez, también si es doble, con la página y el producto', async () => {
+    const { page, events } = await openPage('/sillon-bkf/');
+    const link = '[data-cta="sillon-bkf_actions"] a[href^="https://wa.me/"]';
+    await page.$eval(link, (el) => el.scrollIntoView({ block: 'center' }));
+    await settle();
+    await page.click(link, { count: 2 });
+    await settle();
+    assert.deepEqual(await events('whatsapp_click'), [{ location: 'sillon-bkf_actions', page_path: '/sillon-bkf/', item_name: 'Sillón BKF Premium' }]);
+    await page.close();
+  });
+
+  await t.test('el formulario cuenta un solo contacto aunque se envíe dos veces y se use el enlace de respaldo', async () => {
+    const { page, events } = await openPage('/contacto/');
+    await page.type('#contact-name', 'Ana Prueba');
+    await page.type('#contact-message', 'Prueba automática, sin envío.');
+    const submit = '#contact-form button[type="submit"]';
+    await page.$eval(submit, (el) => el.scrollIntoView({ block: 'center' }));
+    await settle();
+    await page.click(submit, { count: 2 });
+    const retry = '#contact-form [data-retry]';
+    await page.waitForSelector(retry, { visible: true });
+    await page.click(retry);
+    await settle();
+    const clicks = await events('whatsapp_click');
+    assert.equal(clicks.length, 1, JSON.stringify(clicks));
+    assert.equal(clicks[0].page_path, '/contacto/');
+    assert.equal((await events('whatsapp_retry')).length, 1);
+    await page.close();
+  });
 });
